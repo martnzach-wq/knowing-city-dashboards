@@ -30,5 +30,8 @@ cd knowing-city-dashboards
 pip install -r requirements.txt          # then the two --no-deps lines given in requirements.txt
 python -m knowing_dash.app cities/tallinn/dashboard.yaml     # http://127.0.0.1:8050
 ```
+On Windows, with the repositories side by side and the Python environment `.venv` in their common folder (set up
+by `knowing-sd-vienna\dashboard\setup_windows.ps1`), start a city with `start_city.bat tallinn`.
+
 Tests: `python -m pytest tests` (the city tests need the SD model next to this repository or `KNOWING_SD_MODEL`).
 Tallinn targets and open questions: `cities/tallinn/docs/targets_and_discrepancies.md`.
