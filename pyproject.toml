@@ -11,6 +11,9 @@ license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = ["numpy", "pandas", "pyyaml", "pydantic>=2", "dash", "plotly", "regsim"]
 
+[project.optional-dependencies]
+climate = ["netCDF4"]  # collecting ISIMIP point series (knowing_dash.climate fetch)
+
 [tool.hatch.build.targets.wheel]
 packages = ["knowing_dash"]
 

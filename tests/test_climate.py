@@ -42,7 +42,10 @@ def adapters(tmp_path_factory):
     for f in ("strategy.yaml", "data/data_gap_register.csv"):  # paths are relative to the configuration file
         shutil.copy(CITY / f, d / f)
     _driver().to_csv(d / "driver.csv", index=False)
-    cfg["pathways"].append({"quantity": "hot_days", "label": {"en": "Hot days"}})
+    plain_cfg = {k: v for k, v in cfg.items() if k != "climate"}  # the city without its climate driver
+    (d / "plain.yaml").write_text(yaml.safe_dump(plain_cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    if not any(p["quantity"] == "hot_days" for p in cfg["pathways"]):
+        cfg["pathways"].append({"quantity": "hot_days", "label": {"en": "Hot days"}})
     cfg["climate"] = {
         "driver": "driver.csv",
         "series": ["final_energy", "hot_days"],
@@ -58,7 +61,7 @@ def adapters(tmp_path_factory):
     }
     (d / "dashboard.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
     with_climate = SDAdapter(d / "dashboard.yaml", str(SD), workers=1)
-    plain = SDAdapter(CITY / "dashboard.yaml", str(SD), workers=1)
+    plain = SDAdapter(d / "plain.yaml", str(SD), workers=1)
     yield with_climate, plain
     with_climate.close()
     plain.close()

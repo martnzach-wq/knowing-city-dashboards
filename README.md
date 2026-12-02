@@ -9,7 +9,7 @@ SD model and one configuration per city.
 
 | City | Reference | Strategy | Status |
 |---|---|---|---|
-| Tallinn | BAU (MAED-City, PI = 0) | KNOWING core pathway (D3.3 Fig. 77, Tables 31–34) | mitigation levers and targets (reported); climate and adaptation in preparation |
+| Tallinn | BAU (MAED-City, PI = 0) | KNOWING core pathway (D3.3 Fig. 77, Tables 31–34) | mitigation and adaptation levers, targets (reported), climate members and band (ISIMIP3b) |
 
 ## Layout
 ```

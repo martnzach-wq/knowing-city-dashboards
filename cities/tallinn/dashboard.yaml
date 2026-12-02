@@ -249,6 +249,23 @@ pathways:
     label: {en: Cooling electricity of households}
     unit: {en: GWh}
     help: {en: "Household cooling electricity (MAED-City row scaled with the cooling degree days of the run)."}
+  # ---- climate hazards of the chosen climate member (ISIMIP3b, 21-year means; decision K12) ----
+  - quantity: summer_days
+    label: {en: Summer days}
+    unit: {en: days per year}
+    help: {en: "Days with a maximum temperature of 25 °C or more, mean over 21 years around each year (ISIMIP3b, bias-adjusted, 0.5° grid cell of Tallinn; no urban heat island)."}
+  - quantity: hot_days
+    label: {en: Hot days}
+    unit: {en: days per year}
+    help: {en: "Days with a maximum temperature of 30 °C or more (ISIMIP3b, as summer days)."}
+  - quantity: tropical_nights
+    label: {en: Tropical nights}
+    unit: {en: nights per year}
+    help: {en: "Nights with a minimum temperature of 20 °C or more (ISIMIP3b, as summer days)."}
+  - quantity: heating_degree_days
+    label: {en: Heating degree days}
+    unit: {en: "K·d (base 15.5 °C)"}
+    help: {en: "Heating degree days of the climate member (base 15.5 °C as MAED-City; ISIMIP3b level, which lies below the MAED-City 3,800 of 2019). The energy model takes the member's change since 2019 on top of the MAED-City path 3,800 -> 3,400 (decision K12)."}
 stacks:
   emissions:
     - {quantity: emissions_transport, label: {en: Transport}, unit: {en: kt CO2}}
@@ -322,10 +339,25 @@ tags:
   hot_day_tmax_change: {theme: adaptation, goal: adaptation, sector: all}
   hot_day_tmin_change: {theme: adaptation, goal: adaptation, sector: all}
   cooling_electricity_gwh: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
+  summer_days: {theme: adaptation, goal: adaptation, sector: all}
+  hot_days: {theme: adaptation, goal: adaptation, sector: all}
+  tropical_nights: {theme: adaptation, goal: adaptation, sector: all}
+  heating_degree_days: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
 presets:
   pathway:
     label: {en: "KNOWING core pathway (all m = 1)"}
     help: {en: "Every lever at its pathway level (D3.3 Fig. 77)."}
+climate:
+  driver: data/climate_driver.csv
+  label: {en: Climate member}
+  reference_label: {en: "as D3.3 (WRF driven by MPI-ESM1-2-HR, SSP5-8.5)"}
+  indicator_member: mpi-esm1-2-hr/ssp585
+  # heating: the MAED-City rows follow 3,800 (2019) -> 3,400 (2050) HDD, base 15.5 °C (D3.3 Fig. 6, Table 7) [T];
+  # half of the service rows is space heating [A]
+  hdd: {column: hdd155, anchor: {2019: 3800}, reference: {2019: 3800, 2050: 3400}, services_share: 0.5}
+  # cooling: MAED-City CDD 8.6 (2019) -> 15 (2050) (D3.3 Table 7) [T]
+  cdd: {column: cdd22, anchor: {2019: 8.6}, reference: {2019: 8.6, 2050: 15.0}}
+  indicators: {summer_days: summer_days, hot_days: hot_days, tropical_nights: tropical_nights, heating_degree_days: hdd155}
 references:
   bau: {label: {en: "BAU (MAED-City reference)"}, pi: 0.0}
 data_gaps: data/data_gap_register.csv

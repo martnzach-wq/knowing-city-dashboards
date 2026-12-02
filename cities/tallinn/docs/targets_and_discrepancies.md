@@ -106,3 +106,28 @@ reference, and the SD microclimate submodel at the pathway after the fit of deci
 
 PALM's daytime cooling is complete in 2030, the SD path grows with the trees (young trees counted as mature ten years
 on); one scale per output leaves up to 0.05 K. The cooling degree days are unchanged by the fit. Register TMC1.
+
+## Climate members (ISIMIP3b) against MAED-City
+
+The dashboard offers the 15 ISIMIP3b members of Tallinn's grid cell (5 GCMs × 3 SSPs, `data/climate_driver.csv`) and
+the reference choice "as D3.3" (WRF driven by MPI-ESM1-2-HR, SSP5-8.5), which keeps the MAED-City paths (decisions
+K12, K17). A member enters the energy model as its change since 2019 on top of these paths.
+
+| 21-year means, 2019 → 2050 | MAED-City (D3.3) | ISIMIP MPI-ESM1-2-HR SSP5-8.5 | 15 members (range of the change) |
+|---|---|---|---|
+| heating degree days (15.5 °C) | 3,800 → 3,400 (−400) | 3,349 → 3,057 (−292) | −84 to −797, median −449 |
+| cooling degree days (22 °C) | 8.6 → 15 (+6.4) | 5.6 → 15.1 (+9.5) | +3.6 to +69.9, median +10.5 |
+| summer days (≥ 25 °C) | – | 13 → 20 | +2.7 to +34.9 |
+| hot days (≥ 30 °C) | – | 0.3 → 1.2 | +0.1 to +9.9 |
+| tropical nights (≥ 20 °C) | – | 0.2 → 1.1 | 0 to +5.8 |
+
+The ISIMIP level of the heating degree days lies about 450 below MAED-City (grid cell with sea, station and period
+differences); only the change enters the model. The MPI member of ISIMIP warms more slowly in winter than the WRF
+trend of D3.3 (−292 against −400 degree days).
+
+Effect on the pathway in 2050 over the 15 members: final energy 6.63–7.10 TWh (reference 6.89), total CO2
+142–148 kt (reference 144), CO2 within the city unchanged at 57 kt (heating comes mostly from district heat and heat
+pumps), household cooling electricity 0.3–2.0 GWh (reference 0.4). The hazard indicators belong to the grid cell
+and carry no urban heat island (register TCL2); the half of the service rows that follows the heating degree days is
+an assumption (TCL1).
+

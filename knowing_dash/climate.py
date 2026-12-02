@@ -1,7 +1,7 @@
 """Climate driver of a city from ISIMIP3b (bias-adjusted to W5E5, daily, 0.5 degree): point series for the city and
 yearly indicators per climate member, as expected values over a 21-year window around each year (no weather noise).
 
-    python -m knowing_dash.climate fetch  <city dir> --lat 59.44 --lon 24.75       submit and collect ISIMIP jobs
+    python -m knowing_dash.climate fetch  <city dir> --lat 59.44 --lon 24.75   ISIMIP jobs (needs netCDF4)
     python -m knowing_dash.climate build  <city dir>      indicators -> <city dir>/data/climate_driver.csv
 
 `fetch` keeps its state in <city dir>/data/raw/isimip_jobs.json (git-ignored with the raw files) and can be rerun
@@ -85,7 +85,7 @@ def fetch(city_dir: Path, lat: float, lon: float, poll: bool = True) -> dict:
             if job["status"] == "finished":
                 with urllib.request.urlopen(job["file_url"], timeout=600) as r:
                     zf = zipfile.ZipFile(io.BytesIO(r.read()))
-                frames = [pd.read_csv(zf.open(n)) for n in zf.namelist() if n.endswith(".csv")]
+                frames = [_nc_point(zf.read(n), key.rsplit("_", 1)[1]) for n in zf.namelist() if n.endswith(".nc")]
                 pd.concat(frames, ignore_index=True).to_csv(raw / f"{key}.csv", index=False)
                 state[key]["status"] = "collected"
             elif job["status"] == "failed":
@@ -96,6 +96,19 @@ def fetch(city_dir: Path, lat: float, lon: float, poll: bool = True) -> dict:
         if not left or not poll:
             return state
         time.sleep(60)
+
+
+def _nc_point(data: bytes, var: str) -> pd.DataFrame:
+    """One point file of a select_point job (NetCDF4, days since a reference date) as a table time, var (K)."""
+    import netCDF4  # needed only to collect ISIMIP jobs (extra "climate")
+
+    with netCDF4.Dataset("point.nc", memory=data) as d:
+        t = d.variables["time"]
+        unit, since = t.units.split(" since ")
+        if unit != "days" or getattr(t, "calendar", "standard") not in ("standard", "gregorian", "proleptic_gregorian"):
+            raise ValueError(f"unexpected time axis: {t.units}, {getattr(t, 'calendar', None)}")
+        time = pd.Timestamp(since) + pd.to_timedelta(t[:].astype(float), unit="D")
+        return pd.DataFrame({"time": time, var: d.variables[var][:].ravel().astype(float)})
 
 
 def load_daily(city_dir: Path) -> pd.DataFrame:
@@ -117,7 +130,7 @@ def load_daily(city_dir: Path) -> pd.DataFrame:
 
 
 def _read_point(path: Path, var: str) -> pd.DataFrame:
-    """One ISIMIP select_point csv: a time column and the variable in K -> degC, indexed by date."""
+    """One collected point series (csv written by `fetch`): a time column and the variable in K -> degC, by date."""
     d = pd.read_csv(path)
     tcol = next(c for c in d.columns if c.lower() in ("time", "date"))
     vcol = (
@@ -125,7 +138,11 @@ def _read_point(path: Path, var: str) -> pd.DataFrame:
         if any(var in c.lower() for c in d.columns)
         else next(c for c in d.columns if c != tcol)
     )
-    s = pd.Series(d[vcol].to_numpy(float) - 273.15, index=pd.to_datetime(d[tcol]).dt.normalize(), name=var)
+    s = pd.Series(
+        d[vcol].to_numpy(float) - 273.15,
+        index=pd.DatetimeIndex(pd.to_datetime(d[tcol]).dt.normalize(), name="date"),
+        name=var,
+    )
     return s[~s.index.duplicated()].to_frame()
 
 
