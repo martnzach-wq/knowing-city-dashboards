@@ -1,8 +1,8 @@
 # Tallinn targets (outcomes) for the dashboard and the backcast, from KNOWING D3.3 Table 4 (city targets of the
 # SECAP "Climate-neutral Tallinn 2030" and the transport targets) and Table 6 (KPIs of the KNOWING pathway). Edit or add targets here; outcomes without a
 # bound are context only. Quantities are columns of regsim strategy_outcomes. Open questions and discrepancies:
-# docs/targets_and_discrepancies.md. Targets are reported until the residual for 2050 is derived (decision K4, T5);
-# the SECAP values enter as changes against 2019, the pathway KPIs of D3.3 Table 6 as targets (decision K15).
+# docs/targets_and_discrepancies.md. The CO2 per capita targets are hard (the backcast solves for them, decision K18), the
+# others reported; the SECAP values enter as changes against 2019, the pathway KPIs of D3.3 Table 6 as targets (decision K15).
 region: tallinn
 name: KNOWING core pathway, targets of D3.3 Tables 4 and 6
 base_year: 2019
@@ -12,13 +12,7 @@ outcomes:
     relative_to: 2019
     values: {2030: -0.447, 2035: -0.612, 2040: -0.762, 2050: -0.956}
     bound: max
-    source: {document: "KNOWING D3.3", section: "Table 6 (MAED-City KPIs of the CETS)", note: "[L] CO2 per capita within the city 2.06 t (2019) -> 1.14 / 0.80 / 0.49 / 0.09 t (2030 / 2035 / 2040 / 2050); pathway values of the KNOWING scenario, not a council decision; as change against 2019, because the model's 2019 value is 10 % lower (emission factors per carrier)"}
-  # ---- climate neutrality 2050: residual of the model sectors, provisional (decision K4, T5) ----
-  - quantity: emissions_territorial
-    relative_to: 2019
-    values: {2050: -0.90}
-    bound: max
-    source: {document: "KNOWING D3.3", section: "Table 4 (city targets)", note: "[A] climate neutrality by 2050 (~ -80 % GHG against 1990 in Table 4); read as at least -90 % of the CO2 within the city against 2019 until the residual is derived as for Vienna R1 (T5)"}
+    source: {document: "KNOWING D3.3", section: "Table 6 (MAED-City KPIs of the CETS)", note: "[L] CO2 per capita within the city 2.06 t (2019) -> 1.14 / 0.80 / 0.49 / 0.09 t (2030 / 2035 / 2040 / 2050); pathway values of the KNOWING scenario, not a council decision; as change against 2019. The value of 2050 is the residual of the model sectors under climate neutrality (decision K18, as Vienna R1): about 47 kt, mostly transport"}
   # ---- transport: SECAP targets as change against 2019 ----
   - quantity: emissions_transport
     relative_to: 2019
@@ -42,4 +36,4 @@ outcomes:
     source: {document: "KNOWING D3.3", section: "Table 4 (city targets)", note: "[L] context: total below 2.36 MtCO2eq in 2030 (SECAP 2030); met in the model already under BAU (1.30 Mt), because the emissions of imported electricity fall with the Estonian grid (oil shale phase-out)"}
   - quantity: emissions_total
     values: {2050: null}
-    source: {document: "KNOWING D3.3", section: "Table 4 (city targets)", note: "[L] climate neutrality by 2050 (~ -80 % GHG against 1990); provisional target above (emissions_territorial 2050)"}
+    source: {document: "KNOWING D3.3", section: "Table 4 (city targets)", note: "[L] climate neutrality by 2050 (~ -80 % GHG against 1990); the residual of the model sectors is the CO2 per capita of the KNOWING pathway in 2050 (target above, decision K18)"}

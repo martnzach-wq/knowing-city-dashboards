@@ -47,3 +47,16 @@ def test_lowest_setting_reproduces_the_reference(adapter):
     run = adapter.run(adapter.reference_multipliers(), {})
     cols = [c for c in ref.columns if c in run.columns]
     assert np.allclose(run[cols].to_numpy(), ref[cols].to_numpy(), rtol=1e-9, atol=1e-9, equal_nan=True)
+
+
+def test_backcast_presets_meet_the_hard_targets(adapter):
+    """Every saved backcast solution (preset with a file) still meets the hard targets: it must be solved again when
+    the model or the targets change."""
+    from regsim.app.strategy_adapter import target_status
+
+    hard = [t for t in adapter.targets if t.hard]
+    for name, p in adapter.presets.items():
+        if not adapter.cfg.presets[name].file or not hard:
+            continue
+        status = target_status(adapter.run(p["multipliers"], p["options"]), hard)
+        assert (status.margin >= -1e-3).all(), name

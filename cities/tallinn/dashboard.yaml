@@ -194,10 +194,9 @@ levers:
     apply: {microclimate: unsealing}
 targets:
   file: strategy.yaml
-  hard: []
+  hard: [emissions_territorial_per_capita]
   labels:
-    emissions_territorial_per_capita: {en: "CO2 per capita within the city (KNOWING pathway KPI)"}
-    emissions_territorial: {en: "CO2 within the city (climate neutrality, provisional)"}
+    emissions_territorial_per_capita: {en: "CO2 per capita within the city (KNOWING pathway KPI; 2050: residual)"}
     emissions_transport: {en: Transport CO2 emissions}
     trip_share_sustainable: {en: "Walking, cycling and PT share of trips"}
   percent: [trip_share_sustainable]
@@ -209,12 +208,12 @@ pathways:
   - quantity: emissions_territorial
     label: {en: "CO2 emissions within the city"}
     unit: {en: kt CO2}
-    help: {en: "Direct fuel use and local generation, without imported electricity. Target 2050: at least -90 % against 2019 (climate neutrality, provisional until the residual is derived)."}
+    help: {en: "Direct fuel use and local generation, without imported electricity. The climate-neutrality target is the residual of 2050 on the per-capita chart."}
   - quantity: emissions_territorial_per_capita
     label: {en: "CO2 per capita within the city"}
     unit: {en: "% against 2019"}
     relative_to: 2019
-    help: {en: "Without imported electricity. Targets: the KPIs of the KNOWING pathway (D3.3 Table 6, 2.06 t in 2019 to 1.14 / 0.80 / 0.49 / 0.09 t), as change against 2019."}
+    help: {en: "Without imported electricity. Hard targets: the KPIs of the KNOWING pathway (D3.3 Table 6, 2.06 t in 2019 to 1.14 / 0.80 / 0.49 / 0.09 t), as change against 2019; the value of 2050 is the residual under climate neutrality (about 47 kt, mostly transport)."}
   - quantity: emissions_transport
     label: {en: Transport CO2 emissions}
     unit: {en: kt CO2}
@@ -347,6 +346,14 @@ presets:
   pathway:
     label: {en: "KNOWING core pathway (all m = 1)"}
     help: {en: "Every lever at its pathway level (D3.3 Fig. 77)."}
+  deviation:
+    label: {en: "Backcast: closest to the pathway"}
+    help: {en: "Lever multiples that meet every hard target (CO2 per capita within the city 2030-2050) closest to the pathway (min sum (m - 1)^2); python -m knowing_dash.backcast cities/tallinn/dashboard.yaml deviation."}
+    file: results/backcast_deviation.json
+  effort:
+    label: {en: "Backcast: least effort"}
+    help: {en: "Lever multiples that meet every hard target with the least total effort (min sum m / hi); every lever counts alike, whatever its cost (no cost data yet)."}
+    file: results/backcast_effort.json
 climate:
   driver: data/climate_driver.csv
   label: {en: Climate member}

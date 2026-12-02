@@ -9,7 +9,7 @@ SD model and one configuration per city.
 
 | City | Reference | Strategy | Status |
 |---|---|---|---|
-| Tallinn | BAU (MAED-City, PI = 0) | KNOWING core pathway (D3.3 Fig. 77, Tables 31–34) | mitigation and adaptation levers, targets (reported), climate members and band (ISIMIP3b) |
+| Tallinn | BAU (MAED-City, PI = 0) | KNOWING core pathway (D3.3 Fig. 77, Tables 31–34) | mitigation and adaptation levers, CO2 targets (hard) and backcast, climate members and band (ISIMIP3b) |
 
 ## Layout
 ```
@@ -32,6 +32,8 @@ python -m knowing_dash.app cities/tallinn/dashboard.yaml     # http://127.0.0.1:
 ```
 On Windows, with the repositories side by side and the Python environment `.venv` in their common folder (set up
 by `knowing-sd-vienna\dashboard\setup_windows.ps1`), start a city with `start_city.bat tallinn`.
+
+Backcast of a city (lever multiples that meet the hard targets): `python -m knowing_dash.backcast cities/<city>/dashboard.yaml deviation|effort`.
 
 Tests: `python -m pytest tests` (the city tests need the SD model next to this repository or `KNOWING_SD_MODEL`).
 Tallinn targets and open questions: `cities/tallinn/docs/targets_and_discrepancies.md`.
