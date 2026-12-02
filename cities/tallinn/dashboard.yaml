@@ -8,7 +8,6 @@ languages: [en]
 pi: 1.0
 sectors:
   mobility: {en: Mobility}
-  fleet: {en: Vehicle fleet and freight}
   buildings: {en: Buildings and industry}
   supply: {en: Power and district heat}
   adaptation: {en: Urban climate adaptation}
@@ -24,6 +23,7 @@ levers:
     sector: mobility
     label: {en: Road capacity reduction}
     level: {en: "car capacity -5 / -15 / -25 % (2030 / 2040 / 2050) [T]"}
+    level_format: {template: {en: "car capacity −{5} / −{15} / −{25} % (2030 / 2040 / 2050)"}}
     help: {en: "30 km/h and street reallocation along the SUMP network reduce road capacity for cars (Table 31 no. 1)."}
     gaps: [TMOB1]
     apply: {mobility: capacity}
@@ -31,6 +31,7 @@ levers:
     sector: mobility
     label: {en: Parking management}
     level: {en: "parking cost +10 / +20 / +30 % [T]"}
+    level_format: {template: {en: "parking cost +{10} / +{20} / +{30} % (2030 / 2040 / 2050)"}}
     help: {en: "Higher hourly parking cost (Table 31 no. 2); acts on each coping type by its compliance (D3.3 Table 30)."}
     gaps: [TMOB1]
     apply: {mobility: parking}
@@ -38,6 +39,7 @@ levers:
     sector: mobility
     label: {en: Area toll}
     level: {en: "10 / 15 / 20 EUR per entry [T]"}
+    level_format: {template: {en: "{10} / {15} / {20} EUR per entry (2030 / 2040 / 2050)"}}
     help: {en: "Charge for entering the central area (Table 31 no. 3)."}
     gaps: [TMOB1]
     apply: {mobility: area_toll}
@@ -45,6 +47,7 @@ levers:
     sector: mobility
     label: {en: Citywide road pricing}
     level: {en: "0.10 / 0.30 / 0.50 EUR per km [T]"}
+    level_format: {template: {en: "{0.10} / {0.30} / {0.50} EUR per km (2030 / 2040 / 2050)"}}
     help: {en: "Distance-based charge for car trips in the whole city (Table 31 no. 4)."}
     gaps: [TMOB1]
     apply: {mobility: road_pricing}
@@ -52,6 +55,7 @@ levers:
     sector: mobility
     label: {en: Cycling network}
     level: {en: "SUMP cycling measures 66 % by 2030, 100 % by 2040 [T]"}
+    level_format: {template: {en: "SUMP cycling measures {66} % by 2030, {100} % by 2040"}}
     help: {en: "Core network and citywide cycling improvements of the SUMP and Development Strategy 2035 (Table 31 no. 5), as lower perceived effort of cycling."}
     gaps: [TMOB1]
     apply: {mobility: cycling}
@@ -59,6 +63,7 @@ levers:
     sector: mobility
     label: {en: "Rail, tram and bus services"}
     level: {en: "PT travel time -5 / -15 / -25 % [T]"}
+    level_format: {template: {en: "PT travel time −{5} / −{15} / −{25} % (2030 / 2040 / 2050)"}}
     help: {en: "Expanded rail, tram and bus services with better feeders (Table 31 no. 6)."}
     gaps: [TMOB1]
     apply: {mobility: pt_traveltime}
@@ -66,6 +71,7 @@ levers:
     sector: mobility
     label: {en: 15-minute city}
     level: {en: "5 % shorter trips from 2030 [T]"}
+    level_format: {template: {en: "{5} % shorter trips from 2030"}}
     help: {en: "Co-located jobs, services and amenities shorten trips (Table 31 no. 7). Fig. 77 names a land-use mix of +5 / +10 / +15 %; the model keeps 5 % (see discrepancies)."}
     gaps: [TMOB1, TMOB2]
     apply: {mobility: distance}
@@ -78,16 +84,17 @@ levers:
     apply: {mobility: car_passenger}
   # ---- fleet and freight ----
   - key: ev
-    sector: fleet
+    sector: mobility
     label: {en: Fleet transformation}
     level: {en: "zero-emission car share 18 / 45 / 80 % (2030 / 2040 / 2050) [T]"}
+    level_format: {template: {en: "zero-emission car share {0.16:18} / {0.28:45} / {0.4:80} % (2030 / 2040 / 2050)"}}
     help: {en: "Regulations, bonus schemes and the EU ban on new combustion cars from 2035 (Table 31 no. 8). Above 1: more of the gap between BAU and the pathway closed; 1.25 is a full zero-emission fleet in 2050."}
     hi: 1.25
     effect: exogenous path
     gaps: [TMOB3]
     apply: {mobility: ev}
   - key: freight
-    sector: fleet
+    sector: mobility
     label: {en: Freight and other transport energy}
     level: {en: "MAED-City CETS path of freight and other transport fuels [T]"}
     help: {en: "Energy use of freight and other transport moves from the MAED-City BAU to the CETS rows."}
@@ -171,6 +178,7 @@ levers:
     sector: adaptation
     label: {en: Tree planting}
     level: {en: "3,805 trees by 2030, 2,527 more by 2040, 3,804 more by 2050 (PALM-4U scenarios) [T]"}
+    level_format: {template: {en: "{3805} trees by 2030, {2527} more by 2040, {3804} more by 2050"}}
     help: {en: "Urban and peri-urban tree planting for shade and cooling (Table 34 no. 5); acts on the hot-day temperature and the cooling degree days."}
     effect: modelled
     gaps: [TMC1]
@@ -179,6 +187,7 @@ levers:
     sector: adaptation
     label: {en: Unsealing and renaturalisation}
     level: {en: "streets 22 ha and heat hotspots 122 ha by 2040 (PALM-4U scenarios) [T]"}
+    level_format: {template: {en: "streets {22} ha and heat hotspots {122} ha unsealed by 2040"}}
     help: {en: "Desealing of streets, parking spaces and hotspots and renaturalisation of sealed areas (Table 34 nos. 6-8)."}
     effect: modelled
     gaps: [TMC1]

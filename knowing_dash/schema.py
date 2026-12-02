@@ -23,10 +23,14 @@ class _Model(BaseModel):
 class LevelFormat(_Model):
     """How a lever at multiple m is written in natural units.
 
-    multiple:   "m × (level)"
+    multiple:   the level at m (`template`), else "share of the strategy level" with the level as text
     linear:     offset + m × slope, with a unit (e.g. installed capacity)
     tempo:      target year = base + (stated - base) / m
     accelerate: below or at 1 as multiple; above 1 "level; path m× faster (state of base + span in year)"
+
+    `template`: the level with its numbers in braces, written in English number format: {25} is 25 at m = 1 and
+    m × 25 otherwise (a measure that is absent in the reference); {0.4:80} is 0.4 in the reference and 80 at m = 1,
+    linear in m (a path between reference and strategy).
     """
 
     kind: Literal["multiple", "linear", "tempo", "accelerate"] = "multiple"
@@ -36,6 +40,7 @@ class LevelFormat(_Model):
     base: int = 2024
     stated: int = 2030
     span: int = 15
+    template: Text = Field(default_factory=dict)
 
 
 class LeverDef(_Model):

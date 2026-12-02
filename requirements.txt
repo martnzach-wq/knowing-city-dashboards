@@ -2,7 +2,7 @@
 # city (python -m pytest tests). regsim is installed without its heavy dependencies (PyTorch etc.), which the
 # dashboard does not load:
 #   pip install -r requirements.txt
-#   pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@6efb7c4f356e620adfb9d9a43ff32338af2bb6b6"
+#   pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@f6a0a5f25a435f0637e6b52344994ea73daee528"
 #   pip install --no-deps -e .
 # The SD model is not a package: clone https://github.com/martnzach-wq/KNOWING-integrated-SD-model.git next to this
 # repository and check out commit 80566622166e9b369759ada8949d0f8c61c648f0.

@@ -12,8 +12,18 @@ def _lever(**kw):
 
 
 def test_level_formats():
-    assert level_text(_lever(), 1.5, "en") == "1.50 × (level)"
-    assert level_text(_lever(), 1.5, "de") == "1.50 × (Niveau)"
+    assert level_text(_lever(), 1.0, "en") == "level"
+    assert level_text(_lever(), 0.71, "en") == "71 % of the strategy level (strategy: level)"
+    assert level_text(_lever(), 0.71, "de") == "71 % des Strategie-Niveaus (strategy: Niveau)".replace(
+        "strategy", "Strategie"
+    )
+    assert level_text(_lever(), 0.0, "en") == "reference, without the measure"
+    path = _lever(effect="exogenous path")
+    assert level_text(path, 0.5, "en") == "50 % of the way from the reference to the strategy path (strategy: level)"
+    tpl = _lever(level_format={"template": {"en": "+{10} / {20} %, share {0.4:80} %"}})
+    assert level_text(tpl, 1.0, "en") == "+10 / 20 %, share 80 %"
+    assert level_text(tpl, 0.71, "en") == "+7.1 / 14 %, share 57 %"
+    assert level_text(tpl, 0.0, "de") == "+0 / 0 %, share 0,4 %"
     lin = _lever(level_format={"kind": "linear", "offset": 40, "slope": 760, "unit": {"en": "MWp 2030"}})
     assert level_text(lin, 2.0, "en") == "1,560 MWp 2030"
     assert level_text(lin, 2.0, "de") == "1.560 MWp 2030"
@@ -21,8 +31,9 @@ def test_level_formats():
     assert level_text(tempo, 1.45, "en") == "target year 2035"
     assert level_text(tempo, 0.0, "en") == "–"
     acc = _lever(level_format={"kind": "accelerate", "base": 2025, "span": 15})
-    assert level_text(acc, 1.5, "en") == "level; path 1.50× faster (2040 state in 2035)"
-    assert level_text(acc, 0.8, "en") == "0.80 × (level)"
+    assert level_text(acc, 1.5, "en") == "level; path 1.50 times as fast (2040 state in 2035)"
+    assert level_text(acc, 1.5, "de") == "Niveau; Pfad 1,50-mal so schnell (Stand 2040 schon 2035)"
+    assert level_text(acc, 0.8, "en") == "80 % of the strategy level (strategy: level)"
 
 
 def test_schema_round_trip_and_strictness(tmp_path):

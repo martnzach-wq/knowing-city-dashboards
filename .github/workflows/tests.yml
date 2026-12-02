@@ -15,6 +15,6 @@ jobs:
           python-version: "3.12"
       - run: |
           pip install -r requirements.txt pytest
-          pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@6efb7c4f356e620adfb9d9a43ff32338af2bb6b6"
+          pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@f6a0a5f25a435f0637e6b52344994ea73daee528"
           pip install --no-deps -e .
       - run: KNOWING_SD_MODEL=$GITHUB_WORKSPACE/knowing-integrated-sd-model python -m pytest -q tests
