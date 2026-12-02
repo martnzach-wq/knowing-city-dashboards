@@ -196,7 +196,8 @@ targets:
   file: strategy.yaml
   hard: []
   labels:
-    emissions_total: {en: "CO2 emissions, total (with imported electricity)"}
+    emissions_territorial_per_capita: {en: "CO2 per capita within the city (KNOWING pathway KPI)"}
+    emissions_territorial: {en: "CO2 within the city (climate neutrality, provisional)"}
     emissions_transport: {en: Transport CO2 emissions}
     trip_share_sustainable: {en: "Walking, cycling and PT share of trips"}
   percent: [trip_share_sustainable]
@@ -204,20 +205,25 @@ pathways:
   - quantity: emissions_total
     label: {en: "CO2 emissions, total (with imported electricity)"}
     unit: {en: kt CO2}
-    help: {en: "Direct fuel use, local generation and imported electricity. SECAP target 2030: below 2.36 Mt CO2eq (boundary to be aligned, reported)."}
+    help: {en: "Direct fuel use, local generation and imported electricity. The SECAP value of 2.36 Mt CO2eq in 2030 is met already under BAU, because the emissions of imported electricity fall with the Estonian grid; it is context, not a target."}
   - quantity: emissions_territorial
     label: {en: "CO2 emissions within the city"}
     unit: {en: kt CO2}
-    help: {en: "Direct fuel use and local generation, without imported electricity (the MAED-City KPI of D3.3 Table 6)."}
+    help: {en: "Direct fuel use and local generation, without imported electricity. Target 2050: at least -90 % against 2019 (climate neutrality, provisional until the residual is derived)."}
+  - quantity: emissions_territorial_per_capita
+    label: {en: "CO2 per capita within the city"}
+    unit: {en: "% against 2019"}
+    relative_to: 2019
+    help: {en: "Without imported electricity. Targets: the KPIs of the KNOWING pathway (D3.3 Table 6, 2.06 t in 2019 to 1.14 / 0.80 / 0.49 / 0.09 t), as change against 2019."}
   - quantity: emissions_transport
     label: {en: Transport CO2 emissions}
     unit: {en: kt CO2}
-    help: {en: "Transport in the model area (ABM light). Targets 550 kt (2025) and 390 kt (2030) refer to the SECAP accounting (reported)."}
+    help: {en: "Transport in the model area (ABM light). The SECAP targets 550 kt (2025) and 390 kt (2030) enter as change against an estimated 767 kt in 2019: -28 % and -49 %."}
   - quantity: trip_share_sustainable
     label: {en: "Walking, cycling and PT share of trips"}
     unit: {en: "% of trips"}
     scale: 100
-    help: {en: "Share of the residents' trips; the targets 50 % (2025) and 70 % (2035) refer to residents of the Tallinn region (reported)."}
+    help: {en: "Share of the residents' trips; the target 70 % (2035) refers to residents of the Tallinn region; 50 % (2025) is met already in 2019 (context)."}
   - quantity: final_energy
     label: {en: Final energy demand}
     unit: {en: TWh}
@@ -301,6 +307,7 @@ facets:
 tags:
   emissions_total: {theme: emissions, goal: mitigation, sector: all}
   emissions_territorial: {theme: emissions, goal: mitigation, sector: all}
+  emissions_territorial_per_capita: {theme: emissions, goal: mitigation, sector: all}
   emissions: {theme: emissions, goal: mitigation, sector: all}
   emissions_transport: {theme: emissions, goal: mitigation, sector: transport}
   trip_share_sustainable: {theme: mobility, goal: mitigation, sector: transport}

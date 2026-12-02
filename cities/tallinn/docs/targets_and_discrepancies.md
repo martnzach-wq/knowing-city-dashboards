@@ -1,19 +1,39 @@
 # Tallinn: targets, open questions and discrepancies
 
-Targets of KNOWING D3.3 Table 4 against the SD model (`city_config.TALLINN`) under BAU (PI = 0) and the KNOWING
-core pathway (all levers m = 1). The targets live in `cities/tallinn/strategy.yaml` (`outcomes`); change or add them
-there. All are **reported** for now. They become hard targets once the 2007 baseline and the accounting boundary
-are aligned (decision K4, register TG1–TG3).
+Targets of KNOWING D3.3 Tables 4 and 6 against the SD model (`city_config.TALLINN`) under BAU (every lever at its
+lowest setting) and the KNOWING core pathway (all levers m = 1). The targets live in `cities/tallinn/strategy.yaml`
+(`outcomes`); change or add them there. All are **reported** until the residual for 2050 is derived (decisions K4,
+K15, T5).
 
-## Targets
+## Targets in the dashboard
+
+The SECAP values of Table 4 count a wider boundary than the model and are met by the model already under BAU, so
+they cannot separate the pathway from BAU. The dashboard therefore uses targets on the model's own boundary
+(decision K15):
+
+| Target | Model quantity | Target | BAU | Pathway | Status (pathway) |
+|---|---|---|---|---|---|
+| KNOWING pathway KPI 2030 (D3.3 Table 6: 2.06 → 1.14 t per capita) | `emissions_territorial_per_capita`, change against 2019 | −44.7 % | −5.1 % | −36.5 % | missed by 8.2 pp |
+| … 2035 (0.80 t) | | −61.2 % | −6.9 % | −52.5 % | missed by 8.7 pp |
+| … 2040 (0.49 t) | | −76.2 % | −8.4 % | −67.2 % | missed by 9.0 pp |
+| … 2050 (0.09 t) | | −95.6 % | −11.0 % | −94.0 % | missed by 1.6 pp |
+| climate neutrality 2050, provisional | `emissions_territorial`, change against 2019 | −90 % | +6.4 % | −92.9 % | met |
+| transport 2025, SECAP 550 kt against an estimated 767 kt in 2019 | `emissions_transport`, change against 2019 | −28.3 % | −1.3 % | −13.0 % | missed |
+| transport 2030, SECAP 390 kt | | −49.2 % | −2.7 % | −31.5 % | missed |
+| 70 % of trips by PT, foot or bicycle in 2035 | `trip_share_sustainable` | 70 % | 57.5 % | 68.3 % | missed by 1.7 pp |
+
+The SECAP transport value for 2019 is estimated [A]: BAU transport about 850 kt in 2030 (28 % of 3,029 kt), +25 %
+against 2007 (about 680 kt), linear between 2007 and 2030 gives 767 kt in 2019 (register TG3).
+
+## Targets of D3.3 Table 4
 
 | Target (D3.3 Table 4) | Model quantity | BAU 2030 | Pathway 2030 | Status | Discrepancy |
 |---|---|---|---|---|---|
-| total below 2.36 Mt CO2eq in 2030 (SECAP) | `emissions_total` (CO2, with imported electricity) | 1,303 kt | 1,117 kt | met by a wide margin | boundary: the model counts CO2 of fuel use, local generation and imported electricity in the ABM light / MAED-City area; the SECAP counts CO2eq, probably with more sources; 2019 in the model 2,495 kt. TG1 |
+| total below 2.36 Mt CO2eq in 2030 (SECAP) | `emissions_total` (CO2, with imported electricity) | 1,303 kt | 1,117 kt | context: met under BAU | the emissions of imported electricity fall from 1,707 kt (2019) to 513 kt (2030) with the Estonian grid (oil shale phase-out); the pathway imports more electricity (589 kt) because it electrifies. TG1 |
 | CO2 −40 % by 2030 against 2007 | – | – | – | not represented | 2007 emissions are not in D3.3. TG1 |
-| climate neutrality 2050 (~ −80 % GHG against 1990) | `emissions_total` | 905 kt (2050) | 144 kt (2050) | context | "neutral" and "−80 %" disagree; the residual of the model sectors is to be derived as for Vienna R1. TG2 |
-| transport 550 kt (2025), 390 kt (2030) | `emissions_transport` | 350 kt | 246 kt | met | the model transport is 360 kt in 2019, while D3.3 gives about 850 kt for 2030 under BAU (28 % of 3,029 kt); 390 kt is not −40 % of the 2007 value implied by 550 kt. TG3 |
-| 50 % (2025) and 70 % (2035) by PT, foot or bicycle | `trip_share_sustainable` | 57 % (2025) | 61 % (2025), 68 % (2035) | 2025 met, 2035 missed by 1.7 pp | target for residents of the Tallinn region, model for the city's residents. TG4 |
+| climate neutrality 2050 (~ −80 % GHG against 1990) | `emissions_territorial`, change against 2019 | +6 % (2050) | −93 % (2050) | provisional target −90 % | "neutral" and "−80 %" disagree; the residual of the model sectors is to be derived as for Vienna R1. TG2 |
+| transport 550 kt (2025), 390 kt (2030) | `emissions_transport` | 350 kt | 246 kt | as change against 2019 (above) | the model transport is 360 kt in 2019, the SECAP accounting about 767 kt; 390 kt is not −40 % of the 2007 value implied by 550 kt. TG3 |
+| 50 % (2025) and 70 % (2035) by PT, foot or bicycle | `trip_share_sustainable` | 57 % (2025) | 61 % (2025), 68 % (2035) | 2025 context (met in 2019), 2035 target | target for residents of the Tallinn region, model for the city's residents. TG4 |
 | at least 90 % of district heat from biomass and waste by 2030 | – | – | – | not represented | the IESopt 2050 state replaces gas boilers by heat pumps and electric boilers, not by biomass; the 2030 target and the 2050 supply state point in different directions. TG5 |
 | fossil-free public transport by 2035 | – | – | – | not represented | PT energy is not a separate model output |
 | hydrogen-powered city by 2050 | – | – | – | qualitative | |
