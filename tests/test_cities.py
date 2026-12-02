@@ -1,6 +1,7 @@
 """Regression tests of every public city (rule K2): the pathway (all m = 1) reproduces the SD model at the scenario
-PI, every lever at its lowest setting reproduces the reference (K14), and the central run equals the saved regression table cities/<city>/results/regression.csv. Needs the SD model
-(KNOWING_SD_MODEL or ../knowing-integrated-sd-model); skipped without it. Update a regression table only on purpose:
+PI, every lever at its lowest setting reproduces the reference (K14), and the central run equals the saved regression
+table cities/<city>/results/regression.csv. Needs the SD model (KNOWING_SD_MODEL or ../knowing-integrated-sd-model);
+skipped without it. Update a regression table only on purpose:
 python -m knowing_dash.regression cities/<city>/dashboard.yaml --write"""
 
 import os
