@@ -1,0 +1,12 @@
+# Pinned dependencies the tests ran against (rule K2). Update deliberately, then rerun the regression tests of every
+# city. The SD model is not a package: clone it next to this repository at the given commit.
+numpy
+pandas
+pyyaml
+pydantic>=2
+dash
+plotly
+scipy
+pyarrow
+regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@eec9ecb03be729a1c8a70b600dd8ad5c9013468a
+# knowing-integrated-sd-model: https://github.com/martnzach-wq/KNOWING-integrated-SD-model.git @ d709b68e6f5c133f88cf5e50bd2b1102e8f23775

@@ -1,0 +1,266 @@
+"""Generic adapter of the regsim strategy dashboard for the KNOWING integrated SD model, built from a city
+configuration (`knowing_dash.schema.CityDashboard`).
+
+What a city cannot express as configuration lives in its hook module (`hook:` in the configuration), a python file
+that may define:
+
+    load_model(sd_model_path)                    -> model (default: regsim.causal.sd_knowing.load)
+    init(adapter)                                one-off set-up after the model is loaded (e.g. reference rows)
+    configure(adapter, multipliers, options)     -> city configuration of one run (default: knowing_dash.levers)
+    run(adapter, multipliers, options)           -> results table (default: strategy_outcomes of configure)
+    preset_options(adapter, solution)            -> options of a saved solution (default: solution["options"])
+    reference(adapter, ref)                      -> results of a reference run (default: base city at ref.pi)
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import multiprocessing as mp
+import os
+from pathlib import Path
+from types import ModuleType
+
+import pandas as pd
+from regsim.app.strategy_adapter import (
+    Facet,
+    LeverSpec,
+    OptionSpec,
+    SeriesSpec,
+    StrategyAdapter,
+    TargetSpec,
+)
+
+from knowing_dash import levels
+from knowing_dash.schema import CityDashboard, SeriesDef, TargetsFromStrategy
+
+_ADAPTER: SDAdapter | None = None
+
+
+def _pool_run(args):
+    m, o = args
+    return _ADAPTER.run(m, o)
+
+
+def _pool_init(config_path: str, sd_model: str):
+    """Worker set-up for the "spawn" start method (Windows): each worker builds the adapter once."""
+    global _ADAPTER
+    if _ADAPTER is None:
+        _ADAPTER = SDAdapter(config_path, sd_model, workers=1)
+
+
+def _load_hook(path: Path | None) -> ModuleType | None:
+    if path is None:
+        return None
+    spec = importlib.util.spec_from_file_location(f"knowing_dash_hook_{path.stem}", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _series(s: SeriesDef) -> SeriesSpec:
+    return SeriesSpec(
+        s.quantity, dict(s.label), dict(s.unit), scale=s.scale, relative_to=s.relative_to, help=dict(s.help)
+    )
+
+
+def _tag(v):
+    return tuple(v) if isinstance(v, list) else v
+
+
+class SDAdapter(StrategyAdapter):
+    """StrategyAdapter of one city of the KNOWING SD model, from its dashboard configuration."""
+
+    def __init__(self, config_path: str | Path, sd_model: str, workers: int = 4):
+        global _ADAPTER
+        self.config_path = Path(config_path).resolve()
+        self.root = self.config_path.parent
+        self.cfg = CityDashboard.load(self.config_path)
+        self.sd_model, self.workers, self._pool = sd_model, workers, None
+        c = self.cfg
+        self.hooks = _load_hook(self.root / c.hook if c.hook else None)
+        self.model = self._hook("load_model", None, sd_model) or _default_model(sd_model)
+        self.base = self.model.city(c.city)
+        self.title = dict(c.title)
+        self.sectors = {k: dict(v) for k, v in c.sectors.items()}
+        self.levers = [
+            LeverSpec(
+                lv.key,
+                lv.sector,
+                dict(lv.label),
+                lo=lv.lo,
+                hi=lv.hi,
+                step=lv.step,
+                effect=lv.effect,
+                confidence=lv.confidence,
+                level=dict(lv.level),
+                gaps=tuple(lv.gaps),
+                help=dict(lv.help),
+            )
+            for lv in c.levers
+        ]
+        self._lever_defs = {lv.key: lv for lv in c.levers}
+        self.options = [
+            OptionSpec(o.key, dict(o.label), tuple((v, dict(t)) for v, t in o.choices), o.default) for o in c.options
+        ]
+        self.response_bands = tuple(c.response_bands)
+        self.pathways = [_series(s) for s in c.pathways]
+        self.stacks = {k: [_series(s) for s in v] for k, v in c.stacks.items()}
+        self.lines = {k: [_series(s) for s in v] for k, v in c.lines.items()}
+        self.stacked_lines = tuple(c.stacked_lines)
+        self.help = {k: dict(v) for k, v in c.help.items()}
+        self.facets = [
+            Facet(f.key, dict(f.label), tuple((v, dict(t)) for v, t in f.values), tuple(f.open)) for f in c.facets
+        ]
+        self.tags = {k: {f: _tag(v) for f, v in d.items()} for k, d in c.tags.items()}
+        self.targets = self._targets()
+        if c.climate.series == "all":
+            parts = [p for group in (*self.stacks.values(), *self.lines.values()) for p in group]
+            self.climate_series = [*self.pathways, *parts] if c.climate.option else []
+        else:
+            self.climate_series = [s for s in self._all_series() if s.quantity in c.climate.series]
+        gaps = self.root / c.data_gaps if c.data_gaps else None
+        self.data_gaps = pd.read_csv(gaps) if gaps is not None and gaps.exists() else None
+        self._hook("init", None, self)
+        self.presets = self._presets()
+        self.references = {
+            name: {"label": dict(r.label), "results": self._hook("reference", None, self, r) or self._reference(r)}
+            for name, r in c.references.items()
+        }
+        _ADAPTER = self
+
+    # ---- set-up ---------------------------------------------------------------------------------------------
+    def _hook(self, name: str, default, *args):
+        fn = getattr(self.hooks, name, None) if self.hooks else None
+        return fn(*args) if fn else default
+
+    def _all_series(self) -> list[SeriesSpec]:
+        return [*self.pathways, *(p for g in (*self.stacks.values(), *self.lines.values()) for p in g)]
+
+    def _targets(self) -> list[TargetSpec]:
+        t = self.cfg.targets
+        if isinstance(t, TargetsFromStrategy):
+            from regsim.config import StrategyFile
+
+            strategy = StrategyFile.from_yaml(self.root / t.file)
+            out = []
+            for o in strategy.outcomes:
+                if not o.bound:
+                    continue
+                for y, v in o.values.items():
+                    if v is None:
+                        continue
+                    pct = o.quantity in t.percent
+                    out.append(
+                        TargetSpec(
+                            o.quantity,
+                            y,
+                            v,
+                            dict(t.labels.get(o.quantity, {"en": o.quantity})),
+                            relative_to=o.relative_to,
+                            bound=o.bound,
+                            hard=o.quantity in t.hard,
+                            scale=100.0 if pct else 1.0,
+                            unit="%" if pct else "",
+                        )
+                    )
+            return out
+        return [
+            TargetSpec(
+                x.quantity,
+                x.year,
+                x.value,
+                dict(x.label),
+                relative_to=x.relative_to,
+                bound=x.bound,
+                hard=x.hard,
+                scale=x.scale,
+                unit=x.unit,
+            )
+            for x in t
+        ]
+
+    def _presets(self) -> dict:
+        out = {}
+        for name, p in self.cfg.presets.items():
+            mults, opts = dict(p.multipliers), dict(p.options)
+            if p.file:
+                f = self.root / p.file
+                if not f.exists():
+                    continue
+                sol = json.loads(f.read_text())
+                mults = sol["multipliers"]
+                opts = self._hook("preset_options", None, self, sol) or sol.get("options", opts)
+            out[name] = {"label": dict(p.label), "help": dict(p.help) or None, "multipliers": mults, "options": opts}
+        return out
+
+    def _reference(self, ref) -> pd.DataFrame:
+        from regsim.causal.strategy import strategy_outcomes
+
+        return strategy_outcomes(self.model, self.base, ref.pi)
+
+    # ---- runs -----------------------------------------------------------------------------------------------
+    def configure(self, multipliers: dict, options: dict):
+        cfg = self._hook("configure", None, self, multipliers, options)
+        if cfg is None:
+            from knowing_dash import levers as built_in
+
+            cfg = built_in.configure(self, multipliers, options)
+        return cfg
+
+    def run(self, multipliers, options):
+        res = self._hook("run", None, self, multipliers, options)
+        if res is not None:
+            return res
+        from regsim.causal.strategy import strategy_outcomes
+
+        return strategy_outcomes(self.model, self.configure(multipliers, options), self.cfg.pi)
+
+    @property
+    def pool(self):
+        """Process pool for parallel runs, created on first use: "fork" where available, else "spawn" (Windows;
+        each worker builds the adapter once). DASH_MP_START overrides the start method."""
+        if self._pool is None and self.workers > 1:
+            method = os.environ.get("DASH_MP_START") or ("fork" if "fork" in mp.get_all_start_methods() else "spawn")
+            ctx = mp.get_context(method)
+            self._pool = (
+                ctx.Pool(self.workers)
+                if method == "fork"
+                else ctx.Pool(self.workers, initializer=_pool_init, initargs=(str(self.config_path), self.sd_model))
+            )
+        return self._pool
+
+    def close(self):
+        if self._pool is not None:
+            self._pool.terminate()
+            self._pool = None
+
+    def run_many(self, scenarios):
+        if self.pool is None:
+            return super().run_many(scenarios)
+        return self.pool.map(_pool_run, scenarios)
+
+    def run_climate_band(self, multipliers, options):
+        """Runs over every choice of the climate option; long table of the climate series."""
+        key = self.cfg.climate.option
+        if not key or not self.climate_series:
+            return None
+        members = [v for v, _ in next(o for o in self.options if o.key == key).choices]
+        opts = {k: v for k, v in options.items() if k != "band"}
+        runs = self.run_many([(multipliers, {**opts, key: m}) for m in members])
+        qs = list(dict.fromkeys(sp.quantity for sp in self.climate_series))
+        rows = []
+        for m, res in zip(members, runs, strict=True):
+            long = res[[q for q in qs if q in res.columns]].reset_index().melt(id_vars="year", var_name="quantity")
+            rows.append(long.assign(member=m))
+        return pd.concat(rows, ignore_index=True).dropna(subset=["value"])
+
+    # ---- texts ----------------------------------------------------------------------------------------------
+    def level_text(self, key, m, lang):
+        return levels.level_text(self._lever_defs[key], m, lang)
+
+
+def _default_model(sd_model: str):
+    from regsim.causal import sd_knowing
+
+    return sd_knowing.load(sd_model)

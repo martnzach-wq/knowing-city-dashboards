@@ -1,0 +1,155 @@
+"""Configuration schema of a city dashboard (`cities/<city>/dashboard.yaml`).
+
+Every city is described by one file of this schema. City-specific behaviour that is not configuration lives in a hook
+module named by `hook` (see `knowing_dash.adapter`). Texts are given per language, e.g. `{en: "...", de: "..."}`.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field
+
+SCHEMA_VERSION = 1
+Text = dict[str, str]
+
+
+class _Model(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class LevelFormat(_Model):
+    """How a lever at multiple m is written in natural units.
+
+    multiple:   "m × (level)"
+    linear:     offset + m × slope, with a unit (e.g. installed capacity)
+    tempo:      target year = base + (stated - base) / m
+    accelerate: below or at 1 as multiple; above 1 "level; path m× faster (state of base + span in year)"
+    """
+
+    kind: Literal["multiple", "linear", "tempo", "accelerate"] = "multiple"
+    offset: float = 0.0
+    slope: float = 1.0
+    unit: Text = Field(default_factory=dict)
+    base: int = 2024
+    stated: int = 2030
+    span: int = 15
+
+
+class LeverDef(_Model):
+    key: str  # backcast group or built-in lever name
+    sector: str  # key of `sectors`
+    label: Text
+    lo: float = 0.0
+    hi: float = 2.0
+    step: float = 0.01
+    effect: str = "modelled"  # modelled, stated effect, exogenous path
+    confidence: str = "stated"  # stated, derived, assumed
+    level: Text = Field(default_factory=dict)  # the level at m = 1, in natural units
+    gaps: list[str] = Field(default_factory=list)  # ids of the data-gap register
+    help: Text = Field(default_factory=dict)
+    level_format: LevelFormat = Field(default_factory=LevelFormat)
+    # built-in mechanism (knowing_dash.levers); empty: the city hook applies the lever
+    apply: dict = Field(default_factory=dict)
+
+
+class SeriesDef(_Model):
+    quantity: str
+    label: Text
+    unit: Text = Field(default_factory=dict)
+    scale: float = 1.0
+    relative_to: int | None = None
+    help: Text = Field(default_factory=dict)
+
+
+class OptionDef(_Model):
+    key: str
+    label: Text
+    choices: list[tuple[str, Text]]
+    default: str = ""
+
+
+class FacetDef(_Model):
+    key: str
+    label: Text
+    values: list[tuple[str, Text]]
+    open: list[str] = Field(default_factory=list)
+
+
+class TargetDef(_Model):
+    quantity: str
+    year: int
+    value: float
+    label: Text
+    relative_to: int | None = None
+    bound: Literal["max", "min"] = "max"
+    hard: bool = True
+    scale: float = 1.0
+    unit: str = ""
+
+
+class TargetsFromStrategy(_Model):
+    """Targets read from the `outcomes` of a regsim strategy file (the file the backcast uses), so that the
+    dashboard and the backcast never disagree. Outcomes without a bound are context only and not shown."""
+
+    file: str  # relative to the configuration file
+    hard: list[str] = Field(default_factory=list)  # quantities that are hard targets
+    labels: dict[str, Text] = Field(default_factory=dict)
+    percent: list[str] = Field(default_factory=list)  # level targets shown as % (scale 100)
+
+
+class PresetDef(_Model):
+    label: Text
+    help: Text = Field(default_factory=dict)
+    file: str | None = None  # saved solution (json with "multipliers"), relative to the configuration file
+    multipliers: dict[str, float] = Field(default_factory=dict)
+    options: dict[str, str] = Field(default_factory=dict)
+
+
+class ReferenceDef(_Model):
+    label: Text
+    pi: float = 0.0  # policy intensity of the reference run (0: BAU)
+
+
+class ClimateDef(_Model):
+    """Climate band: runs over every choice of `option`; `series` the quantities of the band ("all": every chart
+    quantity)."""
+
+    option: str | None = None
+    series: Literal["all"] | list[str] = "all"
+
+
+class CityDashboard(_Model):
+    schema_version: Literal[1] = SCHEMA_VERSION
+    city: str  # name of the city in the SD model
+    title: Text
+    languages: list[str] = Field(default_factory=lambda: ["en"])
+    hook: str | None = None  # python file with city hooks, relative to the configuration file
+    pi: float = 1.0  # policy intensity of the strategy runs
+    sectors: dict[str, Text] = Field(default_factory=dict)  # lever sectors and chart titles
+    levers: list[LeverDef] = Field(default_factory=list)
+    options: list[OptionDef] = Field(default_factory=list)
+    response_bands: list[str] = Field(default_factory=list)
+    climate: ClimateDef = Field(default_factory=ClimateDef)
+    targets: list[TargetDef] | TargetsFromStrategy = Field(default_factory=list)
+    pathways: list[SeriesDef] = Field(default_factory=list)
+    stacks: dict[str, list[SeriesDef]] = Field(default_factory=dict)
+    lines: dict[str, list[SeriesDef]] = Field(default_factory=dict)
+    stacked_lines: list[str] = Field(default_factory=list)
+    help: dict[str, Text] = Field(default_factory=dict)
+    facets: list[FacetDef] = Field(default_factory=list)
+    tags: dict[str, dict[str, str | list[str]]] = Field(default_factory=dict)
+    presets: dict[str, PresetDef] = Field(default_factory=dict)
+    references: dict[str, ReferenceDef] = Field(default_factory=dict)
+    data_gaps: str | None = None  # csv, relative to the configuration file
+
+    @classmethod
+    def load(cls, path: str | Path) -> CityDashboard:
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        return cls.model_validate(data)
+
+    def dump(self, path: str | Path) -> None:
+        data = self.model_dump(mode="json", exclude_defaults=False)
+        Path(path).write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
