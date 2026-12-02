@@ -28,6 +28,13 @@ are aligned (decision K4, register TG1–TG3).
   by 2030": the two values cannot both be −40 % of one 2007 value.
 - City GHG: "climate neutrality by 2050, aligned with an ~80 % GHG reduction compared to 1990".
 
+## What "the dashboard reproduces the pathway" means
+
+With every lever at m = 1 the dashboard reproduces the SD model's Tallinn pathway run (PI = 1) to rounding. The SD
+model itself is calibrated against the domain models (ABM light, MAED-City, IESopt, PALM-4U; regsim
+`docs/causal/demonstrator_calibration_targets.md`) and keeps their calibration differences; the table below shows
+them for the MAED-City KPIs.
+
 ## Model against the MAED-City KPIs of the CETS (D3.3 Table 6)
 
 | | 2019 | 2030 | 2035 | 2040 | 2050 |
@@ -56,3 +63,18 @@ The final energy agrees within 1.5 %. CO2 per capita is 10 % lower in 2019 (emis
 The register `cities/tallinn/data/data_gap_register.csv` lists each item with the question and possible informants.
 Most important: the SECAP 2030 baseline inventory of 2007 and its boundary (TG1), the accounting of transport
 emissions (TG3) and the residual emissions for 2050 (TG2).
+
+## Microclimate against PALM-4U
+
+Domain means of the PALM-4U scenario rasters (Zenodo 18256266; same 30 h forcing in every scenario) against the
+reference, and the SD microclimate submodel at the pathway after the fit of decision K11:
+
+| Hot day | 2030 | 2040 | 2050 |
+|---|---|---|---|
+| Tmax PALM-4U | −0.072 K | −0.066 K | −0.066 K |
+| Tmax SD (scale 0.543) | −0.021 K | −0.054 K | −0.086 K |
+| Tmin PALM-4U | −0.087 K | −0.114 K | −0.147 K |
+| Tmin SD (scale 1.203) | −0.041 K | −0.104 K | −0.165 K |
+
+PALM's daytime cooling is complete in 2030, the SD path grows with the trees (young trees counted as mature ten years
+on); one scale per output leaves up to 0.05 K. The cooling degree days are unchanged by the fit. Register TMC1.
