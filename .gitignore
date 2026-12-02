@@ -1,0 +1,3 @@
+cities/*/data/raw/
+__pycache__/
+*.egg-info/

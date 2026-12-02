@@ -222,6 +222,18 @@ pathways:
     label: {en: Zero-emission share of the car fleet}
     unit: {en: "%"}
     help: {en: "Share of zero-emission cars in the fleet."}
+  - quantity: hot_day_tmax_change
+    label: {en: "Hot-day maximum temperature: urban effect"}
+    unit: {en: K against 2019}
+    help: {en: "City-average change of the hot-day maximum temperature from urban development, tree planting and unsealing against 2019, under the same weather (microclimate submodel fitted to the PALM-4U scenarios of D3.3; climate warming not included)."}
+  - quantity: hot_day_tmin_change
+    label: {en: "Hot-day minimum temperature: urban effect"}
+    unit: {en: K against 2019}
+    help: {en: "As the maximum temperature, for the night (minimum temperature); night-time heat weighs most for health (D3.3 5.6)."}
+  - quantity: cooling_electricity_gwh
+    label: {en: Cooling electricity of households}
+    unit: {en: GWh}
+    help: {en: "Household cooling electricity (MAED-City row scaled with the cooling degree days of the run)."}
 stacks:
   emissions:
     - {quantity: emissions_transport, label: {en: Transport}, unit: {en: kt CO2}}
@@ -291,6 +303,9 @@ tags:
   final_energy: {theme: energy, goal: mitigation, sector: all}
   final_energy_sectors: {theme: energy, goal: mitigation, sector: all}
   electricity_demand_twh: {theme: energy, goal: mitigation, sector: [supply, buildings]}
+  hot_day_tmax_change: {theme: adaptation, goal: adaptation, sector: all}
+  hot_day_tmin_change: {theme: adaptation, goal: adaptation, sector: all}
+  cooling_electricity_gwh: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
 presets:
   pathway:
     label: {en: "KNOWING core pathway (all m = 1)"}

@@ -104,6 +104,17 @@ class SDAdapter(StrategyAdapter):
         self.options = [
             OptionSpec(o.key, dict(o.label), tuple((v, dict(t)) for v, t in o.choices), o.default) for o in c.options
         ]
+        self.driver = None
+        if c.climate.driver:
+            self.driver = pd.read_csv(self.root / c.climate.driver)
+            key = c.climate.option or "climate"
+            members = [f"{g}/{x}" for g, x in self.driver[["gcm", "ssp"]].drop_duplicates().itertuples(index=False)]
+            self._members = members
+            choices = (
+                ("reference", dict(c.climate.reference_label)),
+                *((m, {lg: m.replace("/", ", ") for lg in c.languages}) for m in members),
+            )
+            self.options.insert(0, OptionSpec(key, dict(c.climate.label), choices, "reference"))
         self.response_bands = tuple(c.response_bands)
         self.pathways = [_series(s) for s in c.pathways]
         self.stacks = {k: [_series(s) for s in v] for k, v in c.stacks.items()}
@@ -117,7 +128,7 @@ class SDAdapter(StrategyAdapter):
         self.targets = self._targets()
         if c.climate.series == "all":
             parts = [p for group in (*self.stacks.values(), *self.lines.values()) for p in group]
-            self.climate_series = [*self.pathways, *parts] if c.climate.option else []
+            self.climate_series = [*self.pathways, *parts] if (c.climate.option or c.climate.driver) else []
         else:
             self.climate_series = [s for s in self._all_series() if s.quantity in c.climate.series]
         gaps = self.root / c.data_gaps if c.data_gaps else None
@@ -215,7 +226,20 @@ class SDAdapter(StrategyAdapter):
             return res
         from regsim.causal.strategy import strategy_outcomes
 
-        return strategy_outcomes(self.model, self.configure(multipliers, options), self.cfg.pi)
+        city = self.configure(multipliers, options)
+        member = None
+        if self.driver is not None:
+            from knowing_dash import climate
+
+            member = options.get(self.cfg.climate.option or "climate", "reference")
+            city = climate.apply_member(city, self.driver, member, self.cfg.climate)
+        res = strategy_outcomes(self.model, city, self.cfg.pi)
+        if self.driver is not None and self.cfg.climate.indicators:
+            from knowing_dash import climate
+
+            show = member if member != "reference" else self.cfg.climate.indicator_member
+            res = climate.join_indicators(res, self.driver, show, self.cfg.climate.indicators)
+        return res
 
     @property
     def pool(self):
@@ -243,10 +267,12 @@ class SDAdapter(StrategyAdapter):
 
     def run_climate_band(self, multipliers, options):
         """Runs over every choice of the climate option; long table of the climate series."""
-        key = self.cfg.climate.option
+        key = self.cfg.climate.option or ("climate" if self.driver is not None else None)
         if not key or not self.climate_series:
             return None
         members = [v for v, _ in next(o for o in self.options if o.key == key).choices]
+        if self.driver is not None:
+            members = self._members  # the reference choice is not a member of the band
         opts = {k: v for k, v in options.items() if k != "band"}
         runs = self.run_many([(multipliers, {**opts, key: m}) for m in members])
         qs = list(dict.fromkeys(sp.quantity for sp in self.climate_series))

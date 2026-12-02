@@ -113,12 +113,32 @@ class ReferenceDef(_Model):
     pi: float = 0.0  # policy intensity of the reference run (0: BAU)
 
 
+class DegreeDays(_Model):
+    """A degree-day trajectory of the SD model taken from the climate driver: anchor value plus the member's change
+    since the anchor year; `reference` the trajectory the energy rows refer to (e.g. the MAED-City path)."""
+
+    column: str  # column of the climate driver
+    anchor: dict[int, float]  # {year: value} the member's change is added to
+    reference: dict[int, float]  # trajectory the energy rows were built with
+    services_share: float = 0.0  # heating only: share of the service rows that is space heating
+
+
 class ClimateDef(_Model):
-    """Climate band: runs over every choice of `option`; `series` the quantities of the band ("all": every chart
-    quantity)."""
+    """Climate option and band. Without `driver`, the band runs over every choice of `option` (city hooks apply the
+    member). With `driver` (csv of knowing_dash.climate), the option is built from the driver's members plus a
+    reference choice (the city's own climate assumptions, unchanged), and the package applies the member: heating
+    and cooling degree days and indicators joined to the results. `series`: quantities of the band ("all": every
+    chart quantity)."""
 
     option: str | None = None
     series: Literal["all"] | list[str] = "all"
+    driver: str | None = None  # relative to the configuration file
+    label: Text = Field(default_factory=lambda: {"en": "Climate member"})
+    reference_label: Text = Field(default_factory=lambda: {"en": "reference"})
+    indicator_member: str | None = None  # member whose indicators the reference choice shows ("gcm/ssp")
+    hdd: DegreeDays | None = None
+    cdd: DegreeDays | None = None
+    indicators: dict[str, str] = Field(default_factory=dict)  # result quantity -> driver column
 
 
 class CityDashboard(_Model):

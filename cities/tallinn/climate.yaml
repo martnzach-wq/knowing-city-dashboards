@@ -1,0 +1,9 @@
+# Indicators of the Tallinn climate driver (knowing_dash.climate build), from ISIMIP3b (bias-adjusted to W5E5) at
+# 59.44 N, 24.75 E; 21-year windows. Heating degree days with base 15.5 degC as the WRF trend MAED-City uses (D3.3
+# Fig. 6, Table 7); cooling degree days with base 22 degC (D3.3 5.1); summer days, hot days, tropical nights.
+indicators:
+  - {name: hdd155, kind: hdd, base: 15.5}
+  - {name: cdd22, kind: cdd, base: 22.0}
+  - {name: summer_days, kind: count_above, var: tasmax, threshold: 25.0}
+  - {name: hot_days, kind: count_above, var: tasmax, threshold: 30.0}
+  - {name: tropical_nights, kind: count_above, var: tasmin, threshold: 20.0}
