@@ -30,7 +30,8 @@ are aligned (decision K4, register TG1–TG3).
 
 ## What "the dashboard reproduces the pathway" means
 
-With every lever at m = 1 the dashboard reproduces the SD model's Tallinn pathway run (PI = 1) to rounding. The SD
+With every lever at m = 1 the dashboard reproduces the SD model's Tallinn pathway run (PI = 1) to rounding. With every lever at its lowest setting it reproduces BAU (PI = 0) to rounding; BAU contains the new buildings of
+the PALM-4U scenarios (decision K14). The SD
 model itself is calibrated against the domain models (ABM light, MAED-City, IESopt, PALM-4U; regsim
 `docs/causal/demonstrator_calibration_targets.md`) and keeps their calibration differences; the table below shows
 them for the MAED-City KPIs.
@@ -56,7 +57,7 @@ The final energy agrees within 1.5 %. CO2 per capita is 10 % lower in 2019 (emis
 | refurbishment | 1.9–2.0 %/yr | CETS rows (rate not an input) | TEN1 |
 | fuel regulation (firewood) | own measure | inside the biomass rows | TEN2 |
 | renaturalisation, new buildings, municipal retrofits | Table 34 nos. 1–4, 9 | not represented | TMC2 |
-| urban development (new buildings) | PALM-4U scenarios | follows the scenario PI, not a lever | all levers at 0 differ from BAU by 0.6 % in cooling electricity |
+| urban development (new buildings) | PALM-4U scenarios | part of the reference (BAU and pathway), not a lever | decision K14 |
 
 ## Data and documents to obtain
 

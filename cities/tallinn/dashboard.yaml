@@ -149,8 +149,8 @@ levers:
     sector: supply
     label: {en: PV expansion (tempo)}
     level: {en: "target year 2050 [T]"}
-    help: {en: "Tempo of the PV expansion: above 1 the 2050 state is reached earlier."}
-    lo: 0.5
+    help: {en: "Tempo of the PV expansion: above 1 the 2050 state is reached earlier. 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
     effect: exogenous path
     level_format: {kind: tempo, base: 2019, stated: 2050}
     apply: {supply: {group: pv, part: tempo, stated: 2050}}
@@ -158,8 +158,8 @@ levers:
     sector: supply
     label: {en: Power-to-heat in district heating (tempo)}
     level: {en: "gas boilers replaced by heat pumps (209 MW) and electric boilers by 2050 [T]"}
-    help: {en: "Tempo of the switch of district heat to power-to-heat (Table 33 no. 3; IESopt 2050 state)."}
-    lo: 0.5
+    help: {en: "Tempo of the switch of district heat to power-to-heat (Table 33 no. 3; IESopt 2050 state). 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
     effect: exogenous path
     gaps: [TEN3]
     level_format: {kind: tempo, base: 2019, stated: 2050}
@@ -168,8 +168,8 @@ levers:
     sector: supply
     label: {en: Other local supply (tempo)}
     level: {en: "IESopt 2050 state of the other local plants [T]"}
-    help: {en: "Tempo of the other local electricity supply of the IESopt 2050 state."}
-    lo: 0.5
+    help: {en: "Tempo of the other local electricity supply of the IESopt 2050 state. 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
     effect: exogenous path
     level_format: {kind: tempo, base: 2019, stated: 2050}
     apply: {supply: {group: other, part: tempo, stated: 2050}}

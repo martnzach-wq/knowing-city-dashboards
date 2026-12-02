@@ -8,13 +8,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: martnzach-wq/KNOWING-integrated-SD-model
-          ref: 80566622166e9b369759ada8949d0f8c61c648f0
+          ref: e7555338e9c382cd8634852f5dba30ad70aaab49
           path: knowing-integrated-sd-model
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: |
           pip install -r requirements.txt pytest
-          pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@5fff9767f8c4ec236bb115c75c6d56cba43b779a"
+          pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@cc1f27c9bca5e67bb12e3918d935e37af3ee9b51"
           pip install --no-deps -e .
       - run: KNOWING_SD_MODEL=$GITHUB_WORKSPACE/knowing-integrated-sd-model python -m pytest -q tests

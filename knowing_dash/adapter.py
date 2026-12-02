@@ -139,6 +139,8 @@ class SDAdapter(StrategyAdapter):
             name: {"label": dict(r.label), "results": self._hook("reference", None, self, r) or self._reference(r)}
             for name, r in c.references.items()
         }
+        # the first reference is drawn live: every lever at its lowest setting under the chosen assumptions (K14)
+        self.reference_live = next(iter(self.references), None)
         _ADAPTER = self
 
     # ---- set-up ---------------------------------------------------------------------------------------------

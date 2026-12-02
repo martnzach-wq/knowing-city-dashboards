@@ -8,6 +8,8 @@ from knowing_dash.schema import LeverDef
 
 TEXT = {
     "target_year": {"de": "Zieljahr {y}", "en": "target year {y}"},
+    "no_expansion": {"de": "kein weiterer Umbau (Referenz)", "en": "no further change (reference)"},
+    "after_2100": {"de": "Zieljahr nach 2100", "en": "target year after 2100"},
     "faster": {
         "de": "{level}; Pfad {m}-mal so schnell (Stand {end} schon {y})",
         "en": "{level}; path {m} times as fast ({end} state in {y})",
@@ -59,8 +61,10 @@ def level_text(lv: LeverDef, m: float, lang: str) -> str:
         unit = f.unit.get(lang) or f.unit.get("en") or ""
         return f"{f.offset + m * f.slope:,.0f} {unit}".replace(",", "." if lang == "de" else ",")
     if f.kind == "tempo":
-        year = f.base + (f.stated - f.base) / m if m > 0 else float("inf")
-        return _t("target_year", lang).format(y=f"{year:.0f}") if year < 2100 else "–"
+        if m <= 0:
+            return _t("no_expansion", lang)
+        year = f.base + (f.stated - f.base) / m
+        return _t("target_year", lang).format(y=f"{year:.0f}") if year < 2100 else _t("after_2100", lang)
     template = _pick(f.template, lang) if f.template else ""
     level = fill(template, 1.0, lang) if template else _pick(lv.level, lang)
     if f.kind == "accelerate" and m > 1:

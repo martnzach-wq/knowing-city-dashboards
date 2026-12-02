@@ -1,5 +1,5 @@
 """Regression tests of every public city (rule K2): the pathway (all m = 1) reproduces the SD model at the scenario
-PI, and the central run equals the saved regression table cities/<city>/results/regression.csv. Needs the SD model
+PI, every lever at its lowest setting reproduces the reference (K14), and the central run equals the saved regression table cities/<city>/results/regression.csv. Needs the SD model
 (KNOWING_SD_MODEL or ../knowing-integrated-sd-model); skipped without it. Update a regression table only on purpose:
 python -m knowing_dash.regression cities/<city>/dashboard.yaml --write"""
 
@@ -37,3 +37,12 @@ def test_central_run_equals_regression_table(adapter):
     from knowing_dash.regression import compare
 
     assert compare(adapter) == []
+
+
+def test_lowest_setting_reproduces_the_reference(adapter):
+    """Every lever at its lowest setting is the reference (K14): equal to the SD model at the reference PI."""
+    name = adapter.reference_live
+    ref = adapter.references[name]["results"]
+    run = adapter.run(adapter.reference_multipliers(), {})
+    cols = [c for c in ref.columns if c in run.columns]
+    assert np.allclose(run[cols].to_numpy(), ref[cols].to_numpy(), rtol=1e-9, atol=1e-9, equal_nan=True)

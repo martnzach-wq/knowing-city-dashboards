@@ -29,7 +29,8 @@ def test_level_formats():
     assert level_text(lin, 2.0, "de") == "1.560 MWp 2030"
     tempo = _lever(level_format={"kind": "tempo", "base": 2024, "stated": 2040})
     assert level_text(tempo, 1.45, "en") == "target year 2035"
-    assert level_text(tempo, 0.0, "en") == "–"
+    assert level_text(tempo, 0.0, "en") == "no further change (reference)"
+    assert level_text(tempo, 0.1, "en") == "target year after 2100"
     acc = _lever(level_format={"kind": "accelerate", "base": 2025, "span": 15})
     assert level_text(acc, 1.5, "en") == "level; path 1.50 times as fast (2040 state in 2035)"
     assert level_text(acc, 1.5, "de") == "Niveau; Pfad 1,50-mal so schnell (Stand 2040 schon 2035)"
