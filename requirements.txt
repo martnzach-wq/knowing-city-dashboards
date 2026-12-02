@@ -1,12 +1,19 @@
 # Pinned dependencies the tests ran against (rule K2). Update deliberately, then rerun the regression tests of every
-# city. The SD model is not a package: clone it next to this repository at the given commit.
+# city (python -m pytest tests). regsim is installed without its heavy dependencies (PyTorch etc.), which the
+# dashboard does not load:
+#   pip install -r requirements.txt
+#   pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@e7f87af438be3a562d10e7a5d97b5dcddb165bb9"
+#   pip install --no-deps -e .
+# The SD model is not a package: clone https://github.com/martnzach-wq/KNOWING-integrated-SD-model.git next to this
+# repository and check out commit b4e8c8cad6d4238b195ea0aa423012c1f8432386.
 numpy
 pandas
-pyyaml
-pydantic>=2
-dash
-plotly
 scipy
 pyarrow
-regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@eec9ecb03be729a1c8a70b600dd8ad5c9013468a
-# knowing-integrated-sd-model: https://github.com/martnzach-wq/KNOWING-integrated-SD-model.git @ d709b68e6f5c133f88cf5e50bd2b1102e8f23775
+pyyaml
+pydantic>=2
+openpyxl
+dash
+plotly
+typer
+requests

@@ -1,13 +1,93 @@
 """Built-in lever mechanisms: a lever as a multiple m of its pathway level in the SD model configuration.
 
-Used by cities whose levers are described in `LeverDef.apply`; a city hook `configure` replaces this.
+A lever's `apply` entry names its mechanism (one key):
+
+    mobility:     <lever>               PI of one mobility lever x m (MobilityConfig.lever_pi): capacity, parking,
+                                        area_toll, road_pricing, cycling, pt_traveltime, distance, car_passenger,
+                                        ev, street_green
+    energy_split: {groups, part}        volume or carrier-mix part of the gap between reference and CETS rows of
+                                        sector groups x m (EnergyDemandConfig.lever_split); part: volume | mix
+    energy_group: <group> | [groups]    whole energy lever of sector groups x m (policy_energy), e.g. freight
+    supply:       {group, part, stated} supply group (policy_supply) as size and tempo: the share of the way to the
+                                        IESopt 2050 state reaches `size` in 2019 + (stated - 2019) / tempo
+    microclimate: trees | unsealing     microclimate lever x m (policy_plant_trees / policy_unseal, decoupled from
+                                        traffic calming, D60)
+
+With every multiple at 1 each mechanism reproduces the pathway of the scenario PI. A city hook `configure` replaces
+this module.
 """
 
 from __future__ import annotations
 
+import copy
+import dataclasses
+
+YEARS = range(2019, 2051)
+
+
+def _scaled_path(path: dict | None, m: float) -> dict:
+    """A policy-intensity path x m (empty path: constant 1)."""
+    if not path:
+        return {2019: m, 2050: m}
+    return {y: v * m for y, v in path.items()}
+
+
+def supply_path(size: float = 1.0, tempo: float = 1.0, stated: int = 2050) -> dict:
+    """Supply lever of one group (energy_supply.py: value = v2019 + lever x (linear 2019-2050 path - v2019)): the
+    share of the way to the 2050 state rises linearly to `size` by 2019 + (stated - 2019) / tempo and is held; lever =
+    share x 31 / (t - 2019). size = tempo = 1 with stated 2050 gives lever 1 in every year (the IESopt path)."""
+    t_end = 2019 + (stated - 2019) / tempo if tempo > 0 else float("inf")
+    out = {}
+    for y in YEARS:
+        if y == 2019:
+            continue
+        share = size * min(1.0, (y - 2019) / (t_end - 2019))
+        out[y] = share * 31 / (y - 2019)
+    out[2019] = out[2020]
+    return dict(sorted(out.items()))
+
 
 def configure(adapter, multipliers: dict, options: dict):
-    unknown = [lv.key for lv in adapter.cfg.levers if not lv.apply]
-    if unknown:
-        raise ValueError(f"levers without a built-in mechanism and no hook `configure`: {unknown}")
-    raise NotImplementedError("built-in lever mechanisms follow with the first city that uses them")
+    """City configuration of one run from the built-in mechanisms of the levers."""
+    city = adapter.base
+    missing = [lv.key for lv in adapter.cfg.levers if not lv.apply]
+    if missing:
+        raise ValueError(f"levers without a built-in mechanism and no hook `configure`: {missing}")
+    mob = copy.copy(city.mobility)
+    mob.lever_pi = dict(getattr(city.mobility, "lever_pi", {}) or {})
+    ed = copy.copy(city.energy_demand)
+    ed.lever_split = {g: dict(v) for g, v in (getattr(city.energy_demand, "lever_split", {}) or {}).items()}
+    ed.policy_energy = dict(city.energy_demand.policy_energy or {})
+    es = copy.copy(city.energy_supply)
+    es.policy_supply = dict(city.energy_supply.policy_supply or {})
+    mc = copy.copy(city.microclimate) if city.microclimate is not None else None
+    supply: dict[str, dict] = {}
+    for lv in adapter.cfg.levers:
+        m = float(multipliers.get(lv.key, 1.0))
+        ((kind, spec),) = lv.apply.items()
+        if kind == "mobility":
+            mob.lever_pi[spec] = m
+        elif kind == "energy_split":
+            for g in spec["groups"]:
+                ed.lever_split.setdefault(g, {})[spec["part"]] = m
+        elif kind == "energy_group":
+            for g in [spec] if isinstance(spec, str) else spec:
+                ed.policy_energy[g] = _scaled_path((city.energy_demand.policy_energy or {}).get(g), m)
+        elif kind == "supply":
+            s = supply.setdefault(spec["group"], {"size": 1.0, "tempo": 1.0, "stated": spec.get("stated", 2050)})
+            s[spec["part"]] = m
+        elif kind == "microclimate":
+            if mc is None:
+                raise ValueError(f"lever {lv.key}: the city has no microclimate submodel")
+            mc.coupling = None
+            field = {"trees": "policy_plant_trees", "unsealing": "policy_unseal"}[spec]
+            setattr(mc, field, _scaled_path(getattr(city.microclimate, field), m))
+        else:
+            raise ValueError(f"lever {lv.key}: unknown mechanism {kind!r}")
+    for g, s in supply.items():
+        es.policy_supply[g] = supply_path(s["size"], s["tempo"], s["stated"])
+    out = dataclasses.replace(city, mobility=mob, energy_demand=ed, energy_supply=es)
+    if mc is not None:
+        out = dataclasses.replace(out, microclimate=mc)
+    hook = getattr(adapter.hooks, "after_configure", None) if adapter.hooks else None
+    return hook(adapter, out, multipliers, options) if hook else out

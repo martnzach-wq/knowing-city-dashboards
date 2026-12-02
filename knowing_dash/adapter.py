@@ -82,6 +82,7 @@ class SDAdapter(StrategyAdapter):
         self.model = self._hook("load_model", None, sd_model) or _default_model(sd_model)
         self.base = self.model.city(c.city)
         self.title = dict(c.title)
+        self.languages = tuple(c.languages)
         self.sectors = {k: dict(v) for k, v in c.sectors.items()}
         self.levers = [
             LeverSpec(

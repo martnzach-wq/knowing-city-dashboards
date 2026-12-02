@@ -1,0 +1,24 @@
+# Tallinn targets (outcomes) for the dashboard and the backcast, from KNOWING D3.3 Table 4 (city targets of the
+# SECAP "Climate-neutral Tallinn 2030" and the transport targets). Edit or add targets here; outcomes without a
+# bound are context only. Quantities are columns of regsim strategy_outcomes. Open questions and discrepancies:
+# docs/targets_and_discrepancies.md. All targets are reported until the 2007 baseline and the accounting boundary
+# are aligned (decision K4).
+region: tallinn
+name: KNOWING core pathway, targets of D3.3 Table 4
+base_year: 2019
+outcomes:
+  - quantity: emissions_total
+    values: {2030: 2360.0}
+    bound: max
+    source: {document: "KNOWING D3.3", section: "Table 4 (city targets)", note: "[L] total emissions below 2.36 MtCO2eq in 2030 (SECAP 2030); the model counts CO2 of direct fuel use, local generation and imported electricity, the target CO2eq: boundary to be aligned"}
+  - quantity: emissions_transport
+    values: {2025: 550.0, 2030: 390.0}
+    bound: max
+    source: {document: "KNOWING D3.3", section: "Table 4 (transport)", note: "[L] at least -40 % against 2007, i.e. 550 kt (2025) and 390 kt (2030); 390 kt is not -40 % of the implied 2007 value; the model transport (ABM light area, 360 kt in 2019) is far below the SECAP accounting (about 850 kt in 2030 under BAU)"}
+  - quantity: trip_share_sustainable
+    values: {2025: 0.5, 2035: 0.7}
+    bound: min
+    source: {document: "KNOWING D3.3", section: "Table 4 (transport)", note: "[L] residents of the Tallinn region travelling by public transport, foot or bicycle; the model share refers to trips of the city's residents"}
+  - quantity: emissions_total
+    values: {2050: null}
+    source: {document: "KNOWING D3.3", section: "Table 4 (city targets)", note: "[L] climate neutrality by 2050 (~ -80 % GHG against 1990); the residual of the model sectors is derived as for Vienna R1 (decision K4, open)"}

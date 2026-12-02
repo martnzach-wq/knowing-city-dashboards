@@ -9,7 +9,7 @@ SD model and one configuration per city.
 
 | City | Reference | Strategy | Status |
 |---|---|---|---|
-| Tallinn | BAU (MAED-City, PI = 0) | KNOWING core pathway (D3.3 Fig. 77, Tables 31–34) | in preparation |
+| Tallinn | BAU (MAED-City, PI = 0) | KNOWING core pathway (D3.3 Fig. 77, Tables 31–34) | mitigation levers and targets (reported); climate and adaptation in preparation |
 
 ## Layout
 ```
@@ -21,3 +21,14 @@ docs/              decisions, design
 
 ## Licence
 Code: Apache 2.0 (`LICENSE`). Data and documentation: CC BY 4.0 (`LICENSE-DATA.md`). Copyright 2026 Martin Zach.
+
+## Running a city dashboard
+```
+git clone https://github.com/martnzach-wq/knowing-city-dashboards.git
+git clone https://github.com/martnzach-wq/KNOWING-integrated-SD-model.git knowing-integrated-sd-model
+cd knowing-city-dashboards
+pip install -r requirements.txt          # then the two --no-deps lines given in requirements.txt
+python -m knowing_dash.app cities/tallinn/dashboard.yaml     # http://127.0.0.1:8050
+```
+Tests: `python -m pytest tests` (the city tests need the SD model next to this repository or `KNOWING_SD_MODEL`).
+Tallinn targets and open questions: `cities/tallinn/docs/targets_and_discrepancies.md`.
