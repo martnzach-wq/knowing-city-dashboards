@@ -13,11 +13,11 @@ they cannot separate the pathway from BAU. The dashboard therefore uses targets 
 
 | Target | Model quantity | Target | BAU | Pathway | Status (pathway) |
 |---|---|---|---|---|---|
-| KNOWING pathway KPI 2030 (D3.3 Table 6: 2.06 → 1.14 t per capita) | `emissions_territorial_per_capita`, change against 2019 | −44.7 % | −5.1 % | −36.5 % | missed by 8.2 pp |
-| … 2035 (0.80 t) | | −61.2 % | −6.9 % | −52.5 % | missed by 8.7 pp |
-| … 2040 (0.49 t) | | −76.2 % | −8.4 % | −67.2 % | missed by 9.0 pp |
-| … 2050 (0.09 t) | | −95.6 % | −11.0 % | −94.0 % | missed by 1.6 pp |
-| climate neutrality 2050, provisional | `emissions_territorial`, change against 2019 | −90 % | +6.4 % | −92.9 % | met |
+| KNOWING pathway KPI 2030 (D3.3 Table 6: 2.06 → 1.14 t per capita) | `emissions_territorial_per_capita`, change against 2019 | −44.7 % | −5.2 % | −40.9 % | missed by 3.8 pp |
+| … 2035 (0.80 t) | | −61.2 % | −7.0 % | −58.7 % | missed by 2.5 pp |
+| … 2040 (0.49 t) | | −76.2 % | −8.7 % | −75.1 % | missed by 1.1 pp |
+| … 2050 (0.09 t) | | −95.6 % | −11.7 % | −94.8 % | missed by 0.8 pp |
+| climate neutrality 2050, provisional | `emissions_territorial`, change against 2019 | −90 % | +5.6 % | −93.7 % | met |
 | transport 2025, SECAP 550 kt against an estimated 767 kt in 2019 | `emissions_transport`, change against 2019 | −28.3 % | −1.3 % | −13.0 % | missed |
 | transport 2030, SECAP 390 kt | | −49.2 % | −2.7 % | −31.5 % | missed |
 | 70 % of trips by PT, foot or bicycle in 2035 | `trip_share_sustainable` | 70 % | 57.5 % | 68.3 % | missed by 1.7 pp |
@@ -29,12 +29,12 @@ against 2007 (about 680 kt), linear between 2007 and 2030 gives 767 kt in 2019 (
 
 | Target (D3.3 Table 4) | Model quantity | BAU 2030 | Pathway 2030 | Status | Discrepancy |
 |---|---|---|---|---|---|
-| total below 2.36 Mt CO2eq in 2030 (SECAP) | `emissions_total` (CO2, with imported electricity) | 1,303 kt | 1,117 kt | context: met under BAU | the emissions of imported electricity fall from 1,707 kt (2019) to 513 kt (2030) with the Estonian grid (oil shale phase-out); the pathway imports more electricity (589 kt) because it electrifies. TG1 |
+| total below 2.36 Mt CO2eq in 2030 (SECAP) | `emissions_total` (CO2, with imported electricity) | 1,416 kt | 1,165 kt | context: met under BAU | the emissions of imported electricity fall from 1,707 kt (2019) to 513 kt (2030) with the Estonian grid (oil shale phase-out); the pathway imports more electricity (603 kt) because it electrifies. TG1 |
 | CO2 −40 % by 2030 against 2007 | – | – | – | not represented | 2007 emissions are not in D3.3. TG1 |
-| climate neutrality 2050 (~ −80 % GHG against 1990) | `emissions_territorial`, change against 2019 | +6 % (2050) | −93 % (2050) | provisional target −90 % | "neutral" and "−80 %" disagree; the residual of the model sectors is to be derived as for Vienna R1. TG2 |
+| climate neutrality 2050 (~ −80 % GHG against 1990) | `emissions_territorial`, change against 2019 | +6 % (2050) | −94 % (2050) | provisional target −90 % | "neutral" and "−80 %" disagree; the residual of the model sectors is to be derived as for Vienna R1. TG2 |
 | transport 550 kt (2025), 390 kt (2030) | `emissions_transport` | 350 kt | 246 kt | as change against 2019 (above) | the model transport is 360 kt in 2019, the SECAP accounting about 767 kt; 390 kt is not −40 % of the 2007 value implied by 550 kt. TG3 |
 | 50 % (2025) and 70 % (2035) by PT, foot or bicycle | `trip_share_sustainable` | 57 % (2025) | 61 % (2025), 68 % (2035) | 2025 context (met in 2019), 2035 target | target for residents of the Tallinn region, model for the city's residents. TG4 |
-| at least 90 % of district heat from biomass and waste by 2030 | – | – | – | not represented | the IESopt 2050 state replaces gas boilers by heat pumps and electric boilers, not by biomass; the 2030 target and the 2050 supply state point in different directions. TG5 |
+| at least 90 % of district heat from biomass and waste by 2030 | – | – | – | not represented | the IESopt 2050 state replaces gas boilers by heat pumps and electric boilers, not by biomass; the pathway reaches that state by 2040 (decision K16), the 2030 target asks for a renewable share of 90 % ten years earlier. TG5 |
 | fossil-free public transport by 2035 | – | – | – | not represented | PT energy is not a separate model output |
 | hydrogen-powered city by 2050 | – | – | – | qualitative | |
 | efficiency ~29 %; final and fossil energy −87 % against BAU | `final_energy` | 8.36 TWh | 7.53 TWh | context | wording unclear (base, measure, year). TG6 |
@@ -61,12 +61,19 @@ them for the MAED-City KPIs.
 | | 2019 | 2030 | 2035 | 2040 | 2050 |
 |---|---|---|---|---|---|
 | CO2 per capita within the city, D3.3 (t) | 2.06 | 1.14 | 0.80 | 0.49 | 0.09 |
-| model pathway (t) | 1.85 | 1.17 | 0.88 | 0.60 | 0.11 |
+| change against 2019, D3.3 | | −45 % | −61 % | −76 % | −96 % |
+| model pathway (t) | 2.11 | 1.25 | 0.87 | 0.52 | 0.11 |
+| change against 2019, model | | −41 % | −59 % | −75 % | −95 % |
 | final energy per capita, D3.3 (MWh) | 18.17 | 16.55 | 15.84 | 15.10 | 13.49 |
 | model pathway (MWh) | 18.42 | 16.68 | 15.90 | 15.11 | 13.49 |
 
-The final energy agrees within 1.5 %. CO2 per capita is 10 % lower in 2019 (emission factors per carrier; D3.3 Table
-3 against the model's 211 and 258 t/GWh) and up to 0.1 t higher from 2035.
+The final energy agrees within 1.5 %; transport, buildings and industry use the MAED-City rows and agree with them.
+The CO2 difference was in district heat (decision K16): the model counted the DH boilers by heat output and the
+waste CHP as renewable, MAED-City counts fuel input and the fossil part of the waste (D3.3: 901 kt direct CO2 in
+2019); and the KPIs imply district heat fossil-free by about 2040, while the IESopt path reaches its 2050 state in
+2050. The model now counts the boilers by fuel input (efficiency 0.9) and the fossil part of the waste CHP (379 t per
+GWh of heat and power, calibrated to the 901 kt) [A], and the pathway reaches the IESopt district-heat state by 2040.
+The per-capita level of 2019 differs by the population (model 427,000, MAED-City 436,772).
 
 ## Pathway levels: D3.3 Fig. 77 against the model
 

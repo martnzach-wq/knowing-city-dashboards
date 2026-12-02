@@ -157,13 +157,13 @@ levers:
   - key: district_heating_tempo
     sector: supply
     label: {en: Power-to-heat in district heating (tempo)}
-    level: {en: "gas boilers replaced by heat pumps (209 MW) and electric boilers by 2050 [T]"}
-    help: {en: "Tempo of the switch of district heat to power-to-heat (Table 33 no. 3; IESopt 2050 state). 0: no change from the 2019 plants (BAU)."}
+    level: {en: "IESopt 2050 state of district heat (gas boilers replaced by heat pumps, 209 MW, and electric boilers) reached by 2040 [A]"}
+    help: {en: "Tempo of the switch of district heat to the IESopt 2050 state (Table 33 no. 3). The pathway reaches it by 2040, as the CO2 per capita KPIs of D3.3 Table 6 imply (decision K16); 0.65 is the IESopt timing (2050). 0: no change from the 2019 plants (BAU)."}
     lo: 0.0
     effect: exogenous path
-    gaps: [TEN3]
-    level_format: {kind: tempo, base: 2019, stated: 2050}
-    apply: {supply: {group: district_heating, part: tempo, stated: 2050}}
+    gaps: [TEN3, TG5]
+    level_format: {kind: tempo, base: 2019, stated: 2040}
+    apply: {supply: {group: district_heating, part: tempo, stated: 2040}}
   - key: other_supply_tempo
     sector: supply
     label: {en: Other local supply (tempo)}
