@@ -157,6 +157,8 @@ class CityDashboard(_Model):
     levers: list[LeverDef] = Field(default_factory=list)
     options: list[OptionDef] = Field(default_factory=list)
     response_bands: list[str] = Field(default_factory=list)
+    # lever factors of the response band ends (json of knowing_dash.response); empty: a city hook applies the band
+    response_band_file: str | None = None
     climate: ClimateDef = Field(default_factory=ClimateDef)
     targets: list[TargetDef] | TargetsFromStrategy = Field(default_factory=list)
     pathways: list[SeriesDef] = Field(default_factory=list)

@@ -1,0 +1,74 @@
+"""Response band of a city (weak / strong reaction of people to the mobility levers), the counterpart of Vienna's
+transferred band (decisions D55, D56) for a city with its own ABM light calibration: the central reaction stays the
+city's own; the band ends are its single-measure effects times the empirical transfer band (regsim TRANSFER_BAND),
+widened to the effects transferred from the other demonstrators; the lever factors (lever_calibration) are fitted to
+each end with the logit scale and adjustment held. The result is a json the configuration names in `response_band`.
+"""
+
+from __future__ import annotations
+
+import copy
+import dataclasses
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+def band_effects(model, city: str, own: pd.Series, donors: dict[str, pd.Series], year: int = 2040) -> dict:
+    """Weak and strong single-measure effects (% change of car trips; negative) of `city`."""
+    from regsim.causal.sd_knowing import TRANSFER_BAND, transfer_effects
+
+    single = pd.DataFrame({d: transfer_effects(model, city, {d: e}, year)[0] for d, e in donors.items()})
+    single = single.reindex(own.index)
+    weak = np.maximum(own * TRANSFER_BAND[0], single.max(axis=1).fillna(own * TRANSFER_BAND[0]))
+    strong = np.minimum(own * TRANSFER_BAND[1], single.min(axis=1).fillna(own * TRANSFER_BAND[1]))
+    return {"effects": own, "weak": weak, "strong": strong, "single": single}
+
+
+def fit_factors(model, city: str, effects: pd.Series) -> dict[str, float]:
+    """Lever factors that reproduce `effects`, logit scale and adjustment held at the city's values."""
+    from regsim.causal.sd_knowing import recalibrate_joint
+
+    mob = model.city(city).mobility
+    mu, kappa = mob.logit_scale, mob.logit_adjustment
+    empty = pd.DataFrame({"quantity": pd.Series(dtype=str), "value": pd.Series(dtype=float)})
+    res = recalibrate_joint(
+        model,
+        city,
+        empty,
+        effects,
+        logit_scale_bounds=(mu * 0.9999, mu * 1.0001),
+        adjustment_bounds=(kappa * 0.9999, min(kappa * 1.0001, 1.0)),
+    )
+    return {k[4:]: float(v) for k, v in zip(res.parameter, res.value, strict=True) if k.startswith("cal:")}
+
+
+def build(model, city: str, own_csv: Path, donor_csvs: dict[str, Path], out: Path, year: int = 2040) -> dict:
+    from regsim.causal.sd_knowing import abm_light_targets
+
+    own = abm_light_targets(own_csv)[1].xs(year, level=1)
+    donors = {d: abm_light_targets(p)[1].xs(year, level=1) for d, p in donor_csvs.items()}
+    b = band_effects(model, city, own, donors, year)
+    result = {
+        "year": year,
+        "effects": b["effects"].to_dict(),
+        "weak": b["weak"].to_dict(),
+        "strong": b["strong"].to_dict(),
+        "single": b["single"].to_dict(),
+        "cal_weak": fit_factors(model, city, b["weak"]),
+        "cal_strong": fit_factors(model, city, b["strong"]),
+    }
+    out.write_text(json.dumps(result, indent=1, default=float))
+    return result
+
+
+def with_band(city, path: Path, band: str):
+    """City configuration with the lever factors of one band end ("weak", "strong"); other values: unchanged."""
+    if band not in ("weak", "strong"):
+        return city
+    cal = json.loads(Path(path).read_text())["cal_" + band]
+    mob = copy.deepcopy(city.mobility)
+    mob.lever_calibration = {**mob.lever_calibration, **cal}
+    return dataclasses.replace(city, mobility=mob)

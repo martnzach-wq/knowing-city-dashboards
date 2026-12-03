@@ -89,5 +89,9 @@ def configure(adapter, multipliers: dict, options: dict):
     out = dataclasses.replace(city, mobility=mob, energy_demand=ed, energy_supply=es)
     if mc is not None:
         out = dataclasses.replace(out, microclimate=mc)
+    if adapter.cfg.response_band_file and options.get("band") in adapter.response_bands:
+        from knowing_dash.response import with_band
+
+        out = with_band(out, adapter.root / adapter.cfg.response_band_file, options["band"])
     hook = getattr(adapter.hooks, "after_configure", None) if adapter.hooks else None
     return hook(adapter, out, multipliers, options) if hook else out
