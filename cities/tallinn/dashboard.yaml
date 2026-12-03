@@ -354,6 +354,9 @@ presets:
     label: {en: "Backcast: least effort"}
     help: {en: "Lever multiples that meet every hard target with the least total effort (min sum m / hi); every lever counts alike, whatever its cost (no cost data yet)."}
     file: results/backcast_effort.json
+# response band: own ABM light effects x transfer band, widened to Naples and South Westphalia (decision K19)
+response_bands: [weak, strong]
+response_band_file: data/response_band.json
 climate:
   driver: data/climate_driver.csv
   label: {en: Climate member}

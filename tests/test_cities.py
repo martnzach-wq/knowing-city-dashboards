@@ -60,3 +60,14 @@ def test_backcast_presets_meet_the_hard_targets(adapter):
             continue
         status = target_status(adapter.run(p["multipliers"], p["options"]), hard)
         assert (status.margin >= -1e-3).all(), name
+
+
+def test_response_band_moves_the_pathway_only(adapter):
+    """Each band end changes the pathway's mobility and leaves the reference (no levers) unchanged."""
+    for b in adapter.response_bands:
+        path = adapter.run(adapter.defaults(), {"band": b})
+        central = adapter.run(adapter.defaults(), {})
+        assert abs(path.loc[2035, "trip_share_car"] - central.loc[2035, "trip_share_car"]) > 1e-3, b
+        ref = adapter.run(adapter.reference_multipliers(), {"band": b})
+        base = adapter.run(adapter.reference_multipliers(), {})
+        assert np.allclose(ref["trip_share_car"], base["trip_share_car"], rtol=1e-9), b

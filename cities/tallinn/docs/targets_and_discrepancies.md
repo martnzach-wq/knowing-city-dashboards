@@ -130,3 +130,20 @@ pumps), household cooling electricity 0.3–2.0 GWh (reference 0.4). The hazard 
 and carry no urban heat island (register TCL2); the half of the service rows that follows the heating degree days is
 an assumption (TCL1).
 
+## Response band
+
+The band "weak / strong" shows how strongly people respond to the mobility levers (decision K19,
+`data/response_band.json`, script `scripts/response_band.py`). Its ends are Tallinn's own ABM light effects (car trips
+in 2040 against the reference) times the empirical transfer band 0.27–3.47 of the cross-city tests, widened to the
+effects transferred from Naples and South Westphalia; the lever factors are fitted to each end.
+
+| Pathway | weak | central | strong |
+|---|---|---|---|
+| walking, cycling and PT 2035 (target 70 %) | 60.6 % | 68.3 % | 91.8 % |
+| car share of trips 2035 | 39.4 % | 31.7 % | 8.2 % |
+| transport CO2 2030 | 278 kt | 246 kt | 125 kt |
+| CO2 per capita within the city 2030, against 2019 | −37.6 % | −40.9 % | −53.7 % |
+
+The strong end is wide (area toll −72 % car trips, against −21 % in the ABM); the transfer band was estimated
+across cities and may overstate the uncertainty for a city with its own ABM runs (register TMOB4).
+

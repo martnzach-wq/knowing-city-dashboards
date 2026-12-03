@@ -1,0 +1,75 @@
+{
+ "year": 2040,
+ "effects": {
+  "traffic calming": -3.1245241130692714,
+  "parking management": -3.047143658796214,
+  "area toll": -20.74519860688344,
+  "road pricing": -6.051656160330532,
+  "cycling optimisation": -1.626360849641717,
+  "public transport optimisation": -2.5657662713708507,
+  "15-minute city": -2.0914652065718298,
+  "car occupancy incentives": -0.25747900870237705
+ },
+ "weak": {
+  "traffic calming": -0.8436215105287033,
+  "parking management": -0.8227287878749778,
+  "area toll": -5.601203623858529,
+  "road pricing": -1.633947163289244,
+  "cycling optimisation": -0.43911742940326365,
+  "public transport optimisation": -0.6927568932701297,
+  "15-minute city": -0.4465269306690556,
+  "car occupancy incentives": -0.0695193323496418
+ },
+ "strong": {
+  "traffic calming": -10.842098672350373,
+  "parking management": -10.573588496022865,
+  "area toll": -71.98583916588555,
+  "road pricing": -20.999246876346948,
+  "cycling optimisation": -5.643472148256758,
+  "public transport optimisation": -8.903208961656853,
+  "15-minute city": -7.25738426680425,
+  "car occupancy incentives": -2.2017880442468885
+ },
+ "single": {
+  "NAPLES": {
+   "traffic calming": -1.1469129449810933,
+   "parking management": -4.986568695935167,
+   "area toll": -5.630584107666959,
+   "road pricing": -15.821734761756716,
+   "cycling optimisation": -2.246065041612322,
+   "public transport optimisation": -4.26401000578217,
+   "15-minute city": -0.4465269306690556,
+   "car occupancy incentives": -2.2017880442468885
+  },
+  "SOUTH_WESTPHALIA": {
+   "traffic calming": -0.8497412610875998,
+   "parking management": -5.331965148523342,
+   "area toll": NaN,
+   "road pricing": -2.6625805022016236,
+   "cycling optimisation": -0.5533084836045865,
+   "public transport optimisation": -0.7338950686348934,
+   "15-minute city": -1.6719239254434193,
+   "car occupancy incentives": -0.10960512562108171
+  }
+ },
+ "cal_weak": {
+  "capacity": 0.0959774957452482,
+  "parking": 0.307153342201432,
+  "area_toll": 0.040679262606223864,
+  "road_pricing": 0.0773127976030043,
+  "cycling": 1.2546776211469035,
+  "pt_traveltime": 0.052594239952899476,
+  "distance": 0.11692887103443374,
+  "car_passenger": 0.03952201270164529
+ },
+ "cal_strong": {
+  "capacity": 1.0638727328575026,
+  "parking": 3.937660358568834,
+  "area_toll": 0.6680851274873866,
+  "road_pricing": 0.989087159737608,
+  "cycling": 22.775956165883503,
+  "pt_traveltime": 0.6689227244139195,
+  "distance": 1.938060757541762,
+  "car_passenger": 1.150136483211034
+ }
+}
