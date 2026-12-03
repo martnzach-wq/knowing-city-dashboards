@@ -35,5 +35,7 @@ by `knowing-sd-vienna\dashboard\setup_windows.ps1`), start a city with `start_ci
 
 Backcast of a city (lever multiples that meet the hard targets): `python -m knowing_dash.backcast cities/<city>/dashboard.yaml deviation|effort`.
 
+Server (Docker, reverse proxy): `docs/deployment.md`.
+
 Tests: `python -m pytest tests` (the city tests need the SD model next to this repository or `KNOWING_SD_MODEL`).
 Tallinn targets and open questions: `cities/tallinn/docs/targets_and_discrepancies.md`.

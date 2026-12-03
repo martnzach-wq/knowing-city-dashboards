@@ -3,8 +3,9 @@
     python -m knowing_dash.app cities/<city>/dashboard.yaml        ->  http://127.0.0.1:8050
 
 KNOWING_SD_MODEL: path of the SD model (default: ../knowing-integrated-sd-model next to this repository).
-DASH_HOST, DASH_PORT, DASH_LANG (default: the first language of the city), DASH_WORKERS (processes for the lever
-contributions and the climate band; 1 = none), DASH_MP_START (fork | spawn).
+DASH_HOST, DASH_PORT, DASH_LANG (default: the first language of the city), DASH_URL_PREFIX (sub-path behind a
+proxy), DASH_WORKERS (processes for the lever contributions and the climate band; 1 = none), DASH_MP_START (fork |
+spawn). Production server: knowing_dash.wsgi (gunicorn), Dockerfile, docs/deployment.md.
 """
 
 from __future__ import annotations
@@ -32,7 +33,8 @@ def create_app(config: str | Path, sd_model: str | None = None, lang: str | None
         workers=int(os.environ.get("DASH_WORKERS", "4")) if workers is None else workers,
     )
     lg = lang or os.environ.get("DASH_LANG") or adapter.cfg.languages[0]
-    return adapter, create_strategy_app(adapter, lang=lg)
+    prefix = os.environ.get("DASH_URL_PREFIX") or None  # sub-path behind a reverse proxy, e.g. /knowing/tallinn/
+    return adapter, create_strategy_app(adapter, lang=lg, url_base_pathname=prefix)
 
 
 def main(argv: list[str]) -> None:

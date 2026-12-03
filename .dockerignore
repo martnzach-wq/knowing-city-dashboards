@@ -1,0 +1,6 @@
+.git
+**/__pycache__
+**/*.pyc
+cities/*/data/raw
+*.egg-info
+.venv

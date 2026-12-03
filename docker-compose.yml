@@ -1,0 +1,17 @@
+# Tallinn dashboard on a lab server (docs/deployment.md). Start: docker compose up -d --build
+services:
+  tallinn:
+    build: .
+    image: knowing-dash:latest
+    restart: unless-stopped
+    environment:
+      DASH_CITY_CONFIG: cities/tallinn/dashboard.yaml
+      DASH_URL_PREFIX: /knowing/tallinn/   # must match the location of the reverse proxy
+      DASH_WORKERS: "2"
+    ports:
+      - "127.0.0.1:8051:8050"   # reachable only through the reverse proxy on the host
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1500M
