@@ -1,8 +1,10 @@
 """Response band of a city (weak / strong reaction of people to the mobility levers), the counterpart of Vienna's
-transferred band (decisions D55, D56) for a city with its own ABM light calibration: the central reaction stays the
-city's own; the band ends are its single-measure effects times the empirical transfer band (regsim TRANSFER_BAND),
-widened to the effects transferred from the other demonstrators; the lever factors (lever_calibration) are fitted to
-each end with the logit scale and adjustment held. The result is a json the configuration names in `response_band`.
+transferred band (decisions D55, D56) for a city with its own ABM light calibration (decision K19): the central
+reaction stays the city's own; the band ends are the envelope of its own single-measure effects and the effects
+transferred from each other demonstrator ("what if people here responded as in the other cities"), without the
+transfer band of regsim, which measures the error of a transfer, not of a city's own ABM runs. The lever factors
+(lever_calibration) are fitted to each end with the logit scale and adjustment held. The result is a json the
+configuration names in `response_band_file`.
 """
 
 from __future__ import annotations
@@ -12,19 +14,18 @@ import dataclasses
 import json
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 
 def band_effects(model, city: str, own: pd.Series, donors: dict[str, pd.Series], year: int = 2040) -> dict:
-    """Weak and strong single-measure effects (% change of car trips; negative) of `city`."""
-    from regsim.causal.sd_knowing import TRANSFER_BAND, transfer_effects
+    """Weak and strong single-measure effects (% change of car trips; negative) of `city`: the weakest and the
+    strongest of its own effect and the single-donor transfers."""
+    from regsim.causal.sd_knowing import transfer_effects
 
     single = pd.DataFrame({d: transfer_effects(model, city, {d: e}, year)[0] for d, e in donors.items()})
     single = single.reindex(own.index)
-    weak = np.maximum(own * TRANSFER_BAND[0], single.max(axis=1).fillna(own * TRANSFER_BAND[0]))
-    strong = np.minimum(own * TRANSFER_BAND[1], single.min(axis=1).fillna(own * TRANSFER_BAND[1]))
-    return {"effects": own, "weak": weak, "strong": strong, "single": single}
+    both = pd.concat([own.rename("own"), single], axis=1)
+    return {"effects": own, "weak": both.max(axis=1), "strong": both.min(axis=1), "single": single}
 
 
 def fit_factors(model, city: str, effects: pd.Series) -> dict[str, float]:

@@ -1,5 +1,5 @@
-"""Response band of Tallinn: own ABM light effects (central) times the transfer band, widened to the effects
-transferred from Naples and South Westphalia (knowing_dash.response). Writes cities/tallinn/data/response_band.json.
+"""Response band of Tallinn: envelope of the own ABM light effects (central) and the effects transferred from Naples
+and South Westphalia (knowing_dash.response, decision K19). Writes cities/tallinn/data/response_band.json.
 Usage (repository root): KNOWING_SD_MODEL=<path> python cities/tallinn/scripts/response_band.py"""
 
 import os
