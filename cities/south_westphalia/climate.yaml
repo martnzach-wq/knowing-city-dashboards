@@ -1,0 +1,10 @@
+# Indicators of the South Westphalia climate driver (knowing_dash.climate build), from ISIMIP3b (bias-adjusted to
+# W5E5), 0.5 degree cell at 51.1 N, 8.0 E (Sauerland); 21-year windows. Heating degree days with
+# base 15.5 degC as MAED-City (D3.5 Table 13: 2,881 in 2019, 2,600 CETS 2050); cooling degree days with base 22 degC
+# (D3.5 Table 13: 21 in 2019, 37 CETS 2050); summer days, hot days, tropical nights.
+indicators:
+  - {name: hdd155, kind: hdd, base: 15.5}
+  - {name: cdd22, kind: cdd, base: 22.0}
+  - {name: summer_days, kind: count_above, var: tasmax, threshold: 25.0}
+  - {name: hot_days, kind: count_above, var: tasmax, threshold: 30.0}
+  - {name: tropical_nights, kind: count_above, var: tasmin, threshold: 20.0}
