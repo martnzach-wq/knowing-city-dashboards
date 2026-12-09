@@ -111,6 +111,9 @@ class PresetDef(_Model):
     file: str | None = None  # saved solution (json with "multipliers"), relative to the configuration file
     multipliers: dict[str, float] = Field(default_factory=dict)
     options: dict[str, str] = Field(default_factory=dict)
+    # largest accepted miss of a hard target (in the target's unit) when the hard targets are out of reach within
+    # the lever bounds; the solution is then the closest reachable one. 0: every hard target is met.
+    shortfall: float = Field(default=0.0, ge=0.0)
 
 
 class ReferenceDef(_Model):

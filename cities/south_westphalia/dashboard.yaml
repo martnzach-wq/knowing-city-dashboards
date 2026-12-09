@@ -75,16 +75,16 @@ levers:
     label: {en: Fleet transformation}
     level: {en: "zero-emission car share 19 / 64 / 91 % (2030 / 2040 / 2050) [T]"}
     level_format: {template: {en: "zero-emission car share {0.2:19} / {0.2:64} / {0.2:91} % (2030 / 2040 / 2050)"}}
-    help: {en: "Electric cars, the EU ban on new combustion cars from 2035 and its compliance by coping type. Above 1: more of the gap between BAU and the pathway closed."}
-    hi: 1.1
+    help: {en: "Electric cars, the EU ban on new combustion cars from 2035 and its compliance by coping type. Above 1: more of the gap between BAU and the pathway closed. Upper bound 1.09: the fossil car fuel of the pathway falls to about zero by 2050, so a larger multiple would turn it negative."}
+    hi: 1.09
     effect: exogenous path
     apply: {mobility: ev}
   - key: freight
     sector: mobility
     label: {en: Freight and other transport energy}
     level: {en: "MAED-City CETS path of freight and other transport fuels [T]"}
-    help: {en: "Energy use of freight and other transport moves from the MAED-City BAU to the CETS rows."}
-    hi: 1.5
+    help: {en: "Energy use of freight and other transport moves from the MAED-City BAU to the CETS rows. Upper bound 1: the fossil freight fuel of the CETS path falls to about zero by 2050, so a larger multiple would turn it negative."}
+    hi: 1.0
     effect: exogenous path
     apply: {energy_group: [freight, transport_other]}
   # ---- buildings and industry (MAED-City CETS rows) ----
@@ -359,12 +359,14 @@ presets:
     help: {en: "Every lever at its pathway level (D3.5)."}
   deviation:
     label: {en: "Backcast: closest to the pathway"}
-    help: {en: "Lever multiples that meet every hard target (KSG, CO2 within the region 2030-2045) closest to the pathway (min sum (m - 1)^2); python -m knowing_dash.backcast cities/south_westphalia/dashboard.yaml deviation."}
+    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that come as close as the levers allow to the hard targets (KSG, CO2 within the region 2030-2045): 2040 is met, 2030 is missed by 2.6 and 2045 by 0.5 percentage points with every mobility, efficiency and district-heating lever at its upper bound (docs/backcast.md); python -m knowing_dash.backcast cities/south_westphalia/dashboard.yaml deviation."}
     file: results/backcast_deviation.json
+    shortfall: 0.041
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples that meet every hard target with the least total effort (min sum m / hi); every lever counts alike, whatever its cost (no cost data yet)."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that come as close as the levers allow to the hard targets (same shortfall as the deviation solution); every lever counts alike, whatever its cost (no cost data yet). Levers without effect on CO2 within the region (PV, wind, land use) drop to 0."}
     file: results/backcast_effort.json
+    shortfall: 0.041
 climate:
   driver: data/climate_driver.csv
   label: {en: Climate member}

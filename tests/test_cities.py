@@ -50,8 +50,8 @@ def test_lowest_setting_reproduces_the_reference(adapter):
 
 
 def test_backcast_presets_meet_the_hard_targets(adapter):
-    """Every saved backcast solution (preset with a file) still meets the hard targets: it must be solved again when
-    the model or the targets change."""
+    """Every saved backcast solution (preset with a file) still meets the hard targets, or misses them by no more than
+    the preset's declared shortfall: it must be solved again when the model or the targets change."""
     from regsim.app.strategy_adapter import target_status
 
     hard = [t for t in adapter.targets if t.hard]
@@ -59,7 +59,7 @@ def test_backcast_presets_meet_the_hard_targets(adapter):
         if not adapter.cfg.presets[name].file or not hard:
             continue
         status = target_status(adapter.run(p["multipliers"], p["options"]), hard)
-        assert (status.margin >= -1e-3).all(), name
+        assert (status.margin >= -1e-3 - adapter.cfg.presets[name].shortfall).all(), name
 
 
 def test_response_band_moves_the_pathway_only(adapter):
