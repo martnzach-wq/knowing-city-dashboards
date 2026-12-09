@@ -218,6 +218,10 @@ pathways:
     label: {en: Transport CO2 emissions}
     unit: {en: kt CO2}
     help: {en: "Transport in the model area (ABM light). The SECAP targets 550 kt (2025) and 390 kt (2030) enter as change against an estimated 767 kt in 2019: -28 % and -49 %."}
+  - quantity: emissions_road
+    label: {en: "Road traffic CO2: this model (energy balance) and ABM light (network)"}
+    unit: {en: kt CO2}
+    help: {en: "Two accountings of the same traffic. Line: this model, the fossil fuel of cars and freight in the MAED-City energy balance times the transport emission factor (without buses, aviation and other transport fuels). Squares: ABM light, the direct emissions of road passenger and freight traffic on the city's network (PTV Visum, HBEFA), as shown in the Tallinn Mobility Lab of the AIT City Intelligence Lab, without measures (reference) and with all nine measures at their planned level. The accountings differ in scope (fuel of the energy balance against traffic on the network) and in the reference trend (MAED-City BAU with efficiency gains against ABM light with traffic growth); compare the changes, not the levels."}
   - quantity: trip_share_sustainable
     label: {en: "Walking, cycling and PT share of trips"}
     unit: {en: "% of trips"}
@@ -326,6 +330,7 @@ tags:
   emissions_territorial_per_capita: {theme: emissions, goal: mitigation, sector: all}
   emissions: {theme: emissions, goal: mitigation, sector: all}
   emissions_transport: {theme: emissions, goal: mitigation, sector: transport}
+  emissions_road: {theme: emissions, goal: mitigation, sector: transport}
   trip_share_sustainable: {theme: mobility, goal: mitigation, sector: transport}
   ev_share: {theme: mobility, goal: mitigation, sector: transport}
   modal_split_all: {theme: mobility, goal: mitigation, sector: transport}
@@ -371,3 +376,16 @@ climate:
 references:
   bau: {label: {en: "BAU (MAED-City reference)"}, pi: 0.0}
 data_gaps: data/data_gap_register.csv
+external_series:
+  - quantity: emissions_road
+    file: data/abm_light_road_co2.csv
+    column: reference
+    label: {en: "ABM light, network accounting: no measures"}
+    help: {en: "ABM light (AIT), direct CO2 of road passenger and freight traffic on the Tallinn network (PTV Visum, HBEFA), reference without measures; Tallinn Mobility Lab, cities.ait.ac.at/cil/knowing [T]"}
+    dash: dot
+  - quantity: emissions_road
+    file: data/abm_light_road_co2.csv
+    column: all_measures
+    label: {en: "ABM light, network accounting: all measures"}
+    help: {en: "ABM light (AIT), direct CO2 of road passenger and freight traffic on the Tallinn network (PTV Visum, HBEFA), all nine measures at their planned level of the year; Tallinn Mobility Lab, cities.ait.ac.at/cil/knowing [T]"}
+    dash: dash

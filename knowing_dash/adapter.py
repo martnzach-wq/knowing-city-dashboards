@@ -24,6 +24,7 @@ from types import ModuleType
 import pandas as pd
 from regsim.app.strategy_adapter import (
     ContextFigure,
+    ExternalSeries,
     Facet,
     LeverSpec,
     Marker,
@@ -130,6 +131,7 @@ class SDAdapter(StrategyAdapter):
         self.targets = self._targets()
         self.markers = [Marker(m.year, dict(m.label), tuple(m.quantities), dict(m.help)) for m in c.markers]
         self.context_figures = {k: self._context_figure(f) for k, f in c.context_figures.items()}
+        self.external_series = [self._external_series(e) for e in c.external_series]
         if c.climate.series == "all":
             parts = [p for group in (*self.stacks.values(), *self.lines.values()) for p in group]
             self.climate_series = [*self.pathways, *parts] if (c.climate.option or c.climate.driver) else []
@@ -197,6 +199,13 @@ class SDAdapter(StrategyAdapter):
             )
             for x in t
         ]
+
+    def _external_series(self, spec) -> ExternalSeries:
+        from knowing_dash import figures
+
+        table = figures.read_table(spec, self.root, self.sd_model).dropna(subset=[spec.column])
+        values = tuple((int(y), float(v)) for y, v in zip(table["year"], table[spec.column], strict=True))
+        return ExternalSeries(spec.quantity, dict(spec.label), values, dict(spec.help), spec.dash)
 
     def _context_figure(self, spec) -> ContextFigure:
         from knowing_dash import figures

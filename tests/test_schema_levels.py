@@ -88,3 +88,16 @@ def test_markers_and_range_figure(tmp_path):
     starts = [list(d.x) for d in fig.data if d.name == "A"]
     ends = [list(d.x) for d in fig.data if d.name == "B"]
     assert starts == [[1, 2], [3]] and ends == [[2, 1], [5]]
+
+
+def test_external_series_definition():
+    cfg = CityDashboard.model_validate(
+        {
+            "city": "x",
+            "title": {"en": "T"},
+            "external_series": [
+                {"quantity": "emissions_road", "file": "d.csv", "column": "reference", "label": {"en": "Other model"}}
+            ],
+        }
+    )
+    assert cfg.external_series[0].dash == "dot" and cfg.external_series[0].column == "reference"

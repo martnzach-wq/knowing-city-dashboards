@@ -39,7 +39,7 @@ def adapters(tmp_path_factory):
     d = tmp_path_factory.mktemp("tallinn")
     cfg = yaml.safe_load((CITY / "dashboard.yaml").read_text(encoding="utf-8"))
     (d / "data").mkdir()
-    for f in ("strategy.yaml", "data/data_gap_register.csv"):  # paths are relative to the configuration file
+    for f in ("strategy.yaml", "data/data_gap_register.csv", "data/abm_light_road_co2.csv"):  # relative to the config
         shutil.copy(CITY / f, d / f)
     _driver().to_csv(d / "driver.csv", index=False)
     plain_cfg = {k: v for k, v in cfg.items() if k != "climate"}  # the city without its climate driver

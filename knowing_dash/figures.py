@@ -12,7 +12,7 @@ from knowing_dash.schema import RangeFigureDef
 START, END, LINE = "#8a8984", "#257de0", "#c2c2c2"
 
 
-def read_table(spec: RangeFigureDef, root: Path, sd_model: str) -> pd.DataFrame:
+def read_table(spec, root: Path, sd_model: str) -> pd.DataFrame:
     """The figure's csv: relative to the configuration file, or `sd_model:<path>` inside the pinned SD model."""
     path = Path(sd_model) / spec.file.split(":", 1)[1] if spec.file.startswith("sd_model:") else root / spec.file
     return pd.read_csv(path)

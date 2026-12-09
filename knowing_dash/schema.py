@@ -158,6 +158,18 @@ class MarkerDef(_Model):
     help: Text = Field(default_factory=dict)
 
 
+class ExternalSeriesDef(_Model):
+    """Values of another model or source on the chart of a quantity, for comparison only: a csv with a column `year`
+    and the value column; the label names the source and its accounting."""
+
+    quantity: str
+    file: str  # csv, relative to the configuration file (or `sd_model:<path>` inside the SD model)
+    column: str
+    label: Text
+    help: Text = Field(default_factory=dict)
+    dash: str = "dot"
+
+
 class RangeFigureDef(_Model):
     """Chart of another model's results that does not depend on the run: per item a range from column `start` to
     column `end` (dumbbell), one panel per value of `panel` (e.g. city), optional `note` column in the hover text."""
@@ -205,6 +217,7 @@ class CityDashboard(_Model):
     references: dict[str, ReferenceDef] = Field(default_factory=dict)
     data_gaps: str | None = None  # csv, relative to the configuration file
     markers: list[MarkerDef] = Field(default_factory=list)  # years marked on charts
+    external_series: list[ExternalSeriesDef] = Field(default_factory=list)  # other sources on charts
     context_figures: dict[str, RangeFigureDef] = Field(default_factory=dict)  # charts of other models' results
 
     @classmethod
