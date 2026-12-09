@@ -4,6 +4,7 @@
 schema_version: 1
 city: south_westphalia
 title: {en: "South Westphalia: KNOWING pathway dashboard"}
+description: {en: "How far do the measures of South Westphalia's KNOWING climate pathway take CO2 emissions, energy use, mobility and land use up to 2050? Each lever on the left scales one measure (1 = as in the pathway, lowest setting = not implemented); the charts on the right show the result against the targets, BAU and the scenario as loaded (dotted grey line)."}
 languages: [en]
 pi: 1.0
 sectors:
@@ -387,7 +388,8 @@ presets:
     shortfall: 0.016
 climate:
   driver: data/climate_driver.csv
-  label: {en: Climate member}
+  label: {en: "Climate scenario (climate model, emission path)"}
+  help: {en: "The climate in which the strategy is tested. 'as D3.5' keeps the climate assumptions of the KNOWING energy model. The other choices take heating and cooling degree days and hot-day counts from one of five global climate models (ISIMIP3b, bias-adjusted, at the city) under one of three emission paths: SSP1-2.6 low, SSP3-7.0 high, SSP5-8.5 very high emissions. The levers do not change the climate; the choice changes heating and cooling demand. Tick 'Climate band' to see the range over all 15 combinations."}
   reference_label: {en: "as D3.5 (MAED-City degree days)"}
   indicator_member: mpi-esm1-2-hr/ssp370
   # heating: the MAED-City rows follow 2,881 (2019) -> 2,600 (2050, CETS) HDD, base 15.5 °C (D3.5 Table 13) [T];

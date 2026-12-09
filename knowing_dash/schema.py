@@ -142,6 +142,7 @@ class ClimateDef(_Model):
     series: Literal["all"] | list[str] = "all"
     driver: str | None = None  # relative to the configuration file
     label: Text = Field(default_factory=lambda: {"en": "Climate member"})
+    help: Text = Field(default_factory=dict)  # tooltip of the climate option
     reference_label: Text = Field(default_factory=lambda: {"en": "reference"})
     indicator_member: str | None = None  # member whose indicators the reference choice shows ("gcm/ssp")
     hdd: DegreeDays | None = None
@@ -195,6 +196,7 @@ class CityDashboard(_Model):
     schema_version: Literal[1] = SCHEMA_VERSION
     city: str  # name of the city in the SD model
     title: Text
+    description: Text = Field(default_factory=dict)  # one or two sentences under the title
     languages: list[str] = Field(default_factory=lambda: ["en"])
     hook: str | None = None  # python file with city hooks, relative to the configuration file
     pi: float = 1.0  # policy intensity of the strategy runs

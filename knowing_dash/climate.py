@@ -174,6 +174,20 @@ def build(city_dir: Path, years=range(2001, 2051), half_window: int = 10) -> pd.
     return out
 
 
+SSP_NAMES = {
+    "ssp126": "SSP1-2.6, low emissions",
+    "ssp245": "SSP2-4.5, intermediate emissions",
+    "ssp370": "SSP3-7.0, high emissions",
+    "ssp585": "SSP5-8.5, very high emissions",
+}  # IPCC AR6 WG I, Table SPM.1
+
+
+def member_label(member: str) -> str:
+    """Readable name of a member "gcm/ssp", e.g. "MPI-ESM1-2-HR (SSP5-8.5, very high emissions)"."""
+    gcm, ssp = member.split("/")
+    return f"{gcm.upper()} ({SSP_NAMES.get(ssp, ssp.upper())})"
+
+
 def member_path(driver: pd.DataFrame, member: str, column: str, anchor: dict[int, float]) -> dict[int, float]:
     """Yearly path of one indicator of a member as the anchor value plus the member's change since the anchor year
     (the warming of the member on top of the level the city's energy rows were built with)."""

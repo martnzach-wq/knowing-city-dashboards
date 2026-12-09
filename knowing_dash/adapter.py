@@ -85,6 +85,7 @@ class SDAdapter(StrategyAdapter):
         self.model = self._hook("load_model", None, sd_model) or _default_model(sd_model)
         self.base = self.model.city(c.city)
         self.title = dict(c.title)
+        self.description = dict(c.description)
         self.languages = tuple(c.languages)
         self.sectors = {k: dict(v) for k, v in c.sectors.items()}
         self.levers = [
@@ -109,13 +110,15 @@ class SDAdapter(StrategyAdapter):
         ]
         self.driver = None
         if c.climate.driver:
+            from knowing_dash import climate
+
             self.driver = pd.read_csv(self.root / c.climate.driver)
             key = c.climate.option or "climate"
             members = [f"{g}/{x}" for g, x in self.driver[["gcm", "ssp"]].drop_duplicates().itertuples(index=False)]
             self._members = members
             choices = (
                 ("reference", dict(c.climate.reference_label)),
-                *((m, {lg: m.replace("/", ", ") for lg in c.languages}) for m in members),
+                *((m, {lg: climate.member_label(m) for lg in c.languages}) for m in members),
             )
             self.options.insert(0, OptionSpec(key, dict(c.climate.label), choices, "reference"))
         self.response_bands = tuple(c.response_bands)
@@ -124,6 +127,8 @@ class SDAdapter(StrategyAdapter):
         self.lines = {k: [_series(s) for s in v] for k, v in c.lines.items()}
         self.stacked_lines = tuple(c.stacked_lines)
         self.help = {k: dict(v) for k, v in c.help.items()}
+        if c.climate.driver and c.climate.help:
+            self.help.setdefault(c.climate.option or "climate", dict(c.climate.help))
         self.facets = [
             Facet(f.key, dict(f.label), tuple((v, dict(t)) for v, t in f.values), tuple(f.open)) for f in c.facets
         ]
