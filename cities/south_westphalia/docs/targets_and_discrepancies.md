@@ -55,7 +55,7 @@ transport and industry fuels. That residual has to be reached five years earlier
 
 | Item | Finding | Register |
 |---|---|---|
-| Pathway and KSG | The KNOWING pathway of D3.5 aims at climate neutrality in 2050 and misses every KSG target by 6–9 pp. Within the lever bounds the backcast closes about half of the gap and still misses 2030, 2040 and 2045 by 4.1, 1.9 and 3.5 pp (`backcast.md`): the carrier switch of buildings and industry would have to come earlier than the CETS path plans it. | SG1, SG2 |
+| Pathway and KSG | The KNOWING pathway of D3.5 aims at climate neutrality in 2050 and misses every KSG target by 6–9 pp. With the carrier switch of buildings and industry brought forward (tempo levers) the backcast meets 2030 and 2040 and misses 2045 by 1.6 pp, a transport residual of 352 kt (`backcast.md`). | SG1, SG2 |
 | Land-use sink | The CLUMondo sink is 6.2 Mt CO2 in 2019, two thirds of the emissions. Net zero including the sink is met under the pathway already in 2030, and its BAU value falls by 57 % to 2045. The sink is gross forest sequestration of the CLUMondo results; harvest and the calamity loss since 2018 are not netted against it. It is therefore context only. | SG3 |
 | Road pricing, cycling, car sharing | In the ABM light the shift away from the car comes mainly from fewer car-passenger trips (11.7 % → 3.4 % by 2050). These three levers hardly reach that shift: road pricing has a model effect of 0.00 pp against −3.16 pp in the ABM. The levers stay in the dashboard with a data-gap note. | SG4 |
 | Degree days | The ISIMIP grid cell has about 15 % fewer heating degree days than MAED-City (2,436 against 2,881 in 2019). Only the member's change since 2019 enters, on the MAED-City path 2,881 → 2,600. | SG5 |

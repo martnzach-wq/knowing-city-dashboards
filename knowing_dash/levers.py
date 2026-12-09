@@ -6,7 +6,9 @@ A lever's `apply` entry names its mechanism (one key):
                                         area_toll, road_pricing, cycling, pt_traveltime, distance, car_passenger,
                                         ev, street_green
     energy_split: {groups, part}        volume or carrier-mix part of the gap between reference and CETS rows of
-                                        sector groups x m (EnergyDemandConfig.lever_split); part: volume | mix
+                                        sector groups x m (EnergyDemandConfig.lever_split); part: volume | mix |
+                                        mix_tempo (the CETS carrier mix of year 2019 + (t - 2019) x m: an earlier
+                                        switch that never overshoots the CETS mix)
     energy_group: <group> | [groups]    whole energy lever of sector groups x m (policy_energy), e.g. freight
     supply:       {group, part, stated} supply group (policy_supply) as size and tempo: the share of the way to the
                                         IESopt 2050 state reaches `size` in 2019 + (stated - 2019) / tempo

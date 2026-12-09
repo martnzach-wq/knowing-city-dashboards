@@ -4,23 +4,25 @@
  "multipliers": {
   "capacity": 2.0,
   "parking": 2.0,
-  "road_pricing": 1.1263,
-  "cycling": 1.365,
+  "road_pricing": 1.6719,
+  "cycling": 1.9997,
   "pt_traveltime": 2.0,
   "distance": 2.0,
-  "car_passenger": 1.0559,
+  "car_passenger": 1.5653,
   "ev": 1.09,
   "freight": 1.0,
-  "buildings_efficiency": 1.5,
+  "buildings_efficiency": 0.9989,
   "heating_switch": 1.0,
-  "industry_efficiency": 1.5,
+  "heating_switch_tempo": 1.1928,
+  "industry_efficiency": 1.0965,
   "industry_switch": 1.0,
-  "pv_size": 1.0,
-  "pv_tempo": 1.0,
-  "wind_size": 1.0,
-  "wind_tempo": 1.0,
-  "district_heating_tempo": 2.0,
-  "hydro_tempo": 1.0,
+  "industry_switch_tempo": 1.4556,
+  "pv_size": 1.0081,
+  "pv_tempo": 1.0078,
+  "wind_size": 1.0071,
+  "wind_tempo": 1.0078,
+  "district_heating_tempo": 1.2007,
+  "hydro_tempo": 1.0078,
   "other_supply_tempo": 1.0,
   "afforestation": 1.0,
   "backlanes": 1.0,
@@ -31,25 +33,25 @@
    "quantity": "emissions_territorial",
    "year": 2030,
    "target": -0.45,
-   "model": -0.40954,
-   "margin": -0.04046
+   "model": -0.45166,
+   "margin": 0.00166
   },
   {
    "quantity": "emissions_territorial",
    "year": 2040,
    "target": -0.812,
-   "model": -0.79315,
-   "margin": -0.01885
+   "model": -0.89273,
+   "margin": 0.08073
   },
   {
    "quantity": "emissions_territorial",
    "year": 2045,
    "target": -0.979,
-   "model": -0.94374,
-   "margin": -0.03526
+   "model": -0.96333,
+   "margin": -0.01567
   }
  ],
  "success": false,
  "message": "Iteration limit reached",
- "evaluations": 676
+ "evaluations": 1790
 }

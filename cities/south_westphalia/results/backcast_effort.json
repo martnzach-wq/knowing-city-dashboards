@@ -4,22 +4,24 @@
  "multipliers": {
   "capacity": 2.0,
   "parking": 2.0,
-  "road_pricing": 0.0,
-  "cycling": 1.2484,
+  "road_pricing": 0.2785,
+  "cycling": 2.0,
   "pt_traveltime": 2.0,
   "distance": 2.0,
   "car_passenger": 0.0,
   "ev": 1.09,
   "freight": 1.0,
-  "buildings_efficiency": 1.5,
+  "buildings_efficiency": 0.0,
   "heating_switch": 1.0,
-  "industry_efficiency": 1.5,
+  "heating_switch_tempo": 1.2068,
+  "industry_efficiency": 0.0,
   "industry_switch": 1.0,
+  "industry_switch_tempo": 1.7634,
   "pv_size": 0.0,
   "pv_tempo": 0.0,
   "wind_size": 0.0,
   "wind_tempo": 0.0,
-  "district_heating_tempo": 1.9995,
+  "district_heating_tempo": 1.1924,
   "hydro_tempo": 0.0,
   "other_supply_tempo": 0.0,
   "afforestation": 0.0,
@@ -31,25 +33,25 @@
    "quantity": "emissions_territorial",
    "year": 2030,
    "target": -0.45,
-   "model": -0.40954,
-   "margin": -0.04046
+   "model": -0.4501,
+   "margin": 0.0001
   },
   {
    "quantity": "emissions_territorial",
    "year": 2040,
    "target": -0.812,
-   "model": -0.79315,
-   "margin": -0.01885
+   "model": -0.89282,
+   "margin": 0.08082
   },
   {
    "quantity": "emissions_territorial",
    "year": 2045,
    "target": -0.979,
-   "model": -0.94374,
-   "margin": -0.03526
+   "model": -0.96333,
+   "margin": -0.01567
   }
  ],
  "success": false,
- "message": "Positive directional derivative for linesearch",
- "evaluations": 251
+ "message": "Iteration limit reached",
+ "evaluations": 1794
 }

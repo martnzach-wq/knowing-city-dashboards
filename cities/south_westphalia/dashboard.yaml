@@ -104,6 +104,15 @@ levers:
     hi: 1.0
     effect: exogenous path
     apply: {energy_split: {groups: [households, services], part: mix}}
+  - key: heating_switch_tempo
+    sector: buildings
+    label: {en: Heating switch (tempo)}
+    level: {en: "CETS carrier mix of households and services reached by 2050 [T]"}
+    help: {en: "Tempo of the heating switch: year t takes the CETS carrier mix of 2019 + (t - 2019) x m, held at the 2050 mix once reached. Above 1 the switch comes earlier without going beyond the CETS mix; 0: the 2019 mix of the CETS path."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {energy_split: {groups: [households, services], part: mix_tempo}}
   - key: industry_efficiency
     sector: buildings
     label: {en: Industrial efficiency}
@@ -120,6 +129,15 @@ levers:
     hi: 1.0
     effect: exogenous path
     apply: {energy_split: {groups: [industry], part: mix}}
+  - key: industry_switch_tempo
+    sector: buildings
+    label: {en: "Industrial electrification and hydrogen (tempo)"}
+    level: {en: "CETS carrier mix of industry reached by 2050 [T]"}
+    help: {en: "Tempo of the industrial fuel switch: year t takes the CETS carrier mix of 2019 + (t - 2019) x m, held at the 2050 mix once reached. Above 1 the switch comes earlier without going beyond the CETS mix."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {energy_split: {groups: [industry], part: mix_tempo}}
   # ---- power and district heat (IESopt NY 2050) ----
   - key: pv_size
     sector: supply
@@ -359,14 +377,14 @@ presets:
     help: {en: "Every lever at its pathway level (D3.5)."}
   deviation:
     label: {en: "Backcast: closest to the pathway"}
-    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that come as close as the levers allow to the hard targets (KSG, CO2 within the region 2030-2045): 2040 is met, 2030 is missed by 2.6 and 2045 by 0.5 percentage points with every mobility, efficiency and district-heating lever at its upper bound (docs/backcast.md); python -m knowing_dash.backcast cities/south_westphalia/dashboard.yaml deviation."}
+    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that come as close as the levers allow to the hard targets (KSG, CO2 within the region 2030-2045): 2030 and 2040 are met, 2045 is missed by 1.6 percentage points: the 2045 residual is transport only and is the same with every lever at its upper bound (docs/backcast.md); python -m knowing_dash.backcast cities/south_westphalia/dashboard.yaml deviation."}
     file: results/backcast_deviation.json
-    shortfall: 0.041
+    shortfall: 0.016
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples with the least total effort (min sum m / hi) that come as close as the levers allow to the hard targets (same shortfall as the deviation solution); every lever counts alike, whatever its cost (no cost data yet). Levers without effect on CO2 within the region (PV, wind, land use) drop to 0."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that come as close as the levers allow to the hard targets (same shortfall as the deviation solution); every lever counts alike, whatever its cost (no cost data yet). Levers without effect on CO2 within the region (PV, wind, land use) drop to 0, and so do refurbishment and industrial efficiency once the earlier fuel switch carries the targets."}
     file: results/backcast_effort.json
-    shortfall: 0.041
+    shortfall: 0.016
 climate:
   driver: data/climate_driver.csv
   label: {en: Climate member}
