@@ -10,6 +10,7 @@ SD model and one configuration per city.
 | City | Reference | Strategy | Status |
 |---|---|---|---|
 | Tallinn | BAU (MAED-City, PI = 0) | KNOWING core pathway (D3.3 Fig. 77, Tables 31–34) | mitigation and adaptation levers, CO2 targets (hard) and backcast, climate members and band (ISIMIP3b) |
+| South Westphalia | BAU (MAED-City, PI = 0) | KNOWING pathway (D3.5) | mitigation, supply and land-use levers, KSG GHG targets (hard) and backcast, land-use sink as context target, climate members and band (ISIMIP3b) with the IESopt weather years, IESopt weather-year range 2050 |
 
 ## Layout
 ```
@@ -38,4 +39,4 @@ Backcast of a city (lever multiples that meet the hard targets): `python -m know
 Server (Docker, reverse proxy): `docs/deployment.md`.
 
 Tests: `python -m pytest tests` (the city tests need the SD model next to this repository or `KNOWING_SD_MODEL`).
-Tallinn targets and open questions: `cities/tallinn/docs/targets_and_discrepancies.md`.
+Targets and open questions: `cities/<city>/docs/targets_and_discrepancies.md`.

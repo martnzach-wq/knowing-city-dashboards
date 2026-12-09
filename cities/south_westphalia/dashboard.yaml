@@ -1,0 +1,409 @@
+# South Westphalia strategy dashboard (knowing_dash schema). Reference: BAU (MAED-City BAU, PI = 0). Strategy: the
+# KNOWING pathway of D3.5 at PI = 1; each lever a multiple m of its pathway level (decisions K3, K20). Levels from the
+# pathway series of the SD model (city_config.SOUTH_WESTPHALIA) and the IESopt supply tables; evidence tags in brackets.
+schema_version: 1
+city: south_westphalia
+title: {en: "South Westphalia: KNOWING pathway dashboard"}
+languages: [en]
+pi: 1.0
+sectors:
+  mobility: {en: Mobility}
+  buildings: {en: Buildings and industry}
+  supply: {en: Power and district heat}
+  landuse: {en: Forests and land use}
+  emissions: {en: CO2 emissions by sector}
+  land_sink: {en: Land-use sink by measure}
+  modal_split_all: {en: "Modal split, all trips"}
+  modal_split_km: {en: "Modal split, all passenger-km"}
+  final_energy_sectors: {en: Final energy by sector}
+  iesopt_weather: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
+levers:
+  # ---- mobility (ABM light measures of the integrated pathway) ----
+  - key: capacity
+    sector: mobility
+    label: {en: Road capacity reduction}
+    level: {en: "car capacity -5 / -15 / -25 % (2030 / 2040 / 2050) [T]"}
+    level_format: {template: {en: "car capacity −{5} / −{15} / −{25} % (2030 / 2040 / 2050)"}}
+    help: {en: "Speed limits and street reallocation reduce road capacity for cars."}
+    apply: {mobility: capacity}
+  - key: parking
+    sector: mobility
+    label: {en: Parking management}
+    level: {en: "parking cost +10 / +20 / +30 % [T]"}
+    level_format: {template: {en: "parking cost +{10} / +{20} / +{30} % (2030 / 2040 / 2050)"}}
+    help: {en: "Higher parking cost; acts on each coping type by its compliance (D1.3 social survey)."}
+    apply: {mobility: parking}
+  - key: road_pricing
+    sector: mobility
+    label: {en: Road pricing}
+    level: {en: "0.05 / 0.15 / 0.25 EUR per km [T]"}
+    level_format: {template: {en: "{0.05} / {0.15} / {0.25} EUR per km (2030 / 2040 / 2050)"}}
+    help: {en: "Distance-based charge for car trips. Its model effect is close to zero: see the data gap."}
+    gaps: [SG4]
+    apply: {mobility: road_pricing}
+  - key: cycling
+    sector: mobility
+    label: {en: Cycling network}
+    level: {en: "perceived cycling effort -15 / -45 / -57.5 % [T]"}
+    level_format: {template: {en: "perceived cycling effort −{15} / −{45} / −{57.5} % (2030 / 2040 / 2050)"}}
+    help: {en: "Cycling infrastructure, as lower perceived effort of cycling. Its model effect is close to zero: see the data gap."}
+    gaps: [SG4]
+    apply: {mobility: cycling}
+  - key: pt_traveltime
+    sector: mobility
+    label: {en: "Rail and bus services"}
+    level: {en: "PT travel time -5 / -15 / -25 % [T]"}
+    level_format: {template: {en: "PT travel time −{5} / −{15} / −{25} % (2030 / 2040 / 2050)"}}
+    help: {en: "Faster and more frequent rail and bus services."}
+    apply: {mobility: pt_traveltime}
+  - key: distance
+    sector: mobility
+    label: {en: Short-distance region}
+    level: {en: "5 % shorter trips from 2030 [T]"}
+    level_format: {template: {en: "{5} % shorter trips from 2030"}}
+    help: {en: "Co-located jobs, services and amenities shorten trips."}
+    apply: {mobility: distance}
+  - key: car_passenger
+    sector: mobility
+    label: {en: Car sharing (ABM light)}
+    level: {en: "car-passenger attractiveness of the ABM light pathway [T]"}
+    help: {en: "Car pooling as in the ABM light pathway. Its model effect is close to zero: see the data gap."}
+    gaps: [SG4]
+    apply: {mobility: car_passenger}
+  - key: ev
+    sector: mobility
+    label: {en: Fleet transformation}
+    level: {en: "zero-emission car share 19 / 64 / 91 % (2030 / 2040 / 2050) [T]"}
+    level_format: {template: {en: "zero-emission car share {0.2:19} / {0.2:64} / {0.2:91} % (2030 / 2040 / 2050)"}}
+    help: {en: "Electric cars, the EU ban on new combustion cars from 2035 and its compliance by coping type. Above 1: more of the gap between BAU and the pathway closed."}
+    hi: 1.1
+    effect: exogenous path
+    apply: {mobility: ev}
+  - key: freight
+    sector: mobility
+    label: {en: Freight and other transport energy}
+    level: {en: "MAED-City CETS path of freight and other transport fuels [T]"}
+    help: {en: "Energy use of freight and other transport moves from the MAED-City BAU to the CETS rows."}
+    hi: 1.5
+    effect: exogenous path
+    apply: {energy_group: [freight, transport_other]}
+  # ---- buildings and industry (MAED-City CETS rows) ----
+  - key: buildings_efficiency
+    sector: buildings
+    label: {en: Refurbishment and efficiency}
+    level: {en: "CETS demand of households and services [T]"}
+    help: {en: "Volume part of the households' and services' CETS path: refurbishment and efficiency lower the total demand."}
+    hi: 1.5
+    effect: exogenous path
+    apply: {energy_split: {groups: [households, services], part: volume}}
+  - key: heating_switch
+    sector: buildings
+    label: {en: Heating switch}
+    level: {en: "fossil space heating replaced, mainly by heat pumps and district heat (CETS) [T]"}
+    help: {en: "Carrier-mix part of the households' and services' CETS path."}
+    hi: 1.0
+    effect: exogenous path
+    apply: {energy_split: {groups: [households, services], part: mix}}
+  - key: industry_efficiency
+    sector: buildings
+    label: {en: Industrial efficiency}
+    level: {en: "CETS demand of manufacturing, construction and agriculture [T]"}
+    help: {en: "Volume part of the industry CETS path."}
+    hi: 1.5
+    effect: exogenous path
+    apply: {energy_split: {groups: [industry], part: volume}}
+  - key: industry_switch
+    sector: buildings
+    label: {en: "Industrial electrification and hydrogen"}
+    level: {en: "fossil process heat replaced by electricity and hydrogen (CETS) [T]"}
+    help: {en: "Carrier-mix part of the industry CETS path. The electrolysers follow the hydrogen demand."}
+    hi: 1.0
+    effect: exogenous path
+    apply: {energy_split: {groups: [industry], part: mix}}
+  # ---- power and district heat (IESopt NY 2050) ----
+  - key: pv_size
+    sector: supply
+    label: {en: PV expansion (size)}
+    level: {en: "7,003 MW by 2050 [T]"}
+    help: {en: "Installed PV capacity in 2050 as a multiple of the IESopt state (992 MW in 2019, 7,003 MW in 2050)."}
+    effect: exogenous path
+    level_format: {kind: linear, offset: 992, slope: 6011, unit: {en: MW 2050}}
+    apply: {supply: {group: pv, part: size, stated: 2050}}
+  - key: pv_tempo
+    sector: supply
+    label: {en: PV expansion (tempo)}
+    level: {en: "target year 2050 [T]"}
+    help: {en: "Tempo of the PV expansion: above 1 the 2050 state is reached earlier. 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: pv, part: tempo, stated: 2050}}
+  - key: wind_size
+    sector: supply
+    label: {en: Wind expansion (size)}
+    level: {en: "3,250 MW by 2050 [T]"}
+    help: {en: "Installed wind capacity in 2050 as a multiple of the IESopt state (893 MW in 2019, 3,250 MW in 2050). New turbines cost land carbon (land-use sink)."}
+    effect: exogenous path
+    level_format: {kind: linear, offset: 893, slope: 2357, unit: {en: MW 2050}}
+    apply: {supply: {group: wind, part: size, stated: 2050}}
+  - key: wind_tempo
+    sector: supply
+    label: {en: Wind expansion (tempo)}
+    level: {en: "target year 2050 [T]"}
+    help: {en: "Tempo of the wind expansion. 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: wind, part: tempo, stated: 2050}}
+  - key: district_heating_tempo
+    sector: supply
+    label: {en: District heat switch (tempo)}
+    level: {en: "IESopt 2050 state of district heat (heat pumps 805 MW, electric boilers, no oil boilers) by 2050 [T]"}
+    help: {en: "Tempo of the switch of district heat to the IESopt 2050 state. 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: district_heating, part: tempo, stated: 2050}}
+  - key: hydro_tempo
+    sector: supply
+    label: {en: Hydropower (tempo)}
+    level: {en: "IESopt 2050 state of run-of-river and reservoir plants [T]"}
+    help: {en: "Tempo of the hydropower path of IESopt (small). 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: hydro, part: tempo, stated: 2050}}
+  - key: other_supply_tempo
+    sector: supply
+    label: {en: Other local supply (tempo)}
+    level: {en: "IESopt 2050 state of the other plants (oil and gas plants retired, biomass CHP for heat) [T]"}
+    help: {en: "Tempo of the other local electricity supply of the IESopt 2050 state. 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: other, part: tempo, stated: 2050}}
+  # ---- forests and land use (D3.5 Table 31, CLUMondo) ----
+  - key: afforestation
+    sector: landuse
+    label: {en: Afforestation}
+    level: {en: "forest area +15 % on cropland and pasture, gradually to 2050 (CLUMondo) [T]"}
+    level_format: {template: {en: "forest area +{15} % on cropland and pasture by 2050"}}
+    help: {en: "Afforestation of agricultural land; raises the land-use sink (reported apart from the emissions)."}
+    effect: modelled
+    gaps: [SG3]
+    apply: {landuse: afforestation}
+  - key: backlanes
+    sector: landuse
+    label: {en: Reforested backlanes}
+    level: {en: "skid trails reforested (CLUMondo) [T]"}
+    help: {en: "Reforestation of skid trails and forest roads; raises the land-use sink."}
+    effect: modelled
+    gaps: [SG3]
+    apply: {landuse: backlanes}
+  - key: mixed_forest
+    sector: landuse
+    label: {en: Climate-adapted mixed forest}
+    level: {en: "calamity areas replanted as climate-adapted mixed forest (CLUMondo) [T]"}
+    help: {en: "Bark-beetle calamity areas replanted as mixed forest; raises the land-use sink."}
+    effect: modelled
+    gaps: [SG3]
+    apply: {landuse: mixed_forest}
+targets:
+  file: strategy.yaml
+  hard: [emissions_territorial]
+  labels:
+    emissions_territorial: {en: "CO2 within the region (KSG targets)"}
+    emissions_direct: {en: "Direct CO2 (D3.5 climate neutrality 2050)"}
+    emissions_territorial_net_of_sink: {en: "CO2 within the region minus the land-use sink"}
+pathways:
+  - quantity: emissions_territorial
+    label: {en: "CO2 emissions within the region"}
+    unit: {en: kt CO2}
+    help: {en: "Fuel combustion and local power and heat plants, without imported electricity (source balance, as the KSG counts). Hard targets: KSG -65 % (2030) and -88 % (2040) against 1990, scaled to 2019 with the national change 1990-2019; net zero 2045 as the residual of the KNOWING pathway in 2050."}
+  - quantity: emissions_total
+    label: {en: "CO2 emissions, total (with imported electricity)"}
+    unit: {en: kt CO2}
+    help: {en: "Emissions within the region plus imported electricity."}
+  - quantity: emissions_direct
+    label: {en: "Direct CO2 (D3.5 accounting)"}
+    unit: {en: kt CO2}
+    help: {en: "Fuel combustion in transport, buildings and industry, without electricity and district heat (MAED-City accounting of D3.5). Context: about 253 kt in 2050 under the KNOWING pathway (climate neutrality of D3.5)."}
+  - quantity: emissions_transport
+    label: {en: Transport CO2 emissions}
+    unit: {en: kt CO2}
+    help: {en: "Passenger transport (ABM light), freight and other transport."}
+  - quantity: lulucf_sink_total
+    label: {en: Land-use sink}
+    unit: {en: kt CO2 per year}
+    help: {en: "Forest sequestration of the CLUMondo results with the land-based measures, minus the land carbon lost to new wind turbines; reported apart from the emissions (as LULUCF) and not counted in the hard targets."}
+  - quantity: emissions_territorial_net_of_sink
+    label: {en: "CO2 within the region minus the land-use sink"}
+    unit: {en: kt CO2}
+    help: {en: "Context target: at most zero in 2045 (net zero including the sink). Negative values: the region removes more than it emits."}
+  - quantity: trip_share_sustainable
+    label: {en: "Walking, cycling and PT share of trips"}
+    unit: {en: "% of trips"}
+    scale: 100
+    help: {en: "Share of the residents' trips (ABM light area)."}
+  - quantity: final_energy
+    label: {en: Final energy demand}
+    unit: {en: TWh}
+    scale: 0.001
+    help: {en: "Final energy of all sectors (MAED-City rows with the levers)."}
+  - quantity: electricity_demand_twh
+    label: {en: Electricity demand}
+    unit: {en: TWh}
+    help: {en: "Electricity demand including heat pumps, e-mobility and electrolysis."}
+  - quantity: ev_share
+    label: {en: Zero-emission share of the car fleet}
+    unit: {en: "%"}
+    help: {en: "Share of zero-emission cars in the fleet."}
+  - quantity: cooling_electricity_gwh
+    label: {en: Cooling electricity of households}
+    unit: {en: GWh}
+    help: {en: "Household cooling electricity (MAED-City row scaled with the cooling degree days of the run)."}
+  # ---- climate hazards of the chosen climate member (ISIMIP3b, 21-year means) ----
+  - quantity: summer_days
+    label: {en: Summer days}
+    unit: {en: days per year}
+    help: {en: "Days with a maximum temperature of 25 °C or more, mean over 21 years around each year (ISIMIP3b, bias-adjusted, 0.5° grid cell in the Sauerland at 51.1° N, 8.0° E)."}
+  - quantity: hot_days
+    label: {en: Hot days}
+    unit: {en: days per year}
+    help: {en: "Days with a maximum temperature of 30 °C or more (ISIMIP3b, as summer days)."}
+  - quantity: tropical_nights
+    label: {en: Tropical nights}
+    unit: {en: nights per year}
+    help: {en: "Nights with a minimum temperature of 20 °C or more (ISIMIP3b, as summer days)."}
+  - quantity: heating_degree_days
+    label: {en: Heating degree days}
+    unit: {en: "K·d (base 15.5 °C)"}
+    help: {en: "Heating degree days of the climate member (base 15.5 °C as MAED-City; the grid cell lies about 15 % below the MAED-City 2,881 of 2019). The energy model takes the member's change since 2019 on top of the MAED-City path 2,881 -> 2,600."}
+stacks:
+  emissions:
+    - {quantity: emissions_transport, label: {en: Transport}, unit: {en: kt CO2}}
+    - {quantity: emissions_buildings, label: {en: Buildings}, unit: {en: kt CO2}}
+    - {quantity: emissions_industry, label: {en: Industry}, unit: {en: kt CO2}}
+    - {quantity: emissions_energy_supply, label: {en: Power and district heat}, unit: {en: kt CO2}}
+    - {quantity: emissions_electricity_import, label: {en: Imported electricity}, unit: {en: kt CO2}}
+  modal_split_all:
+    - {quantity: trip_share_all_mode_walk, label: {en: walking}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_bicycle, label: {en: cycling}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_public_transport, label: {en: public transport}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_car_passenger, label: {en: car passenger}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_car, label: {en: car driver}, unit: {en: "% of trips"}, scale: 100}
+  modal_split_km:
+    - {quantity: km_share_mode_walk, label: {en: walking}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_bicycle, label: {en: cycling}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_public_transport, label: {en: public transport}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_car_passenger, label: {en: car passenger}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_car, label: {en: car driver}, unit: {en: "% of passenger-km"}, scale: 100}
+  final_energy_sectors:
+    - {quantity: final_energy_households, label: {en: Households}, unit: {en: TWh}, scale: 0.001}
+    - {quantity: final_energy_services, label: {en: Services}, unit: {en: TWh}, scale: 0.001}
+    - {quantity: final_energy_industry, label: {en: Industry}, unit: {en: TWh}, scale: 0.001}
+    - {quantity: final_energy_transport, label: {en: Transport}, unit: {en: TWh}, scale: 0.001}
+lines:
+  land_sink:
+    - {quantity: lulucf_sink_baseline, label: {en: forests without measures}, unit: {en: kt CO2 per year}}
+    - {quantity: lulucf_sink_afforestation, label: {en: afforestation}, unit: {en: kt CO2 per year}}
+    - {quantity: lulucf_sink_backlanes, label: {en: reforested backlanes}, unit: {en: kt CO2 per year}}
+    - {quantity: lulucf_sink_mixed_forest, label: {en: mixed forest}, unit: {en: kt CO2 per year}}
+    - {quantity: lulucf_sink_wind_land, label: {en: land carbon of new wind turbines}, unit: {en: kt CO2 per year}}
+help:
+  pathway: {en: "The KNOWING pathway of D3.5: every lever at its pathway level (m = 1)."}
+  emissions: {en: "CO2 emissions by sector in the milestone years: the region's own sectors (local power and district heat among them) and imported electricity on top."}
+  land_sink: {en: "Land-use sink by measure (CLUMondo): forests without measures, the gain of each measure, and the land carbon lost to new wind turbines (negative)."}
+  modal_split_all: {en: "All trips in the ABM light area: residents and commuters together."}
+  modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
+  final_energy_sectors: {en: "Final energy demand by sector."}
+  iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: NY 2050 (the values of the supply tables and of this model) and HW 2050 (another weather year). Most of the difference falls outside June to August, so it describes another weather year of the 2050 system, mainly in winter and spring, and not the effect of a summer heat wave. Values as IESopt reports them, not results of this model."}
+facets:
+  - key: theme
+    label: {en: Theme}
+    values: [[emissions, {en: Emissions}], [landuse, {en: Forests and land use}], [mobility, {en: Mobility}], [energy, {en: Energy}], [adaptation, {en: Climate}]]
+    open: [emissions, landuse]
+  - key: goal
+    label: {en: Mitigation / adaptation}
+    values: [[mitigation, {en: Mitigation}], [adaptation, {en: Adaptation}]]
+    open: [mitigation]
+  - key: sector
+    label: {en: Sector}
+    values: [[all, {en: All sectors}], [transport, {en: Transport}], [buildings, {en: Buildings}], [supply, {en: Power and district heat}], [landuse, {en: Forests and land use}]]
+    open: [all]
+tags:
+  emissions_territorial: {theme: emissions, goal: mitigation, sector: all}
+  emissions_total: {theme: emissions, goal: mitigation, sector: all}
+  emissions_direct: {theme: emissions, goal: mitigation, sector: all}
+  emissions: {theme: emissions, goal: mitigation, sector: all}
+  emissions_transport: {theme: emissions, goal: mitigation, sector: transport}
+  lulucf_sink_total: {theme: landuse, goal: mitigation, sector: landuse}
+  emissions_territorial_net_of_sink: {theme: [emissions, landuse], goal: mitigation, sector: [all, landuse]}
+  land_sink: {theme: landuse, goal: mitigation, sector: landuse}
+  trip_share_sustainable: {theme: mobility, goal: mitigation, sector: transport}
+  ev_share: {theme: mobility, goal: mitigation, sector: transport}
+  modal_split_all: {theme: mobility, goal: mitigation, sector: transport}
+  modal_split_km: {theme: mobility, goal: mitigation, sector: transport}
+  final_energy: {theme: energy, goal: mitigation, sector: all}
+  final_energy_sectors: {theme: energy, goal: mitigation, sector: all}
+  electricity_demand_twh: {theme: energy, goal: mitigation, sector: [supply, buildings]}
+  iesopt_weather: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: supply}
+  cooling_electricity_gwh: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
+  summer_days: {theme: adaptation, goal: adaptation, sector: all}
+  hot_days: {theme: adaptation, goal: adaptation, sector: all}
+  tropical_nights: {theme: adaptation, goal: adaptation, sector: all}
+  heating_degree_days: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
+presets:
+  pathway:
+    label: {en: "KNOWING pathway (all m = 1)"}
+    help: {en: "Every lever at its pathway level (D3.5)."}
+  deviation:
+    label: {en: "Backcast: closest to the pathway"}
+    help: {en: "Lever multiples that meet every hard target (KSG, CO2 within the region 2030-2045) closest to the pathway (min sum (m - 1)^2); python -m knowing_dash.backcast cities/south_westphalia/dashboard.yaml deviation."}
+    file: results/backcast_deviation.json
+  effort:
+    label: {en: "Backcast: least effort"}
+    help: {en: "Lever multiples that meet every hard target with the least total effort (min sum m / hi); every lever counts alike, whatever its cost (no cost data yet)."}
+    file: results/backcast_effort.json
+climate:
+  driver: data/climate_driver.csv
+  label: {en: Climate member}
+  reference_label: {en: "as D3.5 (MAED-City degree days)"}
+  indicator_member: mpi-esm1-2-hr/ssp370
+  # heating: the MAED-City rows follow 2,881 (2019) -> 2,600 (2050, CETS) HDD, base 15.5 °C (D3.5 Table 13) [T];
+  # half of the service rows is space heating [A]
+  hdd: {column: hdd155, anchor: {2019: 2881}, reference: {2019: 2881, 2050: 2600}, services_share: 0.5}
+  # cooling: MAED-City CDD 21 (2019) -> 37 (2050) (D3.5 Table 13) [T]
+  cdd: {column: cdd22, anchor: {2019: 21.0}, reference: {2019: 21.0, 2050: 37.0}}
+  indicators: {summer_days: summer_days, hot_days: hot_days, tropical_nights: tropical_nights, heating_degree_days: hdd155}
+# IESopt weather years as markers in the climate band and the 2050 range of the energy system (decision K21; SD model
+# docs/handover_dashboard_iesopt.md)
+markers:
+  - year: 2032
+    label: {en: "IESopt NY 2050 weather year"}
+    quantities: [summer_days, hot_days, tropical_nights]
+    help: {en: "Weather year of the IESopt NY 2050 run; below the two-thirds percentile of the member's hot days 2024-2050 in 14 of the 15 members. The band shows 21-year means: the marker does not say that a member had the IESopt weather in that year."}
+  - year: 2046
+    label: {en: "IESopt HW 2050 weather year (another weather year)"}
+    quantities: [summer_days, hot_days, tropical_nights]
+    help: {en: "Weather year of the IESopt HW 2050 run; at or above the two-thirds percentile of the member's hot days 2024-2050 in 13 of the 15 members. Which climate run IESopt took the weather years from is not documented."}
+context_figures:
+  iesopt_weather:
+    file: "sd_model:outputs/iesopt_2050_range.csv"
+    title: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
+    unit: {en: GWh}
+    start: ny_2050
+    end: hw_2050
+    start_label: {en: "NY 2050 (normal year, used by the model)"}
+    end_label: {en: "HW 2050 (another weather year)"}
+    panel: city
+    panel_labels:
+      south_westphalia: {en: South Westphalia}
+      tallinn: {en: Tallinn}
+      naples: {en: Naples}
+    note: of_which_jun_aug
+    note_label: {en: "of the difference in June-August"}
+    source: {en: "IESopt, Zenodo 10.5281/zenodo.17608699"}
+references:
+  bau: {label: {en: "BAU (MAED-City reference)"}, pi: 0.0}
+data_gaps: data/data_gap_register.csv

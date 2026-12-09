@@ -23,8 +23,10 @@ from types import ModuleType
 
 import pandas as pd
 from regsim.app.strategy_adapter import (
+    ContextFigure,
     Facet,
     LeverSpec,
+    Marker,
     OptionSpec,
     SeriesSpec,
     StrategyAdapter,
@@ -126,6 +128,8 @@ class SDAdapter(StrategyAdapter):
         ]
         self.tags = {k: {f: _tag(v) for f, v in d.items()} for k, d in c.tags.items()}
         self.targets = self._targets()
+        self.markers = [Marker(m.year, dict(m.label), tuple(m.quantities), dict(m.help)) for m in c.markers]
+        self.context_figures = {k: self._context_figure(f) for k, f in c.context_figures.items()}
         if c.climate.series == "all":
             parts = [p for group in (*self.stacks.values(), *self.lines.values()) for p in group]
             self.climate_series = [*self.pathways, *parts] if (c.climate.option or c.climate.driver) else []
@@ -193,6 +197,12 @@ class SDAdapter(StrategyAdapter):
             )
             for x in t
         ]
+
+    def _context_figure(self, spec) -> ContextFigure:
+        from knowing_dash import figures
+
+        table = figures.read_table(spec, self.root, self.sd_model)
+        return ContextFigure(lambda lang, spec=spec, table=table: figures.range_figure(spec, table, lang))
 
     def _presets(self) -> dict:
         out = {}

@@ -1,0 +1,28 @@
+# South Westphalia targets (outcomes) for the dashboard and the backcast (decision K20). Hard targets: the German
+# Climate Protection Act (KSG 2021, §3): GHG -65 % by 2030 and -88 % by 2040 against 1990, net zero by 2045. The
+# region has no 1990 inventory; the targets enter as change against 2019 with the national change 1990-2019 (UBA,
+# GHG without LULUCF: 1,253.1 Mt in 1990, 798.0 Mt in 2019, ratio 0.6368): -65 % against 1990 = -45.0 % against 2019,
+# -88 % = -81.2 %. Net zero 2045 is read as the residual of the model sectors under the KNOWING pathway of D3.5
+# in 2050 (202 kt, -97.9 % against 2019), reached by 2045; the land-use sink is a separate context target.
+# Quantities are columns of regsim strategy_outcomes; outcomes without a bound are not shown. Discrepancies:
+# docs/targets_and_discrepancies.md.
+region: south_westphalia
+name: KSG targets (hard) and the KNOWING pathway of D3.5 (context)
+base_year: 2019
+outcomes:
+  # ---- KSG, emissions within the region (fuel combustion and local power and heat plants; source balance) ----
+  - quantity: emissions_territorial
+    relative_to: 2019
+    values: {2030: -0.450, 2040: -0.812, 2045: -0.979}
+    bound: max
+    source: {document: "Bundes-Klimaschutzgesetz (KSG), §3; UBA trend table KSG sectors 1990-2025", section: "§3 (1) and (2)", note: "[L]/[A] -65 % (2030) and -88 % (2040) against 1990, scaled to 2019 with the national GHG change 1990-2019 (0.6368); 2045: residual of the model sectors of the KNOWING pathway in 2050 (202 kt) under net zero. Register SG1, SG2"}
+  # ---- D3.5 context: climate neutrality 2050 of the KNOWING pathway (MAED-City CETS, direct CO2) ----
+  - quantity: emissions_direct
+    values: {2050: 253.0}
+    bound: max
+    source: {document: "KNOWING D3.5", section: "MAED-City CETS 2050", note: "[L] context: direct CO2 of the CETS in 2050 (about 253 kt; fuel combustion without electricity and district heat), the accounting of D3.5"}
+  # ---- land-use sink as context: net zero including the sink ----
+  - quantity: emissions_territorial_net_of_sink
+    values: {2045: 0.0}
+    bound: max
+    source: {document: "Bundes-Klimaschutzgesetz (KSG), §3", section: "§3 (2), net zero 2045", note: "[A] context: emissions within the region minus the land-use sink (CLUMondo) at most zero in 2045; the sink does not count towards the hard targets (decision K20). Register SG3"}

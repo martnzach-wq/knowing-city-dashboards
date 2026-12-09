@@ -146,6 +146,36 @@ class ClimateDef(_Model):
     indicators: dict[str, str] = Field(default_factory=dict)  # result quantity -> driver column
 
 
+class MarkerDef(_Model):
+    """A year marked by a vertical line on the charts of the given quantities."""
+
+    year: int
+    label: Text
+    quantities: list[str]
+    help: Text = Field(default_factory=dict)
+
+
+class RangeFigureDef(_Model):
+    """Chart of another model's results that does not depend on the run: per item a range from column `start` to
+    column `end` (dumbbell), one panel per value of `panel` (e.g. city), optional `note` column in the hover text."""
+
+    kind: Literal["range"] = "range"
+    file: str  # csv, relative to the configuration file (or `sd_model:<path>` inside the SD model)
+    title: Text
+    unit: Text = Field(default_factory=dict)
+    item: str = "item"
+    start: str
+    end: str
+    start_label: Text
+    end_label: Text
+    panel: str | None = None
+    panel_labels: dict[str, Text] = Field(default_factory=dict)  # panel value -> title; order of the panels
+    item_labels: dict[str, Text] = Field(default_factory=dict)
+    note: str | None = None  # column shown in the hover text
+    note_label: Text = Field(default_factory=dict)
+    source: Text = Field(default_factory=dict)  # shown under the chart
+
+
 class CityDashboard(_Model):
     schema_version: Literal[1] = SCHEMA_VERSION
     city: str  # name of the city in the SD model
@@ -171,6 +201,8 @@ class CityDashboard(_Model):
     presets: dict[str, PresetDef] = Field(default_factory=dict)
     references: dict[str, ReferenceDef] = Field(default_factory=dict)
     data_gaps: str | None = None  # csv, relative to the configuration file
+    markers: list[MarkerDef] = Field(default_factory=list)  # years marked on charts
+    context_figures: dict[str, RangeFigureDef] = Field(default_factory=dict)  # charts of other models' results
 
     @classmethod
     def load(cls, path: str | Path) -> CityDashboard:

@@ -53,3 +53,38 @@ def test_schema_round_trip_and_strictness(tmp_path):
         CityDashboard.model_validate({"city": "x", "title": {"en": "T"}, "unknown_field": 1})
     with pytest.raises(ValidationError):
         CityDashboard.model_validate({"schema_version": 2, "city": "x", "title": {"en": "T"}})
+
+
+def test_markers_and_range_figure(tmp_path):
+    import pandas as pd
+
+    from knowing_dash.figures import range_figure
+
+    cfg = CityDashboard.model_validate(
+        {
+            "city": "x",
+            "title": {"en": "T"},
+            "markers": [{"year": 2032, "label": {"en": "weather year"}, "quantities": ["hot_days"]}],
+            "context_figures": {
+                "other": {
+                    "file": "r.csv",
+                    "title": {"en": "Other model"},
+                    "start": "a",
+                    "end": "b",
+                    "start_label": {"en": "A"},
+                    "end_label": {"en": "B"},
+                    "panel": "city",
+                    "note": "n",
+                }
+            },
+        }
+    )
+    assert cfg.markers[0].year == 2032
+    table = pd.DataFrame(
+        {"city": ["p", "p", "q"], "item": ["x", "y", "x"], "a": [1, 2, 3], "b": [2, 1, 5], "n": [0, 0, 1]}
+    )
+    fig = range_figure(cfg.context_figures["other"], table, "en")
+    assert len(fig.data) == 3 + 2 * 2  # a line per item, start and end markers per panel
+    starts = [list(d.x) for d in fig.data if d.name == "A"]
+    ends = [list(d.x) for d in fig.data if d.name == "B"]
+    assert starts == [[1, 2], [3]] and ends == [[2, 1], [5]]

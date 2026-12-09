@@ -12,6 +12,9 @@ A lever's `apply` entry names its mechanism (one key):
                                         IESopt 2050 state reaches `size` in 2019 + (stated - 2019) / tempo
     microclimate: trees | unsealing     microclimate lever x m (policy_plant_trees / policy_unseal, decoupled from
                                         traffic calming, D60)
+    landuse:      afforestation | backlanes | mixed_forest
+                                        land-use measure x m (LandUseConfig.policy_<measure>, share of the CLUMondo
+                                        measure)
 
 With every multiple at 1 each mechanism reproduces the pathway of the scenario PI. A city hook `configure` replaces
 this module.
@@ -61,6 +64,7 @@ def configure(adapter, multipliers: dict, options: dict):
     es = copy.copy(city.energy_supply)
     es.policy_supply = dict(city.energy_supply.policy_supply or {})
     mc = copy.copy(city.microclimate) if city.microclimate is not None else None
+    lu = copy.copy(city.land_use) if getattr(city, "land_use", None) is not None else None
     supply: dict[str, dict] = {}
     for lv in adapter.cfg.levers:
         m = float(multipliers.get(lv.key, 1.0))
@@ -82,6 +86,11 @@ def configure(adapter, multipliers: dict, options: dict):
             mc.coupling = None
             field = {"trees": "policy_plant_trees", "unsealing": "policy_unseal"}[spec]
             setattr(mc, field, _scaled_path(getattr(city.microclimate, field), m))
+        elif kind == "landuse":
+            if lu is None:
+                raise ValueError(f"lever {lv.key}: the city has no land-use submodel")
+            field = f"policy_{spec}"
+            setattr(lu, field, _scaled_path(getattr(city.land_use, field), m))
         else:
             raise ValueError(f"lever {lv.key}: unknown mechanism {kind!r}")
     for g, s in supply.items():
@@ -89,6 +98,8 @@ def configure(adapter, multipliers: dict, options: dict):
     out = dataclasses.replace(city, mobility=mob, energy_demand=ed, energy_supply=es)
     if mc is not None:
         out = dataclasses.replace(out, microclimate=mc)
+    if lu is not None:
+        out = dataclasses.replace(out, land_use=lu)
     if adapter.cfg.response_band_file and options.get("band") in adapter.response_bands:
         from knowing_dash.response import with_band
 
