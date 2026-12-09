@@ -5,7 +5,7 @@
 #   pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@89db85b6b0bf2e32de52adfbb603efb29da30cc0"
 #   pip install --no-deps -e .
 # The SD model is not a package: clone https://github.com/martnzach-wq/KNOWING-integrated-SD-model.git next to this
-# repository and check out commit d00cdcdce234d1086cbef60375422e0ab24c4b9b.
+# repository and check out commit 072fc61967f5f7983bd414d83893335a15f24248.
 numpy
 pandas
 scipy
