@@ -5,7 +5,7 @@
 schema_version: 1
 city: granollers
 title: {en: "Granollers: KNOWING pathway dashboard"}
-description: {en: "How far do the measures of Granollers' KNOWING pathway take CO2 emissions, energy use and mobility up to 2050? Each lever on the left scales one measure (1 = as in the pathway figure, lowest setting = not implemented); the charts on the right show the result against the PAESC targets, the reference without measures and the scenario as loaded (dotted grey line). Granollers has no own ABM light run: the reaction of travellers is transferred from Tallinn and Naples."}
+description: {en: "How far do the measures of Granollers' KNOWING pathway take CO2 emissions, energy use, mobility, urban heat and Congost flood damage up to 2050? Each lever on the left scales one measure (1 = as in the pathway figure, lowest setting = not implemented); the charts on the right show the result against the PAESC targets, the reference without measures and the scenario as loaded (dotted grey line). Granollers has no own ABM light run: the reaction of travellers is transferred from Tallinn and Naples."}
 languages: [en]
 pi: 1.0
 sectors:
@@ -13,6 +13,7 @@ sectors:
   buildings: {en: Buildings and industry}
   supply: {en: Local power}
   adaptation: {en: Urban heat}
+  flooding: {en: Congost flooding}
   emissions: {en: CO2 emissions by sector}
   modal_split_all: {en: "Modal split, all trips"}
   modal_split_km: {en: "Modal split, all passenger-km"}
@@ -174,6 +175,15 @@ levers:
     effect: modelled
     gaps: [GG6]
     apply: {microclimate: unsealing}
+  # ---- Congost flooding (InfoWorks ICM runs of D3.4b, flooding submodel in risk-table mode) ----
+  - key: conecta_congost
+    sector: flooding
+    label: {en: Conecta Congost Natura}
+    level: {en: "6.688 ha of the Congost and its park re-naturalised by 2025 [L]"}
+    help: {en: "Re-naturalisation of a section of the Congost river and the Congost park (Next Generation EU project; configuration 2 of the InfoWorks ICM runs of D3.4b). It raises infiltration but adds no storage: the expected annual flood damage falls by 23 % in today's climate and by 4 % under SSP5-8.5 in the 2080s."}
+    effect: modelled
+    gaps: [GG7]
+    apply: {flooding: {uptake: conecta_congost}}
 targets:
   file: strategy.yaml
   hard: [emissions_total]
@@ -213,6 +223,22 @@ pathways:
     label: {en: "Hot-day minimum temperature: urban effect"}
     unit: {en: K against 2019}
     help: {en: "City-average change of the hot-day minimum temperature (night) from de-sealing against 2019, under the same weather (microclimate submodel fitted to the PALM-4U run of D3.4; climate warming not included). The day maximum shows no effect in the run beyond turbulent noise."}
+  - quantity: flood_ead_million_eur
+    label: {en: Expected annual flood damage}
+    unit: {en: million EUR per year}
+    help: {en: "Direct damage to buildings and contents from pluvial flooding in the Congost model domain (InfoWorks ICM, D3.4b), averaged over the 10-, 100- and 500-year storms by their probability; 2026 prices, no growth of the exposed assets. The climate moves linearly from today's storms (centre 2010) to SSP5-8.5 storms of the 2080s: 1.9 million EUR per year today, 7.5 in the 2080s without the measure."}
+  - quantity: flood_damage_million_eur
+    label: {en: Damage of the 100-year storm}
+    unit: {en: million EUR}
+    help: {en: "Direct damage of the 100-year storm (10-hour design storm of D3.4b): 25.9 million EUR in today's climate, 110.5 million EUR under SSP5-8.5 in the 2080s, without the measure."}
+  - quantity: flood_area_km2
+    label: {en: Flooded area in the 100-year storm}
+    unit: {en: km²}
+    help: {en: "Area of the 2.09 km² model domain around the Congost flooded by at least 10 cm in the 100-year storm: 0.53 km² today, 0.87 km² under SSP5-8.5 in the 2080s."}
+  - quantity: flood_volume_million_m3
+    label: {en: Flood water volume in the 100-year storm}
+    unit: {en: million m³}
+    help: {en: "Water on the surface at the maximum depth of each mesh element in the 100-year storm (InfoWorks ICM, D3.4b): 0.30 million m³ today."}
 stacks:
   emissions:
     - {quantity: emissions_transport, label: {en: Transport}, unit: {en: kt CO2}}
@@ -246,11 +272,11 @@ help:
 facets:
   - key: theme
     label: {en: Theme}
-    values: [[emissions, {en: Emissions}], [mobility, {en: Mobility}], [energy, {en: Energy}], [adaptation, {en: Urban heat}]]
+    values: [[emissions, {en: Emissions}], [mobility, {en: Mobility}], [energy, {en: Energy}], [adaptation, {en: Heat and flooding}]]
     open: [emissions, adaptation]
   - key: sector
     label: {en: Sector}
-    values: [[all, {en: All sectors}], [transport, {en: Transport}], [buildings, {en: Buildings}], [supply, {en: Local power}]]
+    values: [[all, {en: All sectors}], [transport, {en: Transport}], [buildings, {en: Buildings}], [supply, {en: Local power}], [water, {en: Water}]]
     open: [all]
 tags:
   emissions_total: {theme: emissions, sector: all}
@@ -265,6 +291,10 @@ tags:
   final_energy_sectors: {theme: energy, sector: all}
   electricity_demand_twh: {theme: energy, sector: [supply, buildings]}
   hot_day_tmin_change: {theme: adaptation, sector: buildings}
+  flood_ead_million_eur: {theme: adaptation, sector: water}
+  flood_damage_million_eur: {theme: adaptation, sector: water}
+  flood_area_km2: {theme: adaptation, sector: water}
+  flood_volume_million_m3: {theme: adaptation, sector: water}
 presets:
   pathway:
     label: {en: "KNOWING pathway (all m = 1)"}
@@ -287,3 +317,5 @@ references:
 data_gaps: data/data_gap_register.csv
 # microclimate submodel from the PALM-4U run of D3.4, de-sealing of the pathway figure (decision K40)
 microclimate: GRANOLLERS_MICROCLIMATE
+# flooding submodel in risk-table mode from the Congost InfoWorks ICM runs of D3.4b (decision K41)
+flooding: GRANOLLERS_FLOODING
