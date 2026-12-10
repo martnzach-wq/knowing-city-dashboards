@@ -12,6 +12,7 @@ sectors:
   mobility: {en: Mobility}
   buildings: {en: Buildings and industry}
   supply: {en: Local power}
+  adaptation: {en: Urban heat}
   emissions: {en: CO2 emissions by sector}
   modal_split_all: {en: "Modal split, all trips"}
   modal_split_km: {en: "Modal split, all passenger-km"}
@@ -163,6 +164,16 @@ levers:
     effect: exogenous path
     level_format: {kind: tempo, base: 2019, stated: 2050}
     apply: {supply: {group: other, part: tempo, stated: 2050}}
+  # ---- urban heat (PALM-4U run of D3.4, microclimate submodel) ----
+  - key: unsealing
+    sector: adaptation
+    label: {en: De-sealing and greening}
+    level: {en: "26,880 m² of paving turned into green ground by 2030 [L]"}
+    level_format: {template: {en: "{26880} m² of paving turned into green ground by 2030"}}
+    help: {en: "De-sealing of the pathway figure (Connecta Natura: Parc del Congost, naturalised sectors, green connector). The PALM-4U run of D3.4 shows night cooling of 0.13 K at and next to the greened areas; on the city average it is small, since 2.7 ha are 0.18 % of the city. The 2,000 trees and the shrubs of the pathway have no modelled effect yet."}
+    effect: modelled
+    gaps: [GG6]
+    apply: {microclimate: unsealing}
 targets:
   file: strategy.yaml
   hard: [emissions_total]
@@ -198,6 +209,10 @@ pathways:
     label: {en: Zero-emission share of the car fleet}
     unit: {en: "%"}
     help: {en: "Share of zero-emission cars in the fleet."}
+  - quantity: hot_day_tmin_change
+    label: {en: "Hot-day minimum temperature: urban effect"}
+    unit: {en: K against 2019}
+    help: {en: "City-average change of the hot-day minimum temperature (night) from de-sealing against 2019, under the same weather (microclimate submodel fitted to the PALM-4U run of D3.4; climate warming not included). The day maximum shows no effect in the run beyond turbulent noise."}
 stacks:
   emissions:
     - {quantity: emissions_transport, label: {en: Transport}, unit: {en: kt CO2}}
@@ -231,8 +246,8 @@ help:
 facets:
   - key: theme
     label: {en: Theme}
-    values: [[emissions, {en: Emissions}], [mobility, {en: Mobility}], [energy, {en: Energy}]]
-    open: [emissions]
+    values: [[emissions, {en: Emissions}], [mobility, {en: Mobility}], [energy, {en: Energy}], [adaptation, {en: Urban heat}]]
+    open: [emissions, adaptation]
   - key: sector
     label: {en: Sector}
     values: [[all, {en: All sectors}], [transport, {en: Transport}], [buildings, {en: Buildings}], [supply, {en: Local power}]]
@@ -249,6 +264,7 @@ tags:
   final_energy: {theme: energy, sector: all}
   final_energy_sectors: {theme: energy, sector: all}
   electricity_demand_twh: {theme: energy, sector: [supply, buildings]}
+  hot_day_tmin_change: {theme: adaptation, sector: buildings}
 presets:
   pathway:
     label: {en: "KNOWING pathway (all m = 1)"}
@@ -269,3 +285,5 @@ response_band_file: data/response_band.json
 references:
   bau: {label: {en: "Reference (no measures)"}, pi: 0.0}
 data_gaps: data/data_gap_register.csv
+# microclimate submodel from the PALM-4U run of D3.4, de-sealing of the pathway figure (decision K40)
+microclimate: GRANOLLERS_MICROCLIMATE
