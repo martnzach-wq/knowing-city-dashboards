@@ -19,7 +19,9 @@ A lever's `apply` entry names its mechanism (one key):
                                         measure)
     flooding:     depaving | permeable_grey | tank_m3_per_ha | roof_mm | drainage_maintenance
                                         flooding measure: its value without the measure + m x (pathway path - that
-                                        value) (FloodingConfig.<measure>)
+                                        value) (FloodingConfig.<measure>); or {uptake: <measure>}: uptake of a
+                                        measure with a storage volume of the domain model = pathway path x m
+                                        (FloodingConfig.measure_uptake)
 
 With every multiple at 1 each mechanism reproduces the pathway of the scenario PI. A city hook `configure` replaces
 this module.
@@ -114,7 +116,11 @@ def configure(adapter, multipliers: dict, options: dict):
         elif kind == "flooding":
             if fl is None:
                 raise ValueError(f"lever {lv.key}: the city has no flooding submodel")
-            setattr(fl, spec, _flood_path(city.flooding, spec, m))
+            if isinstance(spec, dict):
+                path = city.flooding.measure_uptake.get(spec["uptake"]) or {2019: 0.0}
+                fl.measure_uptake = {**fl.measure_uptake, spec["uptake"]: _scaled_path(path, m)}
+            else:
+                setattr(fl, spec, _flood_path(city.flooding, spec, m))
         else:
             raise ValueError(f"lever {lv.key}: unknown mechanism {kind!r}")
     for g, s in supply.items():

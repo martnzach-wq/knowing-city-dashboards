@@ -1,0 +1,383 @@
+# Naples strategy dashboard (knowing_dash schema). Reference: BAU (MAED-City BAU, PI = 0). Strategy: the KNOWING
+# pathway of D3.4 at PI = 1; each lever a multiple m of its pathway level (decisions K3, K30). Levels from the pathway
+# series of the SD model (city_config.NAPLES) and the IESopt supply tables (D3.4a); evidence tags in brackets.
+schema_version: 1
+city: naples
+title: {en: "Naples: KNOWING pathway dashboard"}
+description: {en: "How far do the measures of Naples' KNOWING climate pathway take CO2 emissions, energy use, mobility and urban flooding up to 2050? Each lever on the left scales one measure (1 = as in the pathway, lowest setting = not implemented); the charts on the right show the result against the PAESC targets, BAU and the scenario as loaded (dotted grey line)."}
+languages: [en]
+pi: 1.0
+sectors:
+  mobility: {en: Mobility}
+  buildings: {en: Buildings and industry}
+  supply: {en: Power and district heat}
+  flooding: {en: Urban flooding}
+  emissions: {en: CO2 emissions by sector}
+  modal_split_all: {en: "Modal split, all trips"}
+  modal_split_km: {en: "Modal split, all passenger-km"}
+  final_energy_sectors: {en: Final energy by sector}
+  flood_areas: {en: Flooded area by depth}
+  iesopt_weather: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
+levers:
+  # ---- mobility (ABM light measures of the integrated pathway, PUMS 2021) ----
+  - key: capacity
+    sector: mobility
+    label: {en: Road capacity reduction}
+    level: {en: "car capacity -5 / -15 / -25 % (2030 / 2040 / 2050) [T]"}
+    level_format: {template: {en: "car capacity −{5} / −{15} / −{25} % (2030 / 2040 / 2050)"}}
+    help: {en: "Speed limits and street reallocation reduce road capacity for cars."}
+    apply: {mobility: capacity}
+  - key: parking
+    sector: mobility
+    label: {en: Parking management}
+    level: {en: "parking cost +10 / +20 / +30 % [T]"}
+    level_format: {template: {en: "parking cost +{10} / +{20} / +{30} % (2030 / 2040 / 2050)"}}
+    help: {en: "Higher parking cost; acts on each coping type by its compliance (D1.3 social survey)."}
+    apply: {mobility: parking}
+  - key: area_toll
+    sector: mobility
+    label: {en: Area toll}
+    level: {en: "10 / 15 / 20 EUR per car trip into the charged zone [T]"}
+    level_format: {template: {en: "{10} / {15} / {20} EUR per car trip into the zone (2030 / 2040 / 2050)"}}
+    help: {en: "Charge on car trips into the central zone (ABM light measure)."}
+    apply: {mobility: area_toll}
+  - key: road_pricing
+    sector: mobility
+    label: {en: Road pricing}
+    level: {en: "0.10 / 0.30 / 0.50 EUR per km [T]"}
+    level_format: {template: {en: "{0.10} / {0.30} / {0.50} EUR per km (2030 / 2040 / 2050)"}}
+    help: {en: "Distance-based charge for car trips."}
+    apply: {mobility: road_pricing}
+  - key: cycling
+    sector: mobility
+    label: {en: Cycling network}
+    level: {en: "12 new cycle routes (PUMS) as lower perceived cycling effort [T]"}
+    help: {en: "Cycling infrastructure, as lower perceived effort of cycling. Its calibration factor sits at the upper bound of the fit (see the data gap)."}
+    gaps: [NG4]
+    apply: {mobility: cycling}
+  - key: pt_traveltime
+    sector: mobility
+    label: {en: "Metro, rail and bus services"}
+    level: {en: "PT travel time -10 / -15 / -25 % [T]"}
+    level_format: {template: {en: "PT travel time −{10} / −{15} / −{25} % (2030 / 2040 / 2050)"}}
+    help: {en: "Faster and more frequent metro, rail and bus services."}
+    apply: {mobility: pt_traveltime}
+  - key: distance
+    sector: mobility
+    label: {en: 15-minute city}
+    level: {en: "5 % shorter trips from 2030 [T]"}
+    level_format: {template: {en: "{5} % shorter trips from 2030"}}
+    help: {en: "Co-located jobs, services and amenities shorten trips."}
+    apply: {mobility: distance}
+  - key: car_passenger
+    sector: mobility
+    label: {en: Car sharing (ABM light)}
+    level: {en: "car-passenger attractiveness of the ABM light pathway [T]"}
+    help: {en: "Car pooling as in the ABM light pathway."}
+    apply: {mobility: car_passenger}
+  - key: ev
+    sector: mobility
+    label: {en: Fleet transformation}
+    level: {en: "zero-emission car share 18 / 51 / 85 % (2030 / 2040 / 2050) [T]"}
+    level_format: {template: {en: "zero-emission car share {0.3:18} / {0.3:51} / {0.3:85} % (2030 / 2040 / 2050)"}}
+    help: {en: "Electric cars, the EU ban on new combustion cars from 2035 and its compliance by coping type. Above 1: more of the gap between BAU and the pathway closed."}
+    hi: 1.15
+    effect: exogenous path
+    apply: {mobility: ev}
+  - key: ev_tempo
+    sector: mobility
+    label: {en: Fleet transformation (tempo)}
+    level: {en: "zero-emission car share of the pathway (85 %) reached by 2050 [T]"}
+    help: {en: "Tempo of the fleet transformation: year t takes the zero-emission car share of the pathway of 2019 + (t - 2019) x m, held at the 2050 share once reached."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {mobility: ev_tempo}
+  - key: freight
+    sector: mobility
+    label: {en: "Freight, port and other transport energy"}
+    level: {en: "MAED-City CETS path of freight and other transport fuels [T]"}
+    help: {en: "Energy use of freight and other transport (aviation and shipping fuels included) moves from the MAED-City BAU to the CETS rows. Upper bound 1: a larger multiple would turn fossil fuels negative."}
+    hi: 1.0
+    effect: exogenous path
+    apply: {energy_group: [freight, transport_other]}
+  # ---- buildings and industry (MAED-City CETS rows, D3.4a) ----
+  - key: buildings_efficiency
+    sector: buildings
+    label: {en: Refurbishment and efficiency}
+    level: {en: "CETS demand of households and services [T]"}
+    help: {en: "Volume part of the households' and services' CETS path: refurbishment and efficiency lower the total demand."}
+    hi: 1.5
+    effect: exogenous path
+    apply: {energy_split: {groups: [households, services], part: volume}}
+  - key: heating_switch
+    sector: buildings
+    label: {en: Heating and cooking switch}
+    level: {en: "gas boilers and stoves replaced, mainly by heat pumps (CETS) [T]"}
+    help: {en: "Carrier-mix part of the households' and services' CETS path."}
+    hi: 1.0
+    effect: exogenous path
+    apply: {energy_split: {groups: [households, services], part: mix}}
+  - key: heating_switch_tempo
+    sector: buildings
+    label: {en: Heating and cooking switch (tempo)}
+    level: {en: "CETS carrier mix of households and services reached by 2050 [T]"}
+    help: {en: "Tempo of the switch: year t takes the CETS carrier mix of 2019 + (t - 2019) x m, held at the 2050 mix once reached."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {energy_split: {groups: [households, services], part: mix_tempo}}
+  - key: industry_efficiency
+    sector: buildings
+    label: {en: Industrial efficiency}
+    level: {en: "CETS demand of manufacturing, construction and agriculture [T]"}
+    help: {en: "Volume part of the industry CETS path."}
+    hi: 1.5
+    effect: exogenous path
+    apply: {energy_split: {groups: [industry], part: volume}}
+  - key: industry_switch
+    sector: buildings
+    label: {en: "Industrial electrification and hydrogen"}
+    level: {en: "fossil process heat replaced by electricity and hydrogen (CETS) [T]"}
+    help: {en: "Carrier-mix part of the industry CETS path."}
+    hi: 1.0
+    effect: exogenous path
+    apply: {energy_split: {groups: [industry], part: mix}}
+  - key: industry_switch_tempo
+    sector: buildings
+    label: {en: "Industrial electrification and hydrogen (tempo)"}
+    level: {en: "CETS carrier mix of industry reached by 2050 [T]"}
+    help: {en: "Tempo of the industrial fuel switch: year t takes the CETS carrier mix of 2019 + (t - 2019) x m."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {energy_split: {groups: [industry], part: mix_tempo}}
+  # ---- power and district heat (IESopt, D3.4a Tables A-19, A-24, A-25) ----
+  - key: pv_size
+    sector: supply
+    label: {en: PV expansion (size)}
+    level: {en: "899 MW by 2050 [T]"}
+    help: {en: "Installed PV capacity in 2050 as a multiple of the IESopt state (226 MW in 2019, 899 MW in 2050)."}
+    effect: exogenous path
+    level_format: {kind: linear, offset: 226, slope: 673, unit: {en: MW 2050}}
+    apply: {supply: {group: pv, part: size, stated: 2050}}
+  - key: pv_tempo
+    sector: supply
+    label: {en: PV expansion (tempo)}
+    level: {en: "target year 2050 [T]"}
+    help: {en: "Tempo of the PV expansion: above 1 the 2050 state is reached earlier. 0: no change from the 2019 plants (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: pv, part: tempo, stated: 2050}}
+  - key: wind_size
+    sector: supply
+    label: {en: Offshore and urban wind (size)}
+    level: {en: "252 MW by 2050 [T]"}
+    help: {en: "Installed wind capacity in 2050 as a multiple of the IESopt state (none in 2019, 252 MW in 2050)."}
+    effect: exogenous path
+    level_format: {kind: linear, offset: 0, slope: 252, unit: {en: MW 2050}}
+    apply: {supply: {group: wind, part: size, stated: 2050}}
+  - key: wind_tempo
+    sector: supply
+    label: {en: Wind expansion (tempo)}
+    level: {en: "target year 2050 [T]"}
+    help: {en: "Tempo of the wind expansion. 0: no wind (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: wind, part: tempo, stated: 2050}}
+  - key: district_heating_tempo
+    sector: supply
+    label: {en: New district heat (tempo)}
+    level: {en: "IESopt 2050 state of district heat (heat pumps 169 MW, geothermal 62 MW, electric boilers 63 MW) by 2050 [T]"}
+    help: {en: "Tempo of the build-up of district heat, which Naples does not have in 2019. 0: no district heat (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: district_heating, part: tempo, stated: 2050}}
+  - key: other_supply_tempo
+    sector: supply
+    label: {en: Gas and oil plants retired (tempo)}
+    level: {en: "IESopt 2050 state: gas CHP (628 MW) and oil plants (143 MW) retired, batteries 169 MW [T]"}
+    help: {en: "Tempo of the retirement of the gas CHP and oil plants of the IESopt 2050 state. 0: the 2019 plants keep running (BAU)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: other, part: tempo, stated: 2050}}
+  # ---- urban flooding (SFINCS measures of D3.4, flooding submodel) ----
+  - key: secap_infiltration
+    sector: flooding
+    label: {en: Infiltration areas of the PAESC}
+    level: {en: "PAESC infiltration areas complete by 2030 [A]"}
+    help: {en: "Infiltration areas of the PAESC (SFINCS run 'SECAP infiltration' of D3.4): 0.07 million m³ less flood water in the design event. The KNOWING pathway has no flood measures; the level is the PAESC plan."}
+    effect: modelled
+    gaps: [NG5]
+    apply: {flooding: {uptake: secap_infiltration}}
+  - key: sponge_city
+    sector: flooding
+    label: {en: Sponge city}
+    level: {en: "sponge-city scenario of D3.4 complete by 2050 [A]"}
+    help: {en: "Sponge-city scenario of D3.4 (SFINCS): about 0.95 million m³ less flood water in the design event, -18 % flooded area in the baseline. 1: complete by 2050."}
+    effect: modelled
+    gaps: [NG5]
+    apply: {flooding: {uptake: sponge_city}}
+targets:
+  file: strategy.yaml
+  hard: [emissions_total]
+  labels:
+    emissions_total: {en: "CO2 emissions (PAESC targets)"}
+pathways:
+  - quantity: emissions_total
+    label: {en: "CO2 emissions, total"}
+    unit: {en: kt CO2}
+    help: {en: "Fuel combustion, local power plants and the electricity balance with the grid (Naples exported electricity in 2019). Hard targets: PAESC -43.7 % by 2030 against 2005, scaled to 2019 (-30.8 %); climate neutrality 2050 as the residual of the KNOWING pathway (198 kt)."}
+  - quantity: emissions_total_per_capita
+    label: {en: "CO2 emissions per inhabitant"}
+    unit: {en: t CO2 per inhabitant}
+    help: {en: "Total CO2 per inhabitant of the municipality (MAED-City population, 954,000 in 2019, 862,000 in 2050). The mobility model covers a larger area of 1.07 million inhabitants (ABM light zones)."}
+  - quantity: emissions_direct
+    label: {en: "Direct CO2 (D3.4 accounting)"}
+    unit: {en: kt CO2}
+    help: {en: "Fuel combustion in transport, buildings and industry, without electricity and district heat (MAED-City accounting of D3.4)."}
+  - quantity: emissions_transport
+    label: {en: Transport CO2 emissions}
+    unit: {en: kt CO2}
+    help: {en: "Passenger transport (ABM light), freight and other transport."}
+  - quantity: trip_share_sustainable
+    label: {en: "Walking, cycling and PT share of trips"}
+    unit: {en: "% of trips"}
+    scale: 100
+    help: {en: "Share of the residents' trips (ABM light area)."}
+  - quantity: final_energy
+    label: {en: Final energy demand}
+    unit: {en: TWh}
+    scale: 0.001
+    help: {en: "Final energy of all sectors (MAED-City rows with the levers)."}
+  - quantity: electricity_demand_twh
+    label: {en: Electricity demand}
+    unit: {en: TWh}
+    help: {en: "Electricity demand including heat pumps, e-mobility and electrolysis."}
+  - quantity: ev_share
+    label: {en: Zero-emission share of the car fleet}
+    unit: {en: "%"}
+    help: {en: "Share of zero-emission cars in the fleet."}
+  - quantity: cooling_electricity_gwh
+    label: {en: Cooling electricity of households}
+    unit: {en: GWh}
+    help: {en: "Household cooling electricity (MAED-City row scaled with the cooling degree days of the run)."}
+  - quantity: flood_area_km2
+    label: {en: Flooded area in the design event}
+    unit: {en: km²}
+    help: {en: "Area of the municipality flooded by at least 5 cm in the design event (88 mm in 72 h, the example event of the KNOWING flooding model), scaled to the SFINCS runs of D3.4: 8.0 km² in the present state. Grows with sea-level rise (0.2 m by 2050) and falls with the flood measures."}
+  - quantity: flood_volume_million_m3
+    label: {en: Flood water volume in the design event}
+    unit: {en: million m³}
+    help: {en: "Water volume on the surface at the peak of the design event (SFINCS scale: 5.8 million m³ in the present state, 49 mm over the municipality)."}
+stacks:
+  emissions:
+    - {quantity: emissions_transport, label: {en: Transport}, unit: {en: kt CO2}}
+    - {quantity: emissions_buildings, label: {en: Buildings}, unit: {en: kt CO2}}
+    - {quantity: emissions_industry, label: {en: Industry}, unit: {en: kt CO2}}
+    - {quantity: emissions_energy_supply, label: {en: Power and district heat}, unit: {en: kt CO2}}
+    - {quantity: emissions_electricity_import, label: {en: Electricity balance with the grid}, unit: {en: kt CO2}}
+  modal_split_all:
+    - {quantity: trip_share_all_mode_walk, label: {en: walking}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_bicycle, label: {en: cycling}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_public_transport, label: {en: public transport}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_car_passenger, label: {en: car passenger}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_car, label: {en: car driver}, unit: {en: "% of trips"}, scale: 100}
+  modal_split_km:
+    - {quantity: km_share_mode_walk, label: {en: walking}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_bicycle, label: {en: cycling}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_public_transport, label: {en: public transport}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_car_passenger, label: {en: car passenger}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_car, label: {en: car driver}, unit: {en: "% of passenger-km"}, scale: 100}
+  final_energy_sectors:
+    - {quantity: final_energy_households, label: {en: Households}, unit: {en: TWh}, scale: 0.001}
+    - {quantity: final_energy_services, label: {en: Services}, unit: {en: TWh}, scale: 0.001}
+    - {quantity: final_energy_industry, label: {en: Industry}, unit: {en: TWh}, scale: 0.001}
+    - {quantity: final_energy_transport, label: {en: Transport}, unit: {en: TWh}, scale: 0.001}
+lines:
+  flood_areas:
+    - {quantity: flood_area_km2, label: {en: "deeper than 5 cm"}, unit: {en: km²}}
+    - {quantity: flood_area_30cm_km2, label: {en: "deeper than 30 cm"}, unit: {en: km²}}
+help:
+  pathway: {en: "The KNOWING pathway of D3.4: every lever at its pathway level (m = 1); the flood measures at the PAESC plan and the sponge-city scenario of D3.4."}
+  emissions: {en: "CO2 emissions by sector in the milestone years; the electricity balance with the grid is negative while Naples exports electricity from its gas plants."}
+  modal_split_all: {en: "All trips in the ABM light area: residents and commuters together."}
+  modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
+  final_energy_sectors: {en: "Final energy demand by sector."}
+  flood_areas: {en: "Flooded area of the municipality in the design event by water depth (SFINCS scale of D3.4)."}
+  iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: NY 2050 (the values of the supply tables and of this model) and HW 2050 (another weather year). Values as IESopt reports them, not results of this model."}
+facets:
+  - key: theme
+    label: {en: Theme}
+    values: [[emissions, {en: Emissions}], [mobility, {en: Mobility}], [energy, {en: Energy}], [adaptation, {en: Climate and flooding}]]
+    open: [emissions, adaptation]
+  - key: goal
+    label: {en: Mitigation / adaptation}
+    values: [[mitigation, {en: Mitigation}], [adaptation, {en: Adaptation}]]
+    open: [mitigation, adaptation]
+  - key: sector
+    label: {en: Sector}
+    values: [[all, {en: All sectors}], [transport, {en: Transport}], [buildings, {en: Buildings}], [supply, {en: Power and district heat}], [water, {en: Urban water}]]
+    open: [all, water]
+tags:
+  emissions_total: {theme: emissions, goal: mitigation, sector: all}
+  emissions_total_per_capita: {theme: emissions, goal: mitigation, sector: all}
+  emissions_direct: {theme: emissions, goal: mitigation, sector: all}
+  emissions: {theme: emissions, goal: mitigation, sector: all}
+  emissions_transport: {theme: emissions, goal: mitigation, sector: transport}
+  trip_share_sustainable: {theme: mobility, goal: mitigation, sector: transport}
+  ev_share: {theme: mobility, goal: mitigation, sector: transport}
+  modal_split_all: {theme: mobility, goal: mitigation, sector: transport}
+  modal_split_km: {theme: mobility, goal: mitigation, sector: transport}
+  final_energy: {theme: energy, goal: mitigation, sector: all}
+  final_energy_sectors: {theme: energy, goal: mitigation, sector: all}
+  electricity_demand_twh: {theme: energy, goal: mitigation, sector: [supply, buildings]}
+  iesopt_weather: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: supply}
+  cooling_electricity_gwh: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
+  flood_area_km2: {theme: adaptation, goal: adaptation, sector: water}
+  flood_volume_million_m3: {theme: adaptation, goal: adaptation, sector: water}
+  flood_areas: {theme: adaptation, goal: adaptation, sector: water}
+presets:
+  pathway:
+    label: {en: "KNOWING pathway (all m = 1)"}
+    help: {en: "Every lever at its pathway level (D3.4)."}
+  deviation:
+    label: {en: "Backcast: closest to the pathway"}
+    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the PAESC targets: mainly an earlier retirement of the gas and oil plants (tempo 1.32) and a faster and larger fleet transformation (tempo 1.18, size 1.11); python -m knowing_dash.backcast cities/naples/dashboard.yaml deviation."}
+    file: results/backcast_deviation.json
+  effort:
+    label: {en: "Backcast: least effort"}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The gas and oil plants retire twice as fast, the fleet transformation goes to its upper bound, and the fuel switch of buildings and industry stays; every other lever drops to 0. Misses 198 kt in 2050 by 0.3 kt."}
+    file: results/backcast_effort.json
+    shortfall: 0.5
+# flooding submodel of the SD model (optional there, on here; decision K30)
+flooding: NAPLES_FLOODING
+# per-capita values on the municipal population of MAED-City (D3.4a Table A-16) [L]; the mobility model keeps the
+# ABM light area (1.07 million) (decision K30)
+per_capita:
+  population: {2019: 954318, 2030: 898800, 2035: 889500, 2040: 880400, 2045: 871400, 2050: 862454}
+  quantities: [emissions_total, emissions_direct, emissions_transport]
+context_figures:
+  iesopt_weather:
+    file: "sd_model:outputs/iesopt_2050_range.csv"
+    title: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
+    unit: {en: GWh}
+    start: ny_2050
+    end: hw_2050
+    start_label: {en: "NY 2050 (normal year, used by the model)"}
+    end_label: {en: "HW 2050 (another weather year)"}
+    panel: city
+    panel_labels:
+      naples: {en: Naples}
+      tallinn: {en: Tallinn}
+      south_westphalia: {en: South Westphalia}
+    note: of_which_jun_aug
+    note_label: {en: "of the difference in June-August"}
+    source: {en: "IESopt, Zenodo 10.5281/zenodo.17608699"}
+references:
+  bau: {label: {en: "BAU (MAED-City reference)"}, pi: 0.0}
+data_gaps: data/data_gap_register.csv

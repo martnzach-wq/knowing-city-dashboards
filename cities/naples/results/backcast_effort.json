@@ -1,0 +1,50 @@
+{
+ "objective": "effort",
+ "options": {},
+ "multipliers": {
+  "capacity": 0.0,
+  "parking": 0.0,
+  "area_toll": 0.0,
+  "road_pricing": 0.0,
+  "cycling": 0.0,
+  "pt_traveltime": 0.0,
+  "distance": 0.0,
+  "car_passenger": 0.0,
+  "ev": 1.15,
+  "ev_tempo": 1.0812,
+  "freight": 1.0,
+  "buildings_efficiency": 0.0,
+  "heating_switch": 1.0,
+  "heating_switch_tempo": 0.9997,
+  "industry_efficiency": 0.0,
+  "industry_switch": 0.9339,
+  "industry_switch_tempo": 0.9987,
+  "pv_size": 0.0,
+  "pv_tempo": 0.0,
+  "wind_size": 0.0,
+  "wind_tempo": 0.0,
+  "district_heating_tempo": 0.0,
+  "other_supply_tempo": 2.0,
+  "secap_infiltration": 0.0,
+  "sponge_city": 0.0
+ },
+ "margins": [
+  {
+   "quantity": "emissions_total",
+   "year": 2030,
+   "target": -0.308,
+   "model": -0.30798,
+   "margin": -2e-05
+  },
+  {
+   "quantity": "emissions_total",
+   "year": 2050,
+   "target": 198.0,
+   "model": 198.34468,
+   "margin": -0.34468
+  }
+ ],
+ "success": false,
+ "message": "Iteration limit reached",
+ "evaluations": 1731
+}

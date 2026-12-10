@@ -139,6 +139,15 @@ class RainScale(_Model):
     anchor: int = 2019
 
 
+class PerCapita(_Model):
+    """Per-capita values on a population of its own (e.g. the energy model's, where the mobility model uses another
+    area): `<quantity>_per_capita` = quantity x 1000 / population (kt -> t, GWh -> MWh per inhabitant); the population
+    is interpolated linearly between the given years and reported as `population_per_capita`."""
+
+    population: dict[int, float]
+    quantities: list[str]
+
+
 class ClimateDef(_Model):
     """Climate option and band. Without `driver`, the band runs over every choice of `option` (city hooks apply the
     member). With `driver` (csv of knowing_dash.climate), the option is built from the driver's members plus a
@@ -220,6 +229,7 @@ class CityDashboard(_Model):
     # SOUTH_WESTPHALIA_HEAT_HEALTH), switched on for this dashboard; None: off. A climate member is applied to it too.
     heat_health: str | None = None
     flooding: str | None = None  # FloodingConfig of the SD model city_config, off by default
+    per_capita: PerCapita | None = None  # off by default
     targets: list[TargetDef] | TargetsFromStrategy = Field(default_factory=list)
     pathways: list[SeriesDef] = Field(default_factory=list)
     stacks: dict[str, list[SeriesDef]] = Field(default_factory=dict)

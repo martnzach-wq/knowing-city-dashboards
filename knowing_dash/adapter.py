@@ -240,7 +240,21 @@ class SDAdapter(StrategyAdapter):
     def _reference(self, ref) -> pd.DataFrame:
         from regsim.causal.strategy import strategy_outcomes
 
-        return strategy_outcomes(self.model, self.base, ref.pi)
+        return self._per_capita(strategy_outcomes(self.model, self.base, ref.pi))
+
+    def _per_capita(self, res: pd.DataFrame) -> pd.DataFrame:
+        pc = self.cfg.per_capita
+        if pc is None:
+            return res
+        import numpy as np
+
+        ys = sorted(pc.population)
+        pop = np.interp(res.index.to_numpy(float), ys, [pc.population[y] for y in ys])
+        res = res.copy()
+        res["population_per_capita"] = pop
+        for q in pc.quantities:
+            res[f"{q}_per_capita"] = res[q].to_numpy(float) * 1000.0 / pop
+        return res
 
     # ---- runs -----------------------------------------------------------------------------------------------
     def configure(self, multipliers: dict, options: dict):
@@ -270,7 +284,7 @@ class SDAdapter(StrategyAdapter):
 
             show = member if member != "reference" else self.cfg.climate.indicator_member
             res = climate.join_indicators(res, self.driver, show, self.cfg.climate.indicators)
-        return res
+        return self._per_capita(res)
 
     @property
     def pool(self):

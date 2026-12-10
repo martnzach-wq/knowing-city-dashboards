@@ -26,9 +26,12 @@ def adapter(request):
 
 
 def _indicators(adapter) -> set[str]:
-    """Columns the dashboard takes from the climate driver (they replace a model output of the same name, e.g. the
-    tropical nights of the heat-health submodel)."""
-    return set(adapter.cfg.climate.indicators) if adapter.driver is not None else set()
+    """Columns the dashboard takes from the climate driver or computes on its own population (they replace a model
+    output of the same name, e.g. the tropical nights of the heat-health submodel)."""
+    out = set(adapter.cfg.climate.indicators) if adapter.driver is not None else set()
+    if adapter.cfg.per_capita is not None:  # per-capita values on the dashboard's own population
+        out |= {f"{q}_per_capita" for q in adapter.cfg.per_capita.quantities}
+    return out
 
 
 def test_pathway_reproduces_the_model(adapter):

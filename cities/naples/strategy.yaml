@@ -1,0 +1,20 @@
+# Naples targets (outcomes) for the dashboard and the backcast (decision K30). Hard targets: PAESC Napoli 2025
+# (Piano d'Azione per l'Energia Sostenibile e il Clima): CO2 -43.7 % by 2030 against the inventory of 2005
+# (2,913,435 t; Tabella 56) and climate neutrality by 2050. The model starts in 2019; the 2030 target enters as change
+# against 2019 with the PAESC inventory of 2019 (2,369,324 t): 0.563 x 2,913,435 / 2,369,324 = 0.692, i.e. -30.8 %.
+# Climate neutrality 2050 is read as the residual of the model sectors under the KNOWING pathway of D3.4 in 2050
+# (198 kt, -91.9 % against 2019). Naples is not an EU Mission city. Quantities are columns of regsim
+# strategy_outcomes. Discrepancies: docs/targets_and_discrepancies.md.
+region: naples
+name: PAESC Napoli 2025 targets (hard) and the KNOWING pathway of D3.4 (context)
+base_year: 2019
+outcomes:
+  - quantity: emissions_total
+    relative_to: 2019
+    values: {2030: -0.308}
+    bound: max
+    source: {document: "Comune di Napoli, PAESC 2025", section: "Tabella 56", note: "[L]/[A] -43.7 % against 2005 (2,913 kt), scaled to 2019 with the PAESC inventory of 2019 (2,369 kt): -30.8 %. Register NG1"}
+  - quantity: emissions_total
+    values: {2050: 198.0}
+    bound: max
+    source: {document: "Comune di Napoli, PAESC 2025; KNOWING D3.4", section: "climate neutrality 2050", note: "[A] residual of the model sectors of the KNOWING pathway in 2050 (198 kt). Register NG2"}
