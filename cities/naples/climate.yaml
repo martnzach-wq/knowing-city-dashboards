@@ -1,0 +1,13 @@
+# Indicators of the Naples climate driver (knowing_dash.climate build), from ISIMIP3b (bias-adjusted to W5E5) at
+# 40.85 N, 14.27 E; 21-year windows. Heating degree days with base 15.5 degC as MAED-City; cooling degree days with
+# base 22 degC; summer days, hot days, tropical nights; heavy precipitation (annual maximum 1-day and 3-day sums) for
+# the flooding sub-model.
+variables: [tas, tasmax, tasmin, pr]
+indicators:
+  - {name: hdd155, kind: hdd, base: 15.5}
+  - {name: cdd22, kind: cdd, base: 22.0}
+  - {name: summer_days, kind: count_above, var: tasmax, threshold: 25.0}
+  - {name: hot_days, kind: count_above, var: tasmax, threshold: 30.0}
+  - {name: tropical_nights, kind: count_above, var: tasmin, threshold: 20.0}
+  - {name: rx1day, kind: max_nday, var: pr, days: 1}
+  - {name: rx3day, kind: max_nday, var: pr, days: 3}

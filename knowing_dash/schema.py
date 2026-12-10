@@ -131,6 +131,14 @@ class DegreeDays(_Model):
     services_share: float = 0.0  # heating only: share of the service rows that is space heating
 
 
+class RainScale(_Model):
+    """Design rain of the flooding submodel: the member's heavy-precipitation indicator relative to the anchor year
+    scales the city's design event (FloodingConfig.rain_scale)."""
+
+    column: str  # driver column, e.g. rx3day
+    anchor: int = 2019
+
+
 class ClimateDef(_Model):
     """Climate option and band. Without `driver`, the band runs over every choice of `option` (city hooks apply the
     member). With `driver` (csv of knowing_dash.climate), the option is built from the driver's members plus a
@@ -147,6 +155,7 @@ class ClimateDef(_Model):
     indicator_member: str | None = None  # member whose indicators the reference choice shows ("gcm/ssp")
     hdd: DegreeDays | None = None
     cdd: DegreeDays | None = None
+    rain: RainScale | None = None  # off: the flooding submodel keeps its design event
     indicators: dict[str, str] = Field(default_factory=dict)  # result quantity -> driver column
 
 
@@ -210,6 +219,7 @@ class CityDashboard(_Model):
     # heat-health submodel: name of a HeatHealthConfig in the SD model's city_config (e.g.
     # SOUTH_WESTPHALIA_HEAT_HEALTH), switched on for this dashboard; None: off. A climate member is applied to it too.
     heat_health: str | None = None
+    flooding: str | None = None  # FloodingConfig of the SD model city_config, off by default
     targets: list[TargetDef] | TargetsFromStrategy = Field(default_factory=list)
     pathways: list[SeriesDef] = Field(default_factory=list)
     stacks: dict[str, list[SeriesDef]] = Field(default_factory=dict)

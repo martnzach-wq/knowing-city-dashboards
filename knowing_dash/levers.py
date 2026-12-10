@@ -17,6 +17,9 @@ A lever's `apply` entry names its mechanism (one key):
     landuse:      afforestation | backlanes | mixed_forest
                                         land-use measure x m (LandUseConfig.policy_<measure>, share of the CLUMondo
                                         measure)
+    flooding:     depaving | permeable_grey | tank_m3_per_ha | roof_mm | drainage_maintenance
+                                        flooding measure: its value without the measure + m x (pathway path - that
+                                        value) (FloodingConfig.<measure>)
 
 With every multiple at 1 each mechanism reproduces the pathway of the scenario PI. A city hook `configure` replaces
 this module.
@@ -52,6 +55,20 @@ def supply_path(size: float = 1.0, tempo: float = 1.0, stated: int = 2050) -> di
     return dict(sorted(out.items()))
 
 
+def _flood_path(flooding, measure: str, m: float) -> dict:
+    """A flooding measure path x m around its value without the measure (the event parameters of the city)."""
+    path = getattr(flooding, measure) or {}
+    if not path:
+        return {}
+    ev = flooding.event
+    if ev is None:
+        import flooding as fl_mod  # module of the SD model checkout
+
+        ev = fl_mod.EventParameters()
+    neutral = {"tank_m3_per_ha": ev.tank_m3 / ev.area_m2 * 1e4}.get(measure, getattr(ev, measure, 0.0))
+    return {y: neutral + m * (v - neutral) for y, v in path.items()}
+
+
 def configure(adapter, multipliers: dict, options: dict):
     """City configuration of one run from the built-in mechanisms of the levers."""
     city = adapter.base
@@ -67,6 +84,7 @@ def configure(adapter, multipliers: dict, options: dict):
     es.policy_supply = dict(city.energy_supply.policy_supply or {})
     mc = copy.copy(city.microclimate) if city.microclimate is not None else None
     lu = copy.copy(city.land_use) if getattr(city, "land_use", None) is not None else None
+    fl = copy.copy(city.flooding) if getattr(city, "flooding", None) is not None else None
     supply: dict[str, dict] = {}
     for lv in adapter.cfg.levers:
         m = float(multipliers.get(lv.key, 1.0))
@@ -93,6 +111,10 @@ def configure(adapter, multipliers: dict, options: dict):
                 raise ValueError(f"lever {lv.key}: the city has no land-use submodel")
             field = f"policy_{spec}"
             setattr(lu, field, _scaled_path(getattr(city.land_use, field), m))
+        elif kind == "flooding":
+            if fl is None:
+                raise ValueError(f"lever {lv.key}: the city has no flooding submodel")
+            setattr(fl, spec, _flood_path(city.flooding, spec, m))
         else:
             raise ValueError(f"lever {lv.key}: unknown mechanism {kind!r}")
     for g, s in supply.items():
@@ -102,6 +124,8 @@ def configure(adapter, multipliers: dict, options: dict):
         out = dataclasses.replace(out, microclimate=mc)
     if lu is not None:
         out = dataclasses.replace(out, land_use=lu)
+    if fl is not None:
+        out = dataclasses.replace(out, flooding=fl)
     if adapter.cfg.response_band_file and options.get("band") in adapter.response_bands:
         from knowing_dash.response import with_band
 

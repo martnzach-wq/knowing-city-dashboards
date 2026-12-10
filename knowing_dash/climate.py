@@ -11,6 +11,10 @@ until every job is collected. Indicators are set in <city dir>/climate.yaml:
       - {name: hdd155, kind: hdd, base: 15.5}          sum of (base - Tmean) over days with Tmean < base
       - {name: cdd22, kind: cdd, base: 22.0}           sum of (Tmean - base) over days with Tmean > base
       - {name: summer_days, kind: count_above, var: tasmax, threshold: 25.0}
+      - {name: rx3day, kind: max_nday, var: pr, days: 3}   annual maximum of the 3-day precipitation sum (mm)
+
+The fetched variables are `variables` in climate.yaml (default tas, tasmax, tasmin); temperatures are read in degC,
+precipitation (pr) in mm per day.
 """
 
 from __future__ import annotations
@@ -31,6 +35,16 @@ FILES_API = "https://files.isimip.org/api/v2"
 GCMS = ("gfdl-esm4", "ipsl-cm6a-lr", "mpi-esm1-2-hr", "mri-esm2-0", "ukesm1-0-ll")
 SSPS = ("ssp126", "ssp370", "ssp585")
 VARS = ("tas", "tasmax", "tasmin")
+TO_UNIT = {"pr": lambda v: v * 86400.0}  # kg m-2 s-1 -> mm per day; other variables K -> degC
+
+
+def variables(city_dir: Path) -> tuple[str, ...]:
+    """Variables of a city's climate driver: `variables` in climate.yaml, else VARS."""
+    f = city_dir / "climate.yaml"
+    spec = yaml.safe_load(f.read_text()) if f.exists() else {}
+    return tuple(spec.get("variables") or VARS)
+
+
 FIRST, LAST = 1991, 2060  # enough for 21-year windows around 2001-2050
 
 
@@ -67,7 +81,7 @@ def fetch(city_dir: Path, lat: float, lon: float, poll: bool = True) -> dict:
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
     for gcm in GCMS:
         for scen in ("historical", *SSPS):
-            for var in VARS:
+            for var in variables(city_dir):
                 key = f"{gcm}_{scen}_{var}"
                 if key in state:
                     continue
@@ -112,12 +126,13 @@ def _nc_point(data: bytes, var: str) -> pd.DataFrame:
 
 
 def load_daily(city_dir: Path) -> pd.DataFrame:
-    """Daily point series (gcm, ssp, date, tas, tasmax, tasmin in degC), historical joined to each SSP."""
+    """Daily point series (gcm, ssp, date and the city's variables), historical joined to each SSP."""
     raw = city_dir / "data" / "raw"
+    vars_ = variables(city_dir)
     frames = []
     for gcm in GCMS:
         per_var = {}
-        for var in VARS:
+        for var in vars_:
             hist = _read_point(raw / f"{gcm}_historical_{var}.csv", var)
             for ssp in SSPS:
                 fut = _read_point(raw / f"{gcm}_{ssp}_{var}.csv", var)
@@ -126,11 +141,12 @@ def load_daily(city_dir: Path) -> pd.DataFrame:
             d = pd.concat(parts, axis=1)
             frames.append(d.assign(gcm=gcm, ssp=ssp).reset_index())
     out = pd.concat(frames, ignore_index=True)
-    return out[["gcm", "ssp", "date", *VARS]]
+    return out[["gcm", "ssp", "date", *vars_]]
 
 
 def _read_point(path: Path, var: str) -> pd.DataFrame:
-    """One collected point series (csv written by `fetch`): a time column and the variable in K -> degC, by date."""
+    """One collected point series (csv written by `fetch`): a time column and the variable (temperatures K -> degC,
+    precipitation kg m-2 s-1 -> mm per day), by date."""
     d = pd.read_csv(path)
     tcol = next(c for c in d.columns if c.lower() in ("time", "date"))
     vcol = (
@@ -139,7 +155,7 @@ def _read_point(path: Path, var: str) -> pd.DataFrame:
         else next(c for c in d.columns if c != tcol)
     )
     s = pd.Series(
-        d[vcol].to_numpy(float) - 273.15,
+        TO_UNIT.get(var, lambda v: v - 273.15)(d[vcol].to_numpy(float)),
         index=pd.DatetimeIndex(pd.to_datetime(d[tcol]).dt.normalize(), name="date"),
         name=var,
     )
@@ -157,6 +173,14 @@ def indicator(day: pd.DataFrame, spec: dict) -> pd.Series:
     raise ValueError(f"unknown indicator kind {spec['kind']!r}")
 
 
+def annual_indicator(day: pd.DataFrame, spec: dict) -> pd.Series:
+    """Yearly value of one indicator: the sum of the daily contributions, or for kind max_nday the annual maximum
+    of the `days`-day sum of `var`."""
+    if spec["kind"] == "max_nday":
+        return day[spec["var"]].rolling(int(spec["days"])).sum().groupby(day.index.year).max()
+    return indicator(day, spec).groupby(day.index.year).sum()
+
+
 def build(city_dir: Path, years=range(2001, 2051), half_window: int = 10) -> pd.DataFrame:
     """Yearly indicators per member: mean over the years Y - half_window .. Y + half_window."""
     spec = yaml.safe_load((city_dir / "climate.yaml").read_text())
@@ -164,7 +188,7 @@ def build(city_dir: Path, years=range(2001, 2051), half_window: int = 10) -> pd.
     rows = []
     for (gcm, ssp), d in daily.groupby(["gcm", "ssp"]):
         d = d.set_index("date").sort_index()
-        annual = pd.DataFrame({s["name"]: indicator(d, s).groupby(d.index.year).sum() for s in spec["indicators"]})
+        annual = pd.DataFrame({s["name"]: annual_indicator(d, s) for s in spec["indicators"]})
         annual = annual.loc[FIRST:LAST]
         for y in years:
             w = annual.loc[y - half_window : y + half_window]
@@ -216,6 +240,11 @@ def apply_member(city, driver: pd.DataFrame, member: str, spec):
         gcm, ssp = member.split("/")
         hh = dataclasses.replace(out.heat_health, climate_gcm=gcm, climate_ssp=ssp)
         out = dataclasses.replace(out, heat_health=hh)
+    if getattr(spec, "rain", None) is not None and getattr(out, "flooding", None) is not None:
+        gcm, ssp = member.split("/")
+        r = driver[(driver.gcm == gcm) & (driver.ssp == ssp)].set_index("year")[spec.rain.column]
+        scale = {int(y): float(v / r.loc[spec.rain.anchor]) for y, v in r.items() if y >= spec.rain.anchor}
+        out = dataclasses.replace(out, flooding=dataclasses.replace(out.flooding, rain_scale=scale))
     if spec.cdd is not None:
         mob = copy.copy(out.mobility)
         mob.cooling_degree_days_trajectory = member_path(driver, member, spec.cdd.column, spec.cdd.anchor)
