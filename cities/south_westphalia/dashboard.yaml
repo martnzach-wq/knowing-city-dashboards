@@ -39,7 +39,7 @@ levers:
     label: {en: Road pricing}
     level: {en: "0.05 / 0.15 / 0.25 EUR per km [T]"}
     level_format: {template: {en: "{0.05} / {0.15} / {0.25} EUR per km (2030 / 2040 / 2050)"}}
-    help: {en: "Distance-based charge for car trips. Its model effect is close to zero: see the data gap."}
+    help: {en: "Distance-based charge for car trips. Model effect on the car-driver pkm share in 2040 -1.45 pp against -3.16 pp in the ABM light single-measure run: the calibration matches the pathway of all measures together, in which the ABM effects add up to less than their sum (see the data gap)."}
     gaps: [SG4]
     apply: {mobility: road_pricing}
   - key: cycling
@@ -80,6 +80,15 @@ levers:
     hi: 1.09
     effect: exogenous path
     apply: {mobility: ev}
+  - key: ev_tempo
+    sector: mobility
+    label: {en: Fleet transformation (tempo)}
+    level: {en: "zero-emission car share of the pathway (91 %) reached by 2050 [T]"}
+    help: {en: "Tempo of the fleet transformation: year t takes the zero-emission car share of the pathway of 2019 + (t - 2019) x m, held at the 2050 share (91 %) once reached. Above 1 the fleet switches earlier without going beyond the pathway's 2050 share; it acts together with the fleet transformation lever, which sets how much of the gap between BAU and the pathway is closed."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {mobility: ev_tempo}
   - key: freight
     sector: mobility
     label: {en: Freight and other transport energy}
@@ -378,14 +387,12 @@ presets:
     help: {en: "Every lever at its pathway level (D3.5)."}
   deviation:
     label: {en: "Backcast: closest to the pathway"}
-    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that come as close as the levers allow to the hard targets (KSG, CO2 within the region 2030-2045): 2030 and 2040 are met, 2045 is missed by 1.6 percentage points: the 2045 residual is transport only and is the same with every lever at its upper bound (docs/backcast.md); python -m knowing_dash.backcast cities/south_westphalia/dashboard.yaml deviation."}
+    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the hard targets (KSG, CO2 within the region 2030-2045): mainly an earlier fleet transformation and an earlier fuel switch of buildings and industry (docs/backcast.md); python -m knowing_dash.backcast cities/south_westphalia/dashboard.yaml deviation."}
     file: results/backcast_deviation.json
-    shortfall: 0.016
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples with the least total effort (min sum m / hi) that come as close as the levers allow to the hard targets (same shortfall as the deviation solution); every lever counts alike, whatever its cost (no cost data yet). Levers without effect on CO2 within the region (PV, wind, land use) drop to 0, and so do refurbishment and industrial efficiency once the earlier fuel switch carries the targets."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the hard targets; every lever counts alike, whatever its cost (no cost data yet). Only the fleet transformation and the fuel switch remain: every lever that does not change CO2 within the region once these come earlier drops to 0 (docs/backcast.md)."}
     file: results/backcast_effort.json
-    shortfall: 0.016
 climate:
   driver: data/climate_driver.csv
   label: {en: "Climate scenario (climate model, emission path)"}

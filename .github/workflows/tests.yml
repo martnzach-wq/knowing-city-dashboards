@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: martnzach-wq/KNOWING-integrated-SD-model
-          ref: e18a5263a293a6efe5a9ba9d6ac0e8157fec45f1
+          ref: 0d4736f58e9b1f22879be3343b308907b5856147
           path: knowing-integrated-sd-model
       - uses: actions/setup-python@v5
         with:

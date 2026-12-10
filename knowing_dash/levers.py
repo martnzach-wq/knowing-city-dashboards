@@ -4,7 +4,7 @@ A lever's `apply` entry names its mechanism (one key):
 
     mobility:     <lever>               PI of one mobility lever x m (MobilityConfig.lever_pi): capacity, parking,
                                         area_toll, road_pricing, cycling, pt_traveltime, distance, car_passenger,
-                                        ev, street_green
+                                        ev, ev_tempo (tempo of the EV fleet path), street_green
     energy_split: {groups, part}        volume or carrier-mix part of the gap between reference and CETS rows of
                                         sector groups x m (EnergyDemandConfig.lever_split); part: volume | mix |
                                         mix_tempo (the CETS carrier mix of year 2019 + (t - 2019) x m: an earlier
