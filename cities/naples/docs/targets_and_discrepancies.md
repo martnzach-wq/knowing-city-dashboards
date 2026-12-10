@@ -80,6 +80,29 @@ The microclimate submodel is calibrated on the PALM-4U greening run of D3.4 (SD 
 | Degree days | ISIMIP3b gives 296-323 CDD (base 22 °C, 2005-2020) against 326 in MAED-City, and 0.335 relative CDD change per K. A member's change since 2019 is added to the MAED-City values; the reference choice keeps MAED-City (CDD 326 → 610, HDD 544 → 540). | NG6 |
 | Design rain | Scales with the member's annual maximum 3-day rain against 2019; the 15 members change it by −16 % to +25 % by 2050 (median +4 %). | NG6 |
 
+## Response band
+
+The response band shows how strongly people could react to the mobility levers (`data/response_band.json`, script
+`scripts/response_band.py`, decision K33). Its ends are the weakest and strongest of the ABM light single-measure
+effects on car trips in 2040: Naples' own and those transferred from Tallinn and South Westphalia (area toll from
+Tallinn only). The band-end factors are the central factors x (end effect / own effect), as for South Westphalia.
+
+| Measure | Weak | Own | Strong |
+|---|---|---|---|
+| Traffic calming | −0.85 % | −1.15 % | −3.12 % |
+| Parking management | −2.03 % | −3.32 % | −3.55 % |
+| Area toll | −5.63 % | −5.63 % | −20.75 % (Tallinn) |
+| Road pricing | −2.24 % | −13.33 % | −13.33 % |
+| Cycling optimisation | −0.18 % | −0.75 % | −0.75 % |
+| Public transport optimisation | −0.73 % | −4.26 % | −4.26 % |
+| 15-minute city | −0.45 % | −0.45 % | −2.09 % |
+| Car occupancy incentives | −0.11 % | −2.20 % | −2.20 % |
+
+Naples' own effects are already the strongest for five measures, so the band reaches mostly towards weaker
+reactions. At the pathway (every m = 1) the car trip share in 2040 is 26.6 / 22.5 / 16.2 % (weak / central /
+strong), and CO2 in 2050 212.6 / 198.1 / 182.5 kt. The cycling factor stays at its bound of 100 at the strong end
+(NG4). The reference is unchanged.
+
 ## Other discrepancies
 
 | Item | Finding | Register |

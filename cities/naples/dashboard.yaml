@@ -384,6 +384,10 @@ presets:
 flooding: NAPLES_FLOODING
 # microclimate submodel from the PALM-4U greening run, unsealing follows the PAESC infiltration areas (decision K31)
 microclimate: NAPLES_MICROCLIMATE
+# response band: envelope of the own ABM light effects and those of Tallinn and South Westphalia (area toll from
+# Tallinn); band-end factors relative to the central calibration (decisions K19, K27, K33; scripts/response_band.py)
+response_bands: [weak, strong]
+response_band_file: data/response_band.json
 climate:
   driver: data/climate_driver.csv
   label: {en: "Climate scenario (climate model, emission path)"}
