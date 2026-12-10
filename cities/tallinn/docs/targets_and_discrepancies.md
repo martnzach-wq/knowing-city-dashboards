@@ -93,18 +93,18 @@ emissions (TG3) and the residual emissions for 2050 (TG2).
 
 ## Microclimate against PALM-4U
 
-Domain means of the PALM-4U scenario rasters (Zenodo 18256266; same 30 h forcing in every scenario) against the
-reference, and the SD microclimate submodel at the pathway after the fit of decision K11:
+Domain means of the PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130, the version with the corrected Tmax 2040; same 30 h forcing in every scenario) against the
+reference, and the SD microclimate submodel at the pathway after the fit of decisions K11 and K37:
 
 | Hot day | 2030 | 2040 | 2050 |
 |---|---|---|---|
-| Tmax PALM-4U | −0.072 K | −0.066 K | −0.066 K |
-| Tmax SD (scale 0.543) | −0.021 K | −0.054 K | −0.086 K |
+| Tmax PALM-4U | −0.072 K | −0.044 K | −0.066 K |
+| Tmax SD (scale 0.481) | −0.019 K | −0.048 K | −0.076 K |
 | Tmin PALM-4U | −0.087 K | −0.114 K | −0.147 K |
 | Tmin SD (scale 1.203) | −0.041 K | −0.104 K | −0.165 K |
 
 PALM's daytime cooling is complete in 2030, the SD path grows with the trees (young trees counted as mature ten years
-on); one scale per output leaves up to 0.05 K. The cooling degree days are unchanged by the fit. Register TMC1.
+on); one scale per output leaves up to 0.05 K. PALM's Tmax effect is smaller in 2040 than in 2030 and 2050, which a path growing with the trees cannot follow. The cooling degree days are unchanged by the fit. Register TMC1.
 
 ## Climate members (ISIMIP3b) against MAED-City
 

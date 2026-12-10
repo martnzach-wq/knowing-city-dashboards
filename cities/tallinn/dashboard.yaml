@@ -18,6 +18,7 @@ sectors:
   modal_split: {en: "Modal split within Tallinn (residents' trips)"}
   modal_split_od: {en: "Modal split of commuters' trips"}
   final_energy_sectors: {en: Final energy by sector}
+  iesopt_weather: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
 levers:
   # ---- mobility (D3.3 Table 31, Fig. 77; ABM light measures, D24) ----
   - key: capacity
@@ -312,6 +313,7 @@ help:
   modal_split: {en: "Trips of the residents within Tallinn."}
   modal_split_od: {en: "Commuters' trips across the city boundary (car or PT; walking and cycling are not modelled for them)."}
   final_energy_sectors: {en: "Final energy demand by sector."}
+  iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: the Normal Year 2050 (NY, the values of the supply tables and of this model) and the Heatwave Year 2050 (HW). Values as IESopt reports them, not results of this model."}
 facets:
   - key: theme
     label: {en: Theme}
@@ -348,6 +350,7 @@ tags:
   hot_days: {theme: adaptation, goal: adaptation, sector: all}
   tropical_nights: {theme: adaptation, goal: adaptation, sector: all}
   heating_degree_days: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
+  iesopt_weather: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: supply}
 presets:
   pathway:
     label: {en: "KNOWING core pathway (all m = 1)"}
@@ -378,6 +381,21 @@ climate:
 references:
   bau: {label: {en: "BAU (MAED-City reference)"}, pi: 0.0}
 data_gaps: data/data_gap_register.csv
+context_figures:
+  iesopt_weather:
+    file: "sd_model:outputs/iesopt_2050_range.csv"
+    title: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
+    unit: {en: GWh}
+    start: ny_2050
+    end: hw_2050
+    start_label: {en: "Normal Year 2050 (NY, used by the model)"}
+    end_label: {en: "Heatwave Year 2050 (HW)"}
+    panel: city
+    panel_labels:
+      tallinn: {en: Tallinn}
+    note: of_which_jun_aug
+    note_label: {en: "of the difference in June-August"}
+    source: {en: "IESopt, Zenodo 10.5281/zenodo.17608699"}
 external_series:
   - quantity: emissions_road
     file: data/abm_light_road_co2.csv
@@ -391,3 +409,18 @@ external_series:
     label: {en: "ABM light, network accounting: all measures"}
     help: {en: "ABM light (AIT), direct CO2 of road passenger and freight traffic on the Tallinn network (PTV Visum, HBEFA), all nine measures at their planned level of the year; Tallinn Mobility Lab, cities.ait.ac.at/cil/knowing [T]"}
     dash: dash
+  # IESopt weather years 2050, hidden until clicked in the legend (decisions K35, K36)
+  - quantity: electricity_demand_twh
+    file: data/iesopt_weather_electricity.csv
+    column: ny_2050
+    label: {en: "IESopt Normal Year 2050 (NY)"}
+    help: {en: "Core electricity demand of the IESopt 2050 system with the Normal Year weather (outputs/iesopt_2050_range.csv of the SD model; IESopt, Zenodo 10.5281/zenodo.17608699) [T]. IESopt counts the core demand only, so its level differs slightly from this model's electricity demand."}
+    symbol: circle-open
+    hidden: true
+  - quantity: electricity_demand_twh
+    file: data/iesopt_weather_electricity.csv
+    column: hw_2050
+    label: {en: "IESopt Heatwave Year 2050 (HW)"}
+    help: {en: "Core electricity demand of the IESopt 2050 system with the Heatwave Year weather (outputs/iesopt_2050_range.csv of the SD model; IESopt, Zenodo 10.5281/zenodo.17608699) [T]. Compare it with the Normal Year point: the difference is the weather-year effect."}
+    symbol: circle
+    hidden: true
