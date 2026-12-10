@@ -5,16 +5,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # the SD model and regsim commits come from requirements.txt (rule K2), as in the Dockerfile
+      - id: pins
+        run: |
+          echo "sd=$(grep -o 'check out commit [0-9a-f]\{40\}' requirements.txt | grep -o '[0-9a-f]\{40\}')" >> "$GITHUB_OUTPUT"
+          echo "regsim=$(grep -o 'CollaborativeFilteringFramework.git@[0-9a-f]\{40\}' requirements.txt | cut -d@ -f2)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: martnzach-wq/KNOWING-integrated-SD-model
-          ref: 0d4736f58e9b1f22879be3343b308907b5856147
+          ref: ${{ steps.pins.outputs.sd }}
           path: knowing-integrated-sd-model
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: |
           pip install -r requirements.txt pytest
-          pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@3eae351cc7215230b3cb21548f1c0ae218d553e5"
+          pip install --no-deps "regsim @ git+https://github.com/martnzach-wq/CollaborativeFilteringFramework.git@${{ steps.pins.outputs.regsim }}"
           pip install --no-deps -e .
       - run: KNOWING_SD_MODEL=$GITHUB_WORKSPACE/knowing-integrated-sd-model python -m pytest -q tests
