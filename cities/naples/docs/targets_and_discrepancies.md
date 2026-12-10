@@ -68,10 +68,21 @@ the result to the SFINCS runs of D3.4 within the municipal boundary.
 | Design event | The example event of the published model (88 mm in 72 h); the rain series of the SFINCS events and of the three calibration events of D2.4 are not published. | NG5 |
 | Damages | Table A-9 gives damages (241 million EUR in the baseline); the dashboard shows areas and volume only. | |
 
+## Urban heat and climate
+
+The microclimate submodel is calibrated on the PALM-4U greening run of D3.4 (SD model `docs/microclimate_naples.md`). Its unsealing follows the lever for the PAESC infiltration areas, the same SECAP measure as in SFINCS.
+
+| Item | Finding | Register |
+|---|---|---|
+| PALM-4U scenarios | The archive holds two future runs; Future_scenario1 has the static driver of the reference, so only one greening run exists. Its difference to the reference (±0.01 K over the domain) is turbulent noise. | NG7 |
+| Greening | 268.6 ha of paving turned into shrubs (D3.4 names 357 ha of changed cells; 87 ha lie under buildings and do not act). City average at full uptake: −0.025 K by day, −0.18 K at night, CDD −3.4 %. Locally up to −0.8 K by day and −5.5 K at night on the greened cells. | NG7 |
+| Trees | The Naples runs plant no trees; the dashboard has no tree lever. | NG7 |
+| Degree days | ISIMIP3b gives 296-323 CDD (base 22 °C, 2005-2020) against 326 in MAED-City, and 0.335 relative CDD change per K. A member's change since 2019 is added to the MAED-City values; the reference choice keeps MAED-City (CDD 326 → 610, HDD 544 → 540). | NG6 |
+| Design rain | Scales with the member's annual maximum 3-day rain against 2019; the 15 members change it by −16 % to +25 % by 2050 (median +4 %). | NG6 |
+
 ## Other discrepancies
 
 | Item | Finding | Register |
 |---|---|---|
 | Pathway and PAESC 2030 | The KNOWING pathway reduces total CO2 by 24.8 % by 2030 against 2019, 6 pp short of the PAESC target. The PAESC inventory already fell by 9.2 % from 2019 to 2022 (2,151 kt). | NG1 |
 | Cycling lever | Its calibration factor sits at the upper bound 100 of the joint fit on the ABM light export. | NG4 |
-| Climate driver | Not built yet; cooling degree days follow MAED-City (326 in 2019, 610 in 2050). | NG6 |

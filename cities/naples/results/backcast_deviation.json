@@ -10,10 +10,10 @@
   "pt_traveltime": 1.0131,
   "distance": 1.003,
   "car_passenger": 0.9958,
-  "ev": 1.108,
-  "ev_tempo": 1.1807,
+  "ev": 1.1077,
+  "ev_tempo": 1.1803,
   "freight": 1.0,
-  "buildings_efficiency": 1.0339,
+  "buildings_efficiency": 1.0338,
   "heating_switch": 1.0,
   "heating_switch_tempo": 1.0303,
   "industry_efficiency": 0.9958,
@@ -21,11 +21,11 @@
   "industry_switch_tempo": 1.0038,
   "pv_size": 1.0398,
   "pv_tempo": 1.0398,
-  "wind_size": 1.0463,
-  "wind_tempo": 1.0463,
-  "district_heating_tempo": 1.0189,
-  "other_supply_tempo": 1.321,
-  "secap_infiltration": 1.0,
+  "wind_size": 1.0462,
+  "wind_tempo": 1.0462,
+  "district_heating_tempo": 1.0188,
+  "other_supply_tempo": 1.3206,
+  "secap_infiltration": 1.0003,
   "sponge_city": 1.0
  },
  "margins": [
@@ -40,8 +40,8 @@
    "quantity": "emissions_total",
    "year": 2050,
    "target": 198.0,
-   "model": 174.17533,
-   "margin": 23.82467
+   "model": 174.2101,
+   "margin": 23.7899
   }
  ],
  "success": true,

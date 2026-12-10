@@ -229,6 +229,7 @@ class CityDashboard(_Model):
     # SOUTH_WESTPHALIA_HEAT_HEALTH), switched on for this dashboard; None: off. A climate member is applied to it too.
     heat_health: str | None = None
     flooding: str | None = None  # FloodingConfig of the SD model city_config, off by default
+    microclimate: str | None = None  # MicroclimateConfig of the SD model city_config replacing the city's, off by default
     per_capita: PerCapita | None = None  # off by default
     targets: list[TargetDef] | TargetsFromStrategy = Field(default_factory=list)
     pathways: list[SeriesDef] = Field(default_factory=list)

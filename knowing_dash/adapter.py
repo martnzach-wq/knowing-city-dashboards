@@ -86,7 +86,7 @@ class SDAdapter(StrategyAdapter):
         self.base = self.model.city(c.city)
         import dataclasses
 
-        for sub in ("heat_health", "flooding"):  # optional submodels of the SD model, switched on by name
+        for sub in ("heat_health", "flooding", "microclimate"):  # optional submodels of the SD model, switched on by name
             if getattr(c, sub):
                 self.base = dataclasses.replace(self.base, **{sub: getattr(self.model.city_config, getattr(c, sub))})
         self.title = dict(c.title)
