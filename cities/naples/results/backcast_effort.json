@@ -11,14 +11,14 @@
   "distance": 0.0,
   "car_passenger": 0.0,
   "ev": 1.15,
-  "ev_tempo": 1.0813,
+  "ev_tempo": 1.0869,
   "freight": 1.0,
   "buildings_efficiency": 0.0,
   "heating_switch": 1.0,
-  "heating_switch_tempo": 1.0,
+  "heating_switch_tempo": 0.9998,
   "industry_efficiency": 0.0,
-  "industry_switch": 0.9392,
-  "industry_switch_tempo": 0.992,
+  "industry_switch": 0.9462,
+  "industry_switch_tempo": 0.9956,
   "pv_size": 0.0,
   "pv_tempo": 0.0,
   "wind_size": 0.0,
@@ -33,18 +33,18 @@
    "quantity": "emissions_total",
    "year": 2030,
    "target": -0.308,
-   "model": -0.30798,
-   "margin": -2e-05
+   "model": -0.308,
+   "margin": 0.0
   },
   {
    "quantity": "emissions_total",
    "year": 2050,
    "target": 198.0,
-   "model": 198.36991,
-   "margin": -0.36991
+   "model": 198.00609,
+   "margin": -0.00609
   }
  ],
  "success": false,
  "message": "Iteration limit reached",
- "evaluations": 1870
+ "evaluations": 1384
 }

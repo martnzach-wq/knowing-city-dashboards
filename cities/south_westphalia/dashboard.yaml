@@ -290,7 +290,7 @@ pathways:
   - quantity: cooling_electricity_gwh
     label: {en: Cooling electricity of households}
     unit: {en: GWh}
-    help: {en: "Household cooling electricity (MAED-City row scaled with the cooling degree days of the run)."}
+    help: {en: "Household cooling electricity (MAED-City row scaled with the cooling degree days of the run). The reference follows the MAED-City BAU, whose air-conditioning share and specific consumption rise faster than in the KNOWING pathway."}
   # ---- climate hazards of the chosen climate member (ISIMIP3b, 21-year means) ----
   - quantity: summer_days
     label: {en: Summer days}

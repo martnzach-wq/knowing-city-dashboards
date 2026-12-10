@@ -11,11 +11,11 @@
   "distance": 1.003,
   "car_passenger": 0.9958,
   "ev": 1.1077,
-  "ev_tempo": 1.1803,
+  "ev_tempo": 1.1802,
   "freight": 1.0,
-  "buildings_efficiency": 1.0338,
+  "buildings_efficiency": 1.035,
   "heating_switch": 1.0,
-  "heating_switch_tempo": 1.0303,
+  "heating_switch_tempo": 1.0302,
   "industry_efficiency": 0.9958,
   "industry_switch": 1.0,
   "industry_switch_tempo": 1.0038,
@@ -24,7 +24,7 @@
   "wind_size": 1.0462,
   "wind_tempo": 1.0462,
   "district_heating_tempo": 1.0188,
-  "other_supply_tempo": 1.3206,
+  "other_supply_tempo": 1.3204,
   "secap_infiltration": 1.0003,
   "sponge_city": 1.0
  },
@@ -40,8 +40,8 @@
    "quantity": "emissions_total",
    "year": 2050,
    "target": 198.0,
-   "model": 174.2101,
-   "margin": 23.7899
+   "model": 174.21623,
+   "margin": 23.78377
   }
  ],
  "success": true,

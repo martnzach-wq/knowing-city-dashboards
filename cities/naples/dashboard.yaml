@@ -265,7 +265,7 @@ pathways:
   - quantity: cooling_electricity_gwh
     label: {en: Cooling electricity of households}
     unit: {en: GWh}
-    help: {en: "Household cooling electricity (MAED-City row scaled with the cooling degree days of the run)."}
+    help: {en: "Household cooling electricity (MAED-City row scaled with the cooling degree days of the run). The reference follows the MAED-City BAU, whose air-conditioning share and specific consumption rise faster than in the KNOWING pathway."}
   - quantity: hot_day_tmax_change
     label: {en: "Hot-day maximum temperature: urban effect"}
     unit: {en: K against 2019}
@@ -377,9 +377,9 @@ presets:
     file: results/backcast_deviation.json
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The gas and oil plants retire twice as fast, the fleet transformation goes to its upper bound, and the fuel switch of buildings and industry stays; every other lever drops to 0. Misses 198 kt in 2050 by 0.4 kt."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The gas and oil plants retire twice as fast, the fleet transformation goes to its upper bound, and the fuel switch of buildings and industry stays; every other lever drops to 0. Reaches 198 kt in 2050 to within 0.01 kt."}
     file: results/backcast_effort.json
-    shortfall: 0.5
+    shortfall: 0.05
 # flooding submodel of the SD model (optional there, on here; decision K30)
 flooding: NAPLES_FLOODING
 # microclimate submodel from the PALM-4U greening run, unsealing follows the PAESC infiltration areas (decision K31)
