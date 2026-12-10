@@ -245,6 +245,12 @@ def apply_member(city, driver: pd.DataFrame, member: str, spec):
         r = driver[(driver.gcm == gcm) & (driver.ssp == ssp)].set_index("year")[spec.rain.column]
         scale = {int(y): float(v / r.loc[spec.rain.anchor]) for y, v in r.items() if y >= spec.rain.anchor}
         out = dataclasses.replace(out, flooding=dataclasses.replace(out.flooding, rain_scale=scale))
+    fl = getattr(out, "flooding", None)
+    if getattr(spec, "flood_risk", None) and fl is not None and getattr(fl, "risk_table_csv", None) is not None:
+        ssp = member.split("/")[1]
+        if ssp not in spec.flood_risk:
+            raise ValueError(f"climate.flood_risk has no future climate for {ssp}")
+        out = dataclasses.replace(out, flooding=dataclasses.replace(fl, risk_climate_future=spec.flood_risk[ssp]))
     if spec.cdd is not None:
         mob = copy.copy(out.mobility)
         mob.cooling_degree_days_trajectory = member_path(driver, member, spec.cdd.column, spec.cdd.anchor)

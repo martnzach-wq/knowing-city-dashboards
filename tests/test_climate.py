@@ -103,3 +103,26 @@ def test_band_runs_over_every_member(adapters):
     band = a.run_climate_band(a.defaults(), {})
     assert set(band.member) == {"same/ssp585", "warm/ssp585"}
     assert set(band.quantity) == {"final_energy", "hot_days"}
+
+
+def test_flood_risk_follows_the_emission_path():
+    """climate.flood_risk maps the member's emission path to the future climate of a risk-table flooding submodel."""
+    import dataclasses
+    import sys
+
+    sys.path.insert(0, str(SD))
+    import city_config as cc
+
+    from knowing_dash import climate
+    from knowing_dash.schema import ClimateDef
+
+    city = dataclasses.replace(cc.GRANOLLERS, flooding=cc.GRANOLLERS_FLOODING)
+    spec = ClimateDef(flood_risk={"ssp126": "b", "ssp370": {"b": 0.31, "a": 0.69}, "ssp585": "a"})
+    assert climate.apply_member(city, pd.DataFrame(), "reference", spec) is city
+    out = climate.apply_member(city, pd.DataFrame(), "gfdl-esm4/ssp370", spec)
+    assert out.flooding.risk_climate_future == {"b": 0.31, "a": 0.69}
+    assert climate.apply_member(city, pd.DataFrame(), "gfdl-esm4/ssp126", spec).flooding.risk_climate_future == "b"
+    with pytest.raises(ValueError):
+        climate.apply_member(city, pd.DataFrame(), "gfdl-esm4/ssp245", spec)
+    off = climate.apply_member(city, pd.DataFrame(), "gfdl-esm4/ssp126", ClimateDef())
+    assert off.flooding.risk_climate_future == "a"

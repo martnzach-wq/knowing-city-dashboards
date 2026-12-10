@@ -165,6 +165,9 @@ class ClimateDef(_Model):
     hdd: DegreeDays | None = None
     cdd: DegreeDays | None = None
     rain: RainScale | None = None  # off: the flooding submodel keeps its design event
+    # flooding submodel in risk-table mode: emission path of the member -> future climate of the risk table (a
+    # climate code or a mix {code: share}, FloodingConfig.risk_climate_future); empty: off
+    flood_risk: dict[str, str | dict[str, float]] = Field(default_factory=dict)
     indicators: dict[str, str] = Field(default_factory=dict)  # result quantity -> driver column
 
 
