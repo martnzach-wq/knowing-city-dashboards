@@ -26,7 +26,7 @@ kt, almost all of it transport fuels (register NG2).
 | Solution | Levers away from 1 | 2030 | 2050 |
 |---|---|---|---|
 | Closest to the pathway | gas and oil plants retired earlier (tempo 1.32), fleet transformation tempo 1.18 and size 1.11, small moves of PV, wind, refurbishment and pricing (1.01-1.05) | −30.8 % | 174 kt |
-| Least effort | gas and oil plants tempo 2.0, fleet size 1.15 (upper bound) and tempo 1.08, industrial switch 0.93; heating and freight switch at 1; all other levers 0 | −30.8 % | 198.3 kt (0.3 kt over) |
+| Least effort | gas and oil plants tempo 2.0, fleet size 1.15 (upper bound) and tempo 1.08, industrial switch 0.94; heating and freight switch at 1; all other levers 0 | −30.8 % | 198.4 kt (0.4 kt over) |
 
 The gap to the PAESC 2030 target lies mainly in power supply: the gas CHP plants (628 MW) and the oil plants run until
 the IESopt path retires them, and an earlier retirement closes most of the 6 pp. The flood measures have no CO2
