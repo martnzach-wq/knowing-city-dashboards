@@ -46,20 +46,54 @@ def fit_factors(model, city: str, effects: pd.Series) -> dict[str, float]:
     return {k[4:]: float(v) for k, v in zip(res.parameter, res.value, strict=True) if k.startswith("cal:")}
 
 
-def build(model, city: str, own_csv: Path, donor_csvs: dict[str, Path], out: Path, year: int = 2040) -> dict:
+def relative_factors(
+    model, city: str, own: pd.Series, end: pd.Series, bounds: tuple[float, float] = (0.01, 100.0)
+) -> dict[str, float]:
+    """Lever factors of a band end relative to the city's central calibration: each factor x (end effect / own
+    effect), within `bounds`. For a city whose central factors come from a joint fit of pathway and effects, where
+    a fit to the effects alone would put a band end on the wrong side of the central reaction."""
+    from regsim.causal.sd_knowing import MEASURE_LEVERS
+
+    cal = dict(model.city(city).mobility.lever_calibration)
+    out = {}
+    for measure, e in end.items():
+        key = MEASURE_LEVERS[measure][1]
+        if key not in cal or measure not in own or own[measure] == 0:
+            continue
+        out[key] = float(min(max(cal[key] * e / own[measure], bounds[0]), bounds[1]))
+    return out
+
+
+def build(
+    model,
+    city: str,
+    own_csv: Path,
+    donor_csvs: dict[str, Path],
+    out: Path,
+    year: int = 2040,
+    relative: bool = False,
+) -> dict:
+    """Band effects and the lever factors of both ends, written to `out`. `relative`: factors scaled from the central
+    calibration (`relative_factors`) instead of fitted to the end effects (`fit_factors`)."""
     from regsim.causal.sd_knowing import abm_light_targets
 
     own = abm_light_targets(own_csv)[1].xs(year, level=1)
     donors = {d: abm_light_targets(p)[1].xs(year, level=1) for d, p in donor_csvs.items()}
     b = band_effects(model, city, own, donors, year)
+    if relative:
+        cal = {e: relative_factors(model, city, b["effects"], b[e]) for e in ("weak", "strong")}
+    else:
+        cal = {e: fit_factors(model, city, b[e]) for e in ("weak", "strong")}
     result = {
         "year": year,
+        "rule": "envelope of own and single-donor effects"
+        + ("; factors relative to the central calibration" if relative else ""),
         "effects": b["effects"].to_dict(),
         "weak": b["weak"].to_dict(),
         "strong": b["strong"].to_dict(),
         "single": b["single"].to_dict(),
-        "cal_weak": fit_factors(model, city, b["weak"]),
-        "cal_strong": fit_factors(model, city, b["strong"]),
+        "cal_weak": cal["weak"],
+        "cal_strong": cal["strong"],
     }
     out.write_text(json.dumps(result, indent=1, default=float))
     return result

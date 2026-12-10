@@ -1,0 +1,69 @@
+{
+ "year": 2040,
+ "rule": "envelope of own and single-donor effects; factors relative to the central calibration",
+ "effects": {
+  "traffic calming": -0.8497412610875998,
+  "parking management": -5.331965148523343,
+  "road pricing": -1.430160511589973,
+  "cycling optimisation": -0.5533084836045865,
+  "public transport optimisation": -0.7338950686348933,
+  "15-minute city": -1.6719239254434193,
+  "car occupancy incentives": -0.10960512562108171
+ },
+ "weak": {
+  "traffic calming": -0.8497412610875998,
+  "parking management": -3.047143658796214,
+  "road pricing": -1.430160511589973,
+  "cycling optimisation": -0.5533084836045865,
+  "public transport optimisation": -0.7338950686348933,
+  "15-minute city": -0.4465269306690556,
+  "car occupancy incentives": -0.10960512562108171
+ },
+ "strong": {
+  "traffic calming": -3.124524113069271,
+  "parking management": -5.331965148523343,
+  "road pricing": -8.500251865662513,
+  "cycling optimisation": -2.246065041612322,
+  "public transport optimisation": -4.26401000578217,
+  "15-minute city": -2.0914652065718298,
+  "car occupancy incentives": -2.2017880442468885
+ },
+ "single": {
+  "TALLINN": {
+   "traffic calming": -3.124524113069271,
+   "parking management": -3.047143658796214,
+   "road pricing": -3.25126178271782,
+   "cycling optimisation": -1.626360849641717,
+   "public transport optimisation": -2.5657662713708507,
+   "15-minute city": -2.0914652065718298,
+   "car occupancy incentives": -0.25747900870237705
+  },
+  "NAPLES": {
+   "traffic calming": -1.1469129449810933,
+   "parking management": -4.986568695935167,
+   "road pricing": -8.500251865662513,
+   "cycling optimisation": -2.246065041612322,
+   "public transport optimisation": -4.26401000578217,
+   "15-minute city": -0.4465269306690556,
+   "car occupancy incentives": -2.2017880442468885
+  }
+ },
+ "cal_weak": {
+  "capacity": 0.253,
+  "parking": 57.14860419971242,
+  "road_pricing": 10.5,
+  "cycling": 0.01,
+  "pt_traveltime": 6.464,
+  "distance": 0.2798932512536778,
+  "car_passenger": 0.01
+ },
+ "cal_strong": {
+  "capacity": 0.9302885911350753,
+  "parking": 100.0,
+  "road_pricing": 62.40743179954693,
+  "cycling": 0.040593359909829936,
+  "pt_traveltime": 37.55654160293601,
+  "distance": 1.3109780314352308,
+  "car_passenger": 0.20088367508092078
+ }
+}

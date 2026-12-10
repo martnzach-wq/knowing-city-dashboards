@@ -393,6 +393,10 @@ presets:
     label: {en: "Backcast: least effort"}
     help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the hard targets; every lever counts alike, whatever its cost (no cost data yet). Only the fleet transformation and the fuel switch remain: every lever that does not change CO2 within the region once these come earlier drops to 0 (docs/backcast.md)."}
     file: results/backcast_effort.json
+# response band: envelope of the own ABM light effects and those of Tallinn and Naples; band-end factors relative
+# to the central calibration (decisions K19, K27; scripts/response_band.py)
+response_bands: [weak, strong]
+response_band_file: data/response_band.json
 climate:
   driver: data/climate_driver.csv
   label: {en: "Climate scenario (climate model, emission path)"}
