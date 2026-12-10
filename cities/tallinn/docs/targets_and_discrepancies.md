@@ -130,6 +130,14 @@ pumps), household cooling electricity 0.3–2.0 GWh (reference 0.4). The hazard 
 and carry no urban heat island (register TCL2); the half of the service rows that follows the heating degree days is
 an assumption (TCL1).
 
+## IESopt weather years
+
+The weather years of the IESopt 2050 runs are markers in the climate band: 2029 (Normal Year 2050) and 2040
+(Heatwave Year 2050). In the 21-year means of the 15 members the Normal Year lies below the two-thirds percentile of
+the hot days 2024-2050 in 12 members, the Heatwave Year at or above it in 9. The climate run IESopt took the years
+from is not documented. The weather-year chart shows the 2050 energy system of both runs; the electricity demand
+chart carries both as hidden points (decisions K36, K38).
+
 ## Response band
 
 The band "weak / strong" shows how strongly people respond to the mobility levers (decision K19,

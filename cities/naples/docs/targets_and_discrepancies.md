@@ -79,6 +79,7 @@ The microclimate submodel is calibrated on the PALM-4U greening run of D3.4 (SD 
 | Trees | The Naples runs plant no trees; the dashboard has no tree lever. | NG7 |
 | Degree days | ISIMIP3b gives 296-323 CDD (base 22 °C, 2005-2020) against 326 in MAED-City, and 0.335 relative CDD change per K. A member's change since 2019 is added to the MAED-City values; the reference choice keeps MAED-City (CDD 326 → 610, HDD 544 → 540). | NG6 |
 | Design rain | Scales with the member's annual maximum 3-day rain against 2019; the 15 members change it by −16 % to +25 % by 2050 (median +4 %). | NG6 |
+| IESopt weather years | Markers in the climate band at 2042 (Normal Year 2050) and 2033 (Heatwave Year 2050). In the 21-year means of the 15 members the Heatwave Year lies in a cooler state than the Normal Year (hot days 2024-2050: Heatwave Year at or above the two-thirds percentile in 2 members, Normal Year below it in 3), because it comes nine years earlier in a warming climate. The climate run IESopt took the years from is not documented. | NG6 |
 
 ## Response band
 

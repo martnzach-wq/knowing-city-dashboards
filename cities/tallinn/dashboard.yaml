@@ -424,3 +424,13 @@ external_series:
     help: {en: "Core electricity demand of the IESopt 2050 system with the Heatwave Year weather (outputs/iesopt_2050_range.csv of the SD model; IESopt, Zenodo 10.5281/zenodo.17608699) [T]. Compare it with the Normal Year point: the difference is the weather-year effect."}
     symbol: circle
     hidden: true
+# IESopt weather years as markers in the climate band (decision K38; SD model outputs/iesopt_weather_years.csv)
+markers:
+  - year: 2029
+    label: {en: "IESopt Normal Year 2050 (NY)"}
+    quantities: [summer_days, hot_days, tropical_nights]
+    help: {en: "Weather year of the IESopt Normal Year 2050 run; below the two-thirds percentile of the member's hot days 2024-2050 in 12 of the 15 members. The band shows 21-year means: the marker does not say that a member had the IESopt weather in that year."}
+  - year: 2040
+    label: {en: "IESopt Heatwave Year 2050 (HW)"}
+    quantities: [summer_days, hot_days, tropical_nights]
+    help: {en: "Weather year of the IESopt Heatwave Year 2050 run; at or above the two-thirds percentile of the member's hot days 2024-2050 in 9 of the 15 members. Which climate run IESopt took the weather years from is not documented."}
