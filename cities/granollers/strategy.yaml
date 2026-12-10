@@ -1,0 +1,19 @@
+# Granollers targets (outcomes) for the dashboard and the backcast (decision K39). Hard targets: the PAESC
+# commitment of the Covenant of Mayors (CO2 -40 % by 2030) and net zero 2050, as stated in the energy input of the
+# SD model (EN_MEADCityInput_0527_v6.xlsx, readMe). The PAES inventory of 2005 (202.6 kt) has a different scope
+# (no industry), so the 2030 target enters as -40 % against the model's total CO2 of 2019 (311.9 kt). Net zero 2050
+# is read as the residual of the model sectors under the KNOWING pathway in 2050 (33.2 kt, -89.4 % against 2019).
+# Quantities are columns of regsim strategy_outcomes. Discrepancies: docs/targets_and_discrepancies.md.
+region: granollers
+name: PAESC Granollers (-40 % by 2030) and net zero 2050 (hard)
+base_year: 2019
+outcomes:
+  - quantity: emissions_total
+    relative_to: 2019
+    values: {2030: -0.40}
+    bound: max
+    source: {document: "Covenant of Mayors commitment of Granollers; SD model EN_MEADCityInput_0527_v6.xlsx (readMe)", section: "PAESC -40 % by 2030", note: "[A] -40 % applied against the model's total CO2 of 2019; the PAES inventory of 2005 has another scope. Register GG1"}
+  - quantity: emissions_total
+    values: {2050: 33.2}
+    bound: max
+    source: {document: "SD model EN_MEADCityInput_0527_v6.xlsx (readMe); KNOWING pathway figure", section: "net zero 2050", note: "[A] residual of the model sectors of the KNOWING pathway in 2050 (33.2 kt). Register GG2"}

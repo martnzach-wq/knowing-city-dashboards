@@ -45,3 +45,18 @@ services:
         limits:
           cpus: "2"
           memory: 1500M
+  granollers:
+    image: knowing-dash:latest
+    restart: unless-stopped
+    depends_on: [tallinn]   # shares the image built by the tallinn service
+    environment:
+      DASH_CITY_CONFIG: cities/granollers/dashboard.yaml
+      DASH_URL_PREFIX: /knowing/granollers/
+      DASH_WORKERS: "2"
+    ports:
+      - "127.0.0.1:8054:8050"
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1500M

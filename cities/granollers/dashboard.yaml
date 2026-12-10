@@ -1,0 +1,271 @@
+# Granollers strategy dashboard (knowing_dash schema). Reference: every lever off (PI = 0): 2019 energy intensity per
+# inhabitant grown with the population, EV fleet share of 2019 [A]. Strategy: the measures of the KNOWING pathway
+# figure at PI = 1; each lever a multiple m of its pathway level (decisions K3, K39). Mode-choice reaction transferred
+# from Tallinn and Naples (regsim, scripts/transfer.py); evidence tags in brackets.
+schema_version: 1
+city: granollers
+title: {en: "Granollers: KNOWING pathway dashboard"}
+description: {en: "How far do the measures of Granollers' KNOWING pathway take CO2 emissions, energy use and mobility up to 2050? Each lever on the left scales one measure (1 = as in the pathway figure, lowest setting = not implemented); the charts on the right show the result against the PAESC targets, the reference without measures and the scenario as loaded (dotted grey line). Granollers has no own ABM light run: the reaction of travellers is transferred from Tallinn and Naples."}
+languages: [en]
+pi: 1.0
+sectors:
+  mobility: {en: Mobility}
+  buildings: {en: Buildings and industry}
+  supply: {en: Local power}
+  emissions: {en: CO2 emissions by sector}
+  modal_split_all: {en: "Modal split, all trips"}
+  modal_split_km: {en: "Modal split, all passenger-km"}
+  final_energy_sectors: {en: Final energy by sector}
+levers:
+  # ---- mobility (pathway figure, SUMP Granollers) ----
+  - key: capacity
+    sector: mobility
+    label: {en: Traffic calming}
+    level: {en: "car capacity -5 / -15 % (2030 / 2040) [L]"}
+    level_format: {template: {en: "car capacity −{5} / −{15} % (2030 / 2040)"}}
+    help: {en: "Lower speed limits and street reallocation reduce road capacity for cars (pathway measure 1)."}
+    apply: {mobility: capacity}
+  - key: parking
+    sector: mobility
+    label: {en: Parking management}
+    level: {en: "parking cost +10 / +20 % (2030 / 2040) [L]"}
+    level_format: {template: {en: "parking cost +{10} / +{20} % (2030 / 2040)"}}
+    help: {en: "Higher parking cost (pathway measure 2); acts on each coping type by its compliance (D1.3 social survey)."}
+    apply: {mobility: parking}
+  - key: road_pricing
+    sector: mobility
+    label: {en: Road pricing}
+    level: {en: "0.30 EUR per km from 2040, introduced after 2030 [L]"}
+    level_format: {template: {en: "{0.30} EUR per km from 2040 (introduced after 2030)"}}
+    help: {en: "Distance-based charge for car trips (pathway measure 4)."}
+    apply: {mobility: road_pricing}
+  - key: cycling
+    sector: mobility
+    label: {en: Cycling network}
+    level: {en: "SUMP cycling measures 66 % by 2030, complete by 2040 [L]"}
+    help: {en: "Cycling infrastructure of the SUMP as lower perceived effort of cycling (pathway measure 5)."}
+    apply: {mobility: cycling}
+  - key: pt_traveltime
+    sector: mobility
+    label: {en: Public transport}
+    level: {en: "PT travel time -5 / -15 % (2030 / 2040) [L]"}
+    level_format: {template: {en: "PT travel time −{5} / −{15} % (2030 / 2040)"}}
+    help: {en: "SUMP public transport measures, 66 % by 2030 and complete by 2040: travel time -1 % per year (pathway measure 6)."}
+    apply: {mobility: pt_traveltime}
+  - key: ev
+    sector: mobility
+    label: {en: Fleet transformation}
+    level: {en: "zero-emission car share 20 / 55 / 80 % (2030 / 2040 / 2050) [L]"}
+    level_format: {template: {en: "zero-emission car share {0.2:20} / {0.2:55} / {0.2:80} % (2030 / 2040 / 2050)"}}
+    help: {en: "Electric cars: 20 % in 2030 (NECP), 55 % in 2040, 80 % in 2050 (pathway measure 8), with the EU ban on new combustion cars and its compliance by coping type. The reference keeps the fleet share of 2019."}
+    hi: 1.15
+    effect: exogenous path
+    gaps: [GG4]
+    apply: {mobility: ev}
+  - key: ev_tempo
+    sector: mobility
+    label: {en: Fleet transformation (tempo)}
+    level: {en: "zero-emission car share of the pathway (80 %) reached by 2050 [L]"}
+    help: {en: "Tempo of the fleet transformation: year t takes the zero-emission car share of the pathway of 2019 + (t - 2019) x m, held at the 2050 share once reached."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {mobility: ev_tempo}
+  - key: freight
+    sector: mobility
+    label: {en: "Freight and other transport energy"}
+    level: {en: "CETS path of freight and other transport fuels [A]"}
+    help: {en: "Energy use of freight and other transport moves from the reference to the CETS rows of the energy input (PAESC -40 % by 2030, net zero 2050). Upper bound 1: a larger multiple would turn fossil fuels negative."}
+    hi: 1.0
+    effect: exogenous path
+    gaps: [GG3]
+    apply: {energy_group: [freight, transport_other]}
+  # ---- buildings and industry (CETS rows of the energy input) ----
+  - key: buildings_efficiency
+    sector: buildings
+    label: {en: Refurbishment and efficiency}
+    level: {en: "CETS demand of households and services (refurbishment about 1.3 % per year) [A]"}
+    help: {en: "Volume part of the households' and services' CETS path: refurbishment and efficiency lower the total demand."}
+    hi: 1.5
+    effect: exogenous path
+    gaps: [GG3]
+    apply: {energy_split: {groups: [households, services], part: volume}}
+  - key: heating_switch
+    sector: buildings
+    label: {en: Heat pumps}
+    level: {en: "fossil heating replaced by heat pumps, about 3 % of the stock per year (CETS) [A]"}
+    help: {en: "Carrier-mix part of the households' and services' CETS path."}
+    hi: 1.0
+    effect: exogenous path
+    gaps: [GG3]
+    apply: {energy_split: {groups: [households, services], part: mix}}
+  - key: heating_switch_tempo
+    sector: buildings
+    label: {en: Heat pumps (tempo)}
+    level: {en: "CETS carrier mix of households and services reached by 2050 [A]"}
+    help: {en: "Tempo of the switch: year t takes the CETS carrier mix of 2019 + (t - 2019) x m, held at the 2050 mix once reached."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {energy_split: {groups: [households, services], part: mix_tempo}}
+  - key: industry_efficiency
+    sector: buildings
+    label: {en: Industrial efficiency}
+    level: {en: "CETS demand of manufacturing [A]"}
+    help: {en: "Volume part of the industry CETS path."}
+    hi: 1.5
+    effect: exogenous path
+    gaps: [GG3]
+    apply: {energy_split: {groups: [industry], part: volume}}
+  - key: industry_switch
+    sector: buildings
+    label: {en: "Electrification of manufacturing"}
+    level: {en: "fossil process heat replaced by electricity and green hydrogen (PERTE, PECT; CETS) [A]"}
+    help: {en: "Carrier-mix part of the industry CETS path."}
+    hi: 1.0
+    effect: exogenous path
+    gaps: [GG3]
+    apply: {energy_split: {groups: [industry], part: mix}}
+  - key: industry_switch_tempo
+    sector: buildings
+    label: {en: "Electrification of manufacturing (tempo)"}
+    level: {en: "CETS carrier mix of industry reached by 2050 [A]"}
+    help: {en: "Tempo of the industrial fuel switch: year t takes the CETS carrier mix of 2019 + (t - 2019) x m."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {energy_split: {groups: [industry], part: mix_tempo}}
+  # ---- local power (pathway figure) ----
+  - key: pv_size
+    sector: supply
+    label: {en: PV expansion (size)}
+    level: {en: "79.9 MWp by 2050 [L]"}
+    help: {en: "Installed PV capacity in 2050 as a multiple of the pathway (2 MWp in 2019; 29.6 / 54.8 / 79.9 MWp in 2030 / 2040 / 2050)."}
+    effect: exogenous path
+    gaps: [GG5]
+    level_format: {kind: linear, offset: 2, slope: 77.9, unit: {en: MWp 2050}}
+    apply: {supply: {group: pv, part: size, stated: 2050}}
+  - key: pv_tempo
+    sector: supply
+    label: {en: PV expansion (tempo)}
+    level: {en: "target year 2050 [L]"}
+    help: {en: "Tempo of the PV expansion: above 1 the 2050 state is reached earlier. 0: no change from the 2019 plants (reference)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: pv, part: tempo, stated: 2050}}
+  - key: other_supply_tempo
+    sector: supply
+    label: {en: Gas CHP retired (tempo)}
+    level: {en: "gas CHP 15 -> 2 MW by 2050 [A]"}
+    help: {en: "Tempo of the retirement of the gas CHP. 0: the 2019 plant keeps running (reference)."}
+    lo: 0.0
+    effect: exogenous path
+    level_format: {kind: tempo, base: 2019, stated: 2050}
+    apply: {supply: {group: other, part: tempo, stated: 2050}}
+targets:
+  file: strategy.yaml
+  hard: [emissions_total]
+  labels:
+    emissions_total: {en: "CO2 emissions (PAESC and net zero)"}
+pathways:
+  - quantity: emissions_total
+    label: {en: "CO2 emissions, total"}
+    unit: {en: kt CO2}
+    help: {en: "Fuel combustion, the local gas CHP and the electricity imported from the grid. Hard targets: PAESC -40 % by 2030 against 2019; net zero 2050 as the residual of the KNOWING pathway (33.2 kt)."}
+  - quantity: emissions_direct
+    label: {en: "Direct CO2"}
+    unit: {en: kt CO2}
+    help: {en: "Fuel combustion in transport, buildings and industry, without electricity."}
+  - quantity: emissions_transport
+    label: {en: Transport CO2 emissions}
+    unit: {en: kt CO2}
+    help: {en: "Passenger transport, freight and other transport."}
+  - quantity: trip_share_sustainable
+    label: {en: "Walking, cycling and PT share of trips"}
+    unit: {en: "% of trips"}
+    scale: 100
+    help: {en: "Share of the trips of residents and commuters."}
+  - quantity: final_energy
+    label: {en: Final energy demand}
+    unit: {en: GWh}
+    help: {en: "Final energy of all sectors (rows of the energy input with the levers)."}
+  - quantity: electricity_demand_twh
+    label: {en: Electricity demand}
+    unit: {en: TWh}
+    help: {en: "Electricity demand including heat pumps and e-mobility."}
+  - quantity: ev_share
+    label: {en: Zero-emission share of the car fleet}
+    unit: {en: "%"}
+    help: {en: "Share of zero-emission cars in the fleet."}
+stacks:
+  emissions:
+    - {quantity: emissions_transport, label: {en: Transport}, unit: {en: kt CO2}}
+    - {quantity: emissions_buildings, label: {en: Buildings}, unit: {en: kt CO2}}
+    - {quantity: emissions_industry, label: {en: Industry}, unit: {en: kt CO2}}
+    - {quantity: emissions_energy_supply, label: {en: Local power}, unit: {en: kt CO2}}
+    - {quantity: emissions_electricity_import, label: {en: Electricity from the grid}, unit: {en: kt CO2}}
+  modal_split_all:
+    - {quantity: trip_share_all_mode_walk, label: {en: walking}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_bicycle, label: {en: cycling}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_public_transport, label: {en: public transport}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_car_passenger, label: {en: car passenger}, unit: {en: "% of trips"}, scale: 100}
+    - {quantity: trip_share_all_mode_car, label: {en: car driver}, unit: {en: "% of trips"}, scale: 100}
+  modal_split_km:
+    - {quantity: km_share_mode_walk, label: {en: walking}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_bicycle, label: {en: cycling}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_public_transport, label: {en: public transport}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_car_passenger, label: {en: car passenger}, unit: {en: "% of passenger-km"}, scale: 100}
+    - {quantity: km_share_mode_car, label: {en: car driver}, unit: {en: "% of passenger-km"}, scale: 100}
+  final_energy_sectors:
+    - {quantity: final_energy_households, label: {en: Households}, unit: {en: GWh}}
+    - {quantity: final_energy_services, label: {en: Services}, unit: {en: GWh}}
+    - {quantity: final_energy_industry, label: {en: Industry}, unit: {en: GWh}}
+    - {quantity: final_energy_transport, label: {en: Transport}, unit: {en: GWh}}
+help:
+  pathway: {en: "The KNOWING pathway of Granollers: every lever at the level of the pathway figure (m = 1)."}
+  emissions: {en: "CO2 emissions by sector in the milestone years."}
+  modal_split_all: {en: "All trips of residents and commuters."}
+  modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
+  final_energy_sectors: {en: "Final energy demand by sector."}
+facets:
+  - key: theme
+    label: {en: Theme}
+    values: [[emissions, {en: Emissions}], [mobility, {en: Mobility}], [energy, {en: Energy}]]
+    open: [emissions]
+  - key: sector
+    label: {en: Sector}
+    values: [[all, {en: All sectors}], [transport, {en: Transport}], [buildings, {en: Buildings}], [supply, {en: Local power}]]
+    open: [all]
+tags:
+  emissions_total: {theme: emissions, sector: all}
+  emissions_direct: {theme: emissions, sector: all}
+  emissions: {theme: emissions, sector: all}
+  emissions_transport: {theme: emissions, sector: transport}
+  trip_share_sustainable: {theme: mobility, sector: transport}
+  ev_share: {theme: mobility, sector: transport}
+  modal_split_all: {theme: mobility, sector: transport}
+  modal_split_km: {theme: mobility, sector: transport}
+  final_energy: {theme: energy, sector: all}
+  final_energy_sectors: {theme: energy, sector: all}
+  electricity_demand_twh: {theme: energy, sector: [supply, buildings]}
+presets:
+  pathway:
+    label: {en: "KNOWING pathway (all m = 1)"}
+    help: {en: "Every lever at the level of the pathway figure."}
+  deviation:
+    label: {en: "Backcast: closest to the pathway"}
+    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the PAESC targets: a slightly faster fleet transformation (tempo 1.06, size 1.03) and industrial fuel switch (tempo 1.06), small moves of heat pumps, efficiency and PV (1.01-1.03); python -m knowing_dash.backcast cities/granollers/dashboard.yaml deviation."}
+    file: results/backcast_deviation.json
+  effort:
+    label: {en: "Backcast: least effort"}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The fleet transformation goes to its upper bound and faster (tempo 1.31), the industrial fuel switch runs faster (tempo 1.37), heat pumps and the gas CHP retirement stay; the mobility, efficiency and PV levers drop to 0. Reaches 33.2 kt in 2050 to within 0.02 kt."}
+    file: results/backcast_effort.json
+    shortfall: 0.05
+# response band: similarity-weighted transfer from Tallinn and Naples (South Westphalia weight 0), measure-specific
+# band; central lever factors fitted to the transferred effects (decisions K19, K39; scripts/transfer.py)
+response_bands: [weak, strong]
+response_band_file: data/response_band.json
+references:
+  bau: {label: {en: "Reference (no measures)"}, pi: 0.0}
+data_gaps: data/data_gap_register.csv

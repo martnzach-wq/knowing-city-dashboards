@@ -10,7 +10,8 @@ package and the city data; gunicorn serves the Dash app (`knowing_dash.wsgi`). O
 git clone https://github.com/martnzach-wq/knowing-city-dashboards.git
 cd knowing-city-dashboards
 docker compose up -d --build          # Tallinn on 127.0.0.1:8051 (/knowing/tallinn/), South Westphalia on 8052
-                                      # (/knowing/south_westphalia/), Naples on 8053 (/knowing/naples/)
+                                      # (/knowing/south_westphalia/), Naples on 8053 (/knowing/naples/),
+                                      # Granollers on 8054 (/knowing/granollers/)
 docker compose logs -f                # "Booting worker" = ready; first page after a few seconds
 ```
 
@@ -45,7 +46,7 @@ location /knowing/tallinn/ {
 ```
 
 One location per city (South Westphalia: `/knowing/south_westphalia/` to port 8052; Naples: `/knowing/naples/` to port
-8053). The path in `location` and
+8053; Granollers: `/knowing/granollers/` to port 8054). The path in `location` and
 `DASH_URL_PREFIX` must be the same. The city dashboards hold only public data, so they need no login; the rate limit protects the server from heavy use. For an access restriction (e.g. a preview for
 partners), add `auth_basic` to the location.
 

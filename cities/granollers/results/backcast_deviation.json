@@ -1,0 +1,42 @@
+{
+ "objective": "deviation",
+ "options": {},
+ "multipliers": {
+  "capacity": 1.0011,
+  "parking": 1.0002,
+  "road_pricing": 1.0,
+  "cycling": 1.001,
+  "pt_traveltime": 1.0018,
+  "ev": 1.0325,
+  "ev_tempo": 1.0586,
+  "freight": 1.0,
+  "buildings_efficiency": 1.0127,
+  "heating_switch": 1.0,
+  "heating_switch_tempo": 1.0346,
+  "industry_efficiency": 1.0149,
+  "industry_switch": 1.0,
+  "industry_switch_tempo": 1.0614,
+  "pv_size": 1.0071,
+  "pv_tempo": 1.0071,
+  "other_supply_tempo": 1.0103
+ },
+ "margins": [
+  {
+   "quantity": "emissions_total",
+   "year": 2030,
+   "target": -0.4,
+   "model": -0.4,
+   "margin": -0.0
+  },
+  {
+   "quantity": "emissions_total",
+   "year": 2050,
+   "target": 33.2,
+   "model": 31.63258,
+   "margin": 1.56742
+  }
+ ],
+ "success": true,
+ "message": "Optimization terminated successfully",
+ "evaluations": 91
+}
