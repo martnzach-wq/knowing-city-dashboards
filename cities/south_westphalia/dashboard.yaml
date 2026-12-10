@@ -359,7 +359,7 @@ help:
   modal_split_all: {en: "All trips in the ABM light area: residents and commuters together."}
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
-  iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: NY 2050 (the values of the supply tables and of this model) and HW 2050 (another weather year). Most of the difference falls outside June to August, so it describes another weather year of the 2050 system, mainly in winter and spring, and not the effect of a summer heat wave. Values as IESopt reports them, not results of this model."}
+  iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: the Normal Year 2050 (NY, the values of the supply tables and of this model) and the Heatwave Year 2050 (HW). Most of the difference falls outside June to August, so the difference describes the whole weather year of the 2050 system, mainly winter and spring, more than the summer heat wave itself. Values as IESopt reports them, not results of this model."}
 facets:
   - key: theme
     label: {en: Theme}
@@ -432,11 +432,11 @@ climate:
 # docs/handover_dashboard_iesopt.md)
 markers:
   - year: 2032
-    label: {en: "IESopt NY 2050 weather year"}
+    label: {en: "IESopt Normal Year 2050 (NY)"}
     quantities: [summer_days, hot_days, tropical_nights]
     help: {en: "Weather year of the IESopt NY 2050 run; below the two-thirds percentile of the member's hot days 2024-2050 in 14 of the 15 members. The band shows 21-year means: the marker does not say that a member had the IESopt weather in that year."}
   - year: 2046
-    label: {en: "IESopt HW 2050 weather year (another weather year)"}
+    label: {en: "IESopt Heatwave Year 2050 (HW)"}
     quantities: [summer_days, hot_days, tropical_nights]
     help: {en: "Weather year of the IESopt HW 2050 run; at or above the two-thirds percentile of the member's hot days 2024-2050 in 13 of the 15 members. Which climate run IESopt took the weather years from is not documented."}
 context_figures:
@@ -446,13 +446,11 @@ context_figures:
     unit: {en: GWh}
     start: ny_2050
     end: hw_2050
-    start_label: {en: "NY 2050 (normal year, used by the model)"}
-    end_label: {en: "HW 2050 (another weather year)"}
+    start_label: {en: "Normal Year 2050 (NY, used by the model)"}
+    end_label: {en: "Heatwave Year 2050 (HW)"}
     panel: city
     panel_labels:
       south_westphalia: {en: South Westphalia}
-      tallinn: {en: Tallinn}
-      naples: {en: Naples}
     note: of_which_jun_aug
     note_label: {en: "of the difference in June-August"}
     source: {en: "IESopt, Zenodo 10.5281/zenodo.17608699"}

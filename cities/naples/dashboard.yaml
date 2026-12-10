@@ -330,7 +330,7 @@ help:
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
   flood_areas: {en: "Flooded area of the municipality in the design event by water depth (SFINCS scale of D3.4)."}
-  iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: NY 2050 (the values of the supply tables and of this model) and HW 2050 (another weather year). Values as IESopt reports them, not results of this model."}
+  iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: the Normal Year 2050 (NY, the values of the supply tables and of this model) and the Heatwave Year 2050 (HW). Values as IESopt reports them, not results of this model."}
 facets:
   - key: theme
     label: {en: Theme}
@@ -414,13 +414,11 @@ context_figures:
     unit: {en: GWh}
     start: ny_2050
     end: hw_2050
-    start_label: {en: "NY 2050 (normal year, used by the model)"}
-    end_label: {en: "HW 2050 (another weather year)"}
+    start_label: {en: "Normal Year 2050 (NY, used by the model)"}
+    end_label: {en: "Heatwave Year 2050 (HW)"}
     panel: city
     panel_labels:
       naples: {en: Naples}
-      tallinn: {en: Tallinn}
-      south_westphalia: {en: South Westphalia}
     note: of_which_jun_aug
     note_label: {en: "of the difference in June-August"}
     source: {en: "IESopt, Zenodo 10.5281/zenodo.17608699"}
