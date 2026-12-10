@@ -212,6 +212,10 @@ def apply_member(city, driver: pd.DataFrame, member: str, spec):
         ed.hdd_reference = dict(spec.hdd.reference)
         ed.hdd_services_heating_share = spec.hdd.services_share
         out = dataclasses.replace(out, energy_demand=ed)
+    if getattr(out, "heat_health", None) is not None:  # the heat-health submodel reads the member from its own driver
+        gcm, ssp = member.split("/")
+        hh = dataclasses.replace(out.heat_health, climate_gcm=gcm, climate_ssp=ssp)
+        out = dataclasses.replace(out, heat_health=hh)
     if spec.cdd is not None:
         mob = copy.copy(out.mobility)
         mob.cooling_degree_days_trajectory = member_path(driver, member, spec.cdd.column, spec.cdd.anchor)

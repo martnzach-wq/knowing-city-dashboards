@@ -84,6 +84,10 @@ class SDAdapter(StrategyAdapter):
         self.hooks = _load_hook(self.root / c.hook if c.hook else None)
         self.model = self._hook("load_model", None, sd_model) or _default_model(sd_model)
         self.base = self.model.city(c.city)
+        if c.heat_health:
+            import dataclasses
+
+            self.base = dataclasses.replace(self.base, heat_health=getattr(self.model.city_config, c.heat_health))
         self.title = dict(c.title)
         self.description = dict(c.description)
         self.languages = tuple(c.languages)

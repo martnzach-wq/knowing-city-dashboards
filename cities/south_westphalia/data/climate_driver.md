@@ -29,8 +29,10 @@ Median over the five GCMs (range in brackets).
 | CDD 2050 | 37 (CETS) | 30 (24–97) | 23 (22–60) | 24 |
 
 The grid cell has about 15 % fewer heating degree days than MAED-City in 2019; the relative change to 2050 agrees.
-The dashboard therefore anchors the driver to the MAED value of 2019 and uses only its relative change (as for Tallinn:
-`hdd: {column: hdd155, anchor: {2019: 2881}, reference: {2019: 2881, 2050: 2600}}`).
+The dashboard therefore anchors the driver to the MAED value of 2019 and adds the member's change since 2019 in K·d
+(as for Tallinn: `hdd: {column: hdd155, anchor: {2019: 2881}, reference: {2019: 2881, 2050: 2600}}`). On the higher
+MAED level this is a relative change about one sixth smaller than at the grid cell: MPI-ESM1-2-HR SSP3-7.0 gives
+2,696 K·d in 2050 (−6.4 %, grid cell −7.5 %), the 15 members range from 2,366 to 2,900 K·d (−17.9 % to +0.7 %).
 
 Source: ISIMIP3b input data, <https://data.isimip.org>, Lange, S. and Büchner, M. (2021): ISIMIP3b bias-adjusted
 climate input data, ISIMIP Repository, <https://doi.org/10.48364/ISIMIP.842396.1>. Licence: CC BY 4.0. The raw point

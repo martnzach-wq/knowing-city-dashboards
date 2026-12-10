@@ -25,12 +25,18 @@ def adapter(request):
     a.close()
 
 
+def _indicators(adapter) -> set[str]:
+    """Columns the dashboard takes from the climate driver (they replace a model output of the same name, e.g. the
+    tropical nights of the heat-health submodel)."""
+    return set(adapter.cfg.climate.indicators) if adapter.driver is not None else set()
+
+
 def test_pathway_reproduces_the_model(adapter):
     from regsim.causal.strategy import strategy_outcomes
 
     path = strategy_outcomes(adapter.model, adapter.base, adapter.cfg.pi)
     run = adapter.run(adapter.defaults(), {})
-    cols = [c for c in path.columns if c in run.columns]
+    cols = [c for c in path.columns if c in run.columns and c not in _indicators(adapter)]
     assert np.allclose(run[cols].to_numpy(), path[cols].to_numpy(), rtol=1e-12, atol=1e-9, equal_nan=True)
 
 
@@ -45,7 +51,7 @@ def test_lowest_setting_reproduces_the_reference(adapter):
     name = adapter.reference_live
     ref = adapter.references[name]["results"]
     run = adapter.run(adapter.reference_multipliers(), {})
-    cols = [c for c in ref.columns if c in run.columns]
+    cols = [c for c in ref.columns if c in run.columns and c not in _indicators(adapter)]
     assert np.allclose(run[cols].to_numpy(), ref[cols].to_numpy(), rtol=1e-9, atol=1e-9, equal_nan=True)
 
 

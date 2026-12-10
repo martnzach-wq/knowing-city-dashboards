@@ -207,6 +207,9 @@ class CityDashboard(_Model):
     # lever factors of the response band ends (json of knowing_dash.response); empty: a city hook applies the band
     response_band_file: str | None = None
     climate: ClimateDef = Field(default_factory=ClimateDef)
+    # heat-health submodel: name of a HeatHealthConfig in the SD model's city_config (e.g.
+    # SOUTH_WESTPHALIA_HEAT_HEALTH), switched on for this dashboard; None: off. A climate member is applied to it too.
+    heat_health: str | None = None
     targets: list[TargetDef] | TargetsFromStrategy = Field(default_factory=list)
     pathways: list[SeriesDef] = Field(default_factory=list)
     stacks: dict[str, list[SeriesDef]] = Field(default_factory=dict)

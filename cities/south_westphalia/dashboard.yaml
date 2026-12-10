@@ -18,6 +18,7 @@ sectors:
   modal_split_km: {en: "Modal split, all passenger-km"}
   final_energy_sectors: {en: Final energy by sector}
   iesopt_weather: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
+  heat_deaths_by_age: {en: "Heat-related deaths by age group"}
 levers:
   # ---- mobility (ABM light measures of the integrated pathway) ----
   - key: capacity
@@ -303,6 +304,14 @@ pathways:
     label: {en: Tropical nights}
     unit: {en: nights per year}
     help: {en: "Nights with a minimum temperature of 20 °C or more (ISIMIP3b, as summer days)."}
+  - quantity: heat_deaths
+    label: {en: Heat-related deaths}
+    unit: {en: deaths per year}
+    help: {en: "Deaths attributable to heat in the warm half-year (weeks 15-40), from the weekly mean temperature of the climate member with the exposure-response curves of region Central (NRW) by age group (Winklmayr et al. 2022) [L], population and death rates of the five districts (IT.NRW) [D], and air conditioning rising from 4.8 % (2019) to 9.4 % (2050) of households (D3.5) [L]. From 2024; the pathway's levers do not act on it (no heat-health measures in D3.5), the climate member and the ageing population do. Tick 'Climate band' for the range over the climate members."}
+  - quantity: heat_deaths_per_100k
+    label: {en: "Heat-related deaths per 100,000 inhabitants"}
+    unit: {en: "per 100,000 and year"}
+    help: {en: "Heat-related deaths (see the chart before) per 100,000 inhabitants; removes the change of the population."}
   - quantity: heating_degree_days
     label: {en: Heating degree days}
     unit: {en: "K·d (base 15.5 °C)"}
@@ -338,7 +347,12 @@ lines:
     - {quantity: lulucf_sink_backlanes, label: {en: reforested backlanes}, unit: {en: kt CO2 per year}}
     - {quantity: lulucf_sink_mixed_forest, label: {en: mixed forest}, unit: {en: kt CO2 per year}}
     - {quantity: lulucf_sink_wind_land, label: {en: land carbon of new wind turbines}, unit: {en: kt CO2 per year}}
+  heat_deaths_by_age:
+    - {quantity: heat_deaths_0-64, label: {en: "0-64"}, unit: {en: deaths per year}}
+    - {quantity: heat_deaths_65-74, label: {en: "65-74"}, unit: {en: deaths per year}}
+    - {quantity: heat_deaths_75+, label: {en: "75+"}, unit: {en: deaths per year}}
 help:
+  heat_deaths_by_age: {en: "Heat-related deaths by age group; most fall in the group 75+."}
   pathway: {en: "The KNOWING pathway of D3.5: every lever at its pathway level (m = 1)."}
   emissions: {en: "CO2 emissions by sector in the milestone years: the region's own sectors (local power and district heat among them) and imported electricity on top."}
   land_sink: {en: "Land-use sink by measure (CLUMondo): forests without measures, the gain of each measure, and the land carbon lost to new wind turbines (negative)."}
@@ -381,6 +395,9 @@ tags:
   hot_days: {theme: adaptation, goal: adaptation, sector: all}
   tropical_nights: {theme: adaptation, goal: adaptation, sector: all}
   heating_degree_days: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
+  heat_deaths: {theme: adaptation, goal: adaptation, sector: all}
+  heat_deaths_per_100k: {theme: adaptation, goal: adaptation, sector: all}
+  heat_deaths_by_age: {theme: adaptation, goal: adaptation, sector: all}
 presets:
   pathway:
     label: {en: "KNOWING pathway (all m = 1)"}
@@ -393,6 +410,8 @@ presets:
     label: {en: "Backcast: least effort"}
     help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the hard targets; every lever counts alike, whatever its cost (no cost data yet). Only the fleet transformation and the fuel switch remain: every lever that does not change CO2 within the region once these come earlier drops to 0 (docs/backcast.md)."}
     file: results/backcast_effort.json
+# heat-health submodel of the SD model (optional there, on here); follows the climate member (decision K28)
+heat_health: SOUTH_WESTPHALIA_HEAT_HEALTH
 # response band: envelope of the own ABM light effects and those of Tallinn and Naples; band-end factors relative
 # to the central calibration (decisions K19, K27; scripts/response_band.py)
 response_bands: [weak, strong]
