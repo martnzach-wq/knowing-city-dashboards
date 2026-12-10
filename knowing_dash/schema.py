@@ -187,6 +187,8 @@ class ExternalSeriesDef(_Model):
     label: Text
     help: Text = Field(default_factory=dict)
     dash: str = "dot"
+    symbol: str = "square-open"  # marker symbol
+    hidden: bool = False  # True: listed in the legend, shown after a click on it
 
 
 class RangeFigureDef(_Model):

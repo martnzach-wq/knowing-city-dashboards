@@ -425,3 +425,19 @@ context_figures:
 references:
   bau: {label: {en: "BAU (MAED-City reference)"}, pi: 0.0}
 data_gaps: data/data_gap_register.csv
+# IESopt weather years 2050 on the electricity demand chart, hidden until clicked in the legend (decision K35)
+external_series:
+  - quantity: electricity_demand_twh
+    file: data/iesopt_weather_electricity.csv
+    column: ny_2050
+    label: {en: "IESopt Normal Year 2050 (NY)"}
+    help: {en: "Core electricity demand of the IESopt 2050 system with the Normal Year weather (outputs/iesopt_2050_range.csv of the SD model; IESopt, Zenodo 10.5281/zenodo.17608699) [T]. IESopt counts the core demand only, so its level differs slightly from this model's electricity demand."}
+    symbol: circle-open
+    hidden: true
+  - quantity: electricity_demand_twh
+    file: data/iesopt_weather_electricity.csv
+    column: hw_2050
+    label: {en: "IESopt Heatwave Year 2050 (HW)"}
+    help: {en: "Core electricity demand of the IESopt 2050 system with the Heatwave Year weather (outputs/iesopt_2050_range.csv of the SD model; IESopt, Zenodo 10.5281/zenodo.17608699) [T]. Compare it with the Normal Year point: the difference is the weather-year effect."}
+    symbol: circle
+    hidden: true

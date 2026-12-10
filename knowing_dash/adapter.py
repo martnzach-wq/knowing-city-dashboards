@@ -216,7 +216,9 @@ class SDAdapter(StrategyAdapter):
 
         table = figures.read_table(spec, self.root, self.sd_model).dropna(subset=[spec.column])
         values = tuple((int(y), float(v)) for y, v in zip(table["year"], table[spec.column], strict=True))
-        return ExternalSeries(spec.quantity, dict(spec.label), values, dict(spec.help), spec.dash)
+        return ExternalSeries(
+            spec.quantity, dict(spec.label), values, dict(spec.help), spec.dash, spec.symbol, spec.hidden
+        )
 
     def _context_figure(self, spec) -> ContextFigure:
         from knowing_dash import figures
