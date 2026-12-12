@@ -223,10 +223,27 @@ pathways:
     label: {en: "Hot-day minimum temperature: urban effect"}
     unit: {en: K against 2019}
     help: {en: "City-average change of the hot-day minimum temperature (night) from de-sealing against 2019, under the same weather (microclimate submodel fitted to the PALM-4U run of D3.4; climate warming not included). The day maximum shows no effect in the run beyond turbulent noise."}
+  # ---- climate hazards of the chosen climate member (ISIMIP3b, 21-year means; decision K42) ----
+  - quantity: summer_days
+    label: {en: Summer days}
+    unit: {en: days per year}
+    help: {en: "Days with a maximum temperature of 25 °C or more, mean over 21 years around each year (ISIMIP3b, bias-adjusted, 0.5° grid cell of Granollers; no urban heat island): about 86 around 2019."}
+  - quantity: hot_days
+    label: {en: Hot days}
+    unit: {en: days per year}
+    help: {en: "Days with a maximum temperature of 30 °C or more (ISIMIP3b, as summer days): about 17 around 2019, 31 (SSP1-2.6) to 42 (SSP5-8.5) around 2050, mean of five climate models."}
+  - quantity: tropical_nights
+    label: {en: Tropical nights}
+    unit: {en: nights per year}
+    help: {en: "Nights with a minimum temperature of 20 °C or more (ISIMIP3b, as summer days): about 18 around 2019, 33 (SSP1-2.6) to 48 (SSP5-8.5) around 2050."}
+  - quantity: heavy_rain_1day
+    label: {en: Heaviest daily rain of the year}
+    unit: {en: mm}
+    help: {en: "Annual maximum 1-day precipitation (ISIMIP3b, as summer days), about 50 mm; it changes little up to 2050 in the climate models. Context only: the flood risk follows the design storms of D3.4b."}
   - quantity: flood_ead_million_eur
     label: {en: Expected annual flood damage}
     unit: {en: million EUR per year}
-    help: {en: "Direct damage to buildings and contents from pluvial flooding in the Congost model domain (InfoWorks ICM, D3.4b), averaged over the 10-, 100- and 500-year storms by their probability; 2026 prices, no growth of the exposed assets. The climate moves linearly from today's storms (centre 2010) to SSP5-8.5 storms of the 2080s: 1.9 million EUR per year today, 7.5 in the 2080s without the measure."}
+    help: {en: "Direct damage to buildings and contents from pluvial flooding in the Congost model domain (InfoWorks ICM, D3.4b), averaged over the 10-, 100- and 500-year storms by their probability; 2026 prices, no growth of the exposed assets. The climate moves linearly from today's storms (centre 2010) to the storms of the 2080s of the chosen emission path (D3.4b runs SSP1-2.6 and SSP5-8.5; SSP3-7.0 as their mix by warming): 1.9 million EUR per year today, 1.2 (SSP1-2.6) or 7.5 (SSP5-8.5) in the 2080s without the measure. The SSP1-2.6 storms of D3.4b are longer and flatter than today's and give less damage."}
   - quantity: flood_damage_million_eur
     label: {en: Damage of the 100-year storm}
     unit: {en: million EUR}
@@ -291,6 +308,10 @@ tags:
   final_energy_sectors: {theme: energy, sector: all}
   electricity_demand_twh: {theme: energy, sector: [supply, buildings]}
   hot_day_tmin_change: {theme: adaptation, sector: buildings}
+  summer_days: {theme: adaptation, sector: all}
+  hot_days: {theme: adaptation, sector: all}
+  tropical_nights: {theme: adaptation, sector: all}
+  heavy_rain_1day: {theme: adaptation, sector: water}
   flood_ead_million_eur: {theme: adaptation, sector: water}
   flood_damage_million_eur: {theme: adaptation, sector: water}
   flood_area_km2: {theme: adaptation, sector: water}
@@ -319,3 +340,18 @@ data_gaps: data/data_gap_register.csv
 microclimate: GRANOLLERS_MICROCLIMATE
 # flooding submodel in risk-table mode from the Congost InfoWorks ICM runs of D3.4b (decision K41)
 flooding: GRANOLLERS_FLOODING
+# climate driver (ISIMIP3b at 41.61 N, 2.29 E; knowing_dash.climate, cities/granollers/climate.yaml); the member's
+# emission path sets the future storms of the Congost flood risk (decision K42). Degree days are not coupled:
+# Granollers has no MAED-City degree-day reference.
+climate:
+  driver: data/climate_driver.csv
+  label: {en: "Climate scenario (climate model, emission path)"}
+  help: {en: "The climate in which the strategy is tested. 'as D3.4b' keeps the SSP5-8.5 storms of the Congost flood runs. The other choices take hot days, tropical nights and heavy rain from one of five global climate models (ISIMIP3b, bias-adjusted, at the city) under one of three emission paths: SSP1-2.6 low, SSP3-7.0 high, SSP5-8.5 very high emissions; the emission path also sets the future storms of the flood risk (SSP3-7.0 as a mix of the SSP1-2.6 and SSP5-8.5 runs by warming, 0.31 / 0.69 [A]). The levers do not change the climate. Tick 'Climate band' to see the range over all 15 combinations."}
+  reference_label: {en: "as D3.4b (SSP5-8.5 storms)"}
+  indicator_member: mpi-esm1-2-hr/ssp585
+  # AR6 warming 2081-2100: SSP1-2.6 1.8 K, SSP3-7.0 3.6 K, SSP5-8.5 4.4 K -> SSP3-7.0 share of SSP5-8.5 0.69 [L]/[A]
+  flood_risk:
+    ssp126: b
+    ssp370: {b: 0.31, a: 0.69}
+    ssp585: a
+  indicators: {summer_days: summer_days, hot_days: hot_days, tropical_nights: tropical_nights, heavy_rain_1day: rx1day}
