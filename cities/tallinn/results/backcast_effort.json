@@ -11,15 +11,15 @@
   "distance": 0.0,
   "car_passenger": 0.0,
   "ev": 1.25,
-  "freight": 0.7165,
+  "freight": 0.9939,
   "buildings_efficiency": 0.0,
   "heating_switch": 1.0,
   "industry_efficiency": 0.0,
   "industry_electrification": 1.0,
   "pv_size": 0.0,
   "pv_tempo": 0.0,
-  "district_heating_tempo": 1.2026,
-  "other_supply_tempo": 1.4668,
+  "district_heating_tempo": 1.2759,
+  "other_supply_tempo": 1.4757,
   "trees": 0.0,
   "unsealing": 0.0
  },
@@ -29,31 +29,31 @@
    "year": 2030,
    "target": -0.447,
    "model": -0.447,
-   "margin": -0.0
+   "margin": 0.0
   },
   {
    "quantity": "emissions_territorial_per_capita",
    "year": 2035,
    "target": -0.612,
-   "model": -0.63656,
-   "margin": 0.02456
+   "model": -0.64374,
+   "margin": 0.03174
   },
   {
    "quantity": "emissions_territorial_per_capita",
    "year": 2040,
    "target": -0.762,
-   "model": -0.762,
-   "margin": -0.0
+   "model": -0.76197,
+   "margin": -3e-05
   },
   {
    "quantity": "emissions_territorial_per_capita",
    "year": 2050,
    "target": -0.956,
-   "model": -0.96222,
-   "margin": 0.00622
+   "model": -0.97232,
+   "margin": 0.01632
   }
  ],
- "success": true,
- "message": "Optimization terminated successfully",
- "evaluations": 265
+ "success": false,
+ "message": "Iteration limit reached",
+ "evaluations": 1773
 }

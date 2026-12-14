@@ -14,29 +14,29 @@ estimated 2019 value) and the 70 % share of walking, cycling and PT in 2035 are 
 
 ## Results
 
-Recomputed with the SD model 1.0.0-rc1 (adjustment rate 0.5, K42).
+Recomputed with the SD model after 1.0.0-rc1 (adjustment rate 0.5, trips of the population change; K42, K43).
 
 | | Pathway (all m = 1) | Closest to the pathway | Least effort |
 |---|---|---|---|
-| CO2 per capita 2030 / 2035 / 2040 / 2050 against 2019 | −40.7 / −58.5 / −75.0 / −94.7 % | −44.7 / −64.1 / −76.2 / −96.1 % | −44.7 / −63.7 / −76.2 / −96.2 % |
+| CO2 per capita 2030 / 2035 / 2040 / 2050 against 2019 | −39.4 / −57.4 / −74.0 / −94.4 % | −44.7 / −64.8 / −76.2 / −97.0 % | −44.7 / −64.4 / −76.2 / −97.2 % |
 | hard targets met | 0 of 4 | 4 of 4 | 4 of 4 |
-| transport CO2 2030 | 249 kt | 242 kt | 224 kt |
-| walking, cycling and PT 2035 (target 70 %) | 67.9 % | 68.4 % | 71.7 % |
-| final energy 2050 | 6.89 TWh | 6.82 TWh | 8.61 TWh |
+| transport CO2 2030 | 256 kt | 244 kt | 228 kt |
+| walking, cycling and PT 2035 (target 70 %) | 67.8 % | 68.5 % | 71.6 % |
+| final energy 2050 | 6.93 TWh | 6.80 TWh | 8.62 TWh |
 
-**Closest to the pathway** (min sum (m − 1)²) moves few levers: district heat reaches its IESopt 2050 state in 2036
-instead of 2040 (m = 1.25), the zero-emission car share rises to about 88 % in 2050 (m = 1.10), the area toll is 7 %
-higher, freight, refurbishment and the other local supply 1–2 % higher; everything else stays within 1 % of the
-pathway. The binding years are 2030 and 2040; 2035 and 2050 keep a margin of 2.9 and 0.5 pp.
+**Closest to the pathway** (min sum (m − 1)²) moves few levers: district heat reaches its IESopt 2050 state in 2035
+instead of 2040 (m = 1.31), the zero-emission car share rises to about 96 % in 2050 (m = 1.20), the area toll is 10 %
+higher, freight, refurbishment, industrial efficiency and the other local supply 2–4 % higher; everything else stays within 1 % of the
+pathway. The binding years are 2030 and 2040; 2035 and 2050 keep a margin of 3.6 and 1.4 pp.
 
 **Least effort** (min sum m / hi) counts every lever alike, whatever its cost, because unit costs are not available
-for Tallinn yet. It reaches the CO2 targets with district heat by 2037 (m = 1.20), a fully electric car fleet by 2050, the
-area toll doubled, the other local supply faster (m = 1.47), the heating switch and industry electrification at
+for Tallinn yet. It reaches the CO2 targets with district heat by 2036 (m = 1.28), a fully electric car fleet by 2050, the
+area toll doubled, the other local supply faster (m = 1.48), the heating switch and industry electrification at
 their pathway level, and drops refurbishment, efficiency, PV, the pull measures for PT and cycling, and the
-adaptation levers. Final energy then stays 25 % higher in 2050; the solution shows which levers carry the CO2
-targets, not a recommended strategy.
+adaptation levers. Final energy then stays 24 % higher in 2050; the solution shows which levers carry the CO2
+targets, not a recommended strategy. Its solver stopped at the iteration limit with every target met.
 
-The district-heat transition decides the 2030 and 2040 targets: both solutions bring it forward to 2036–2037.
+The district-heat transition decides the 2030 and 2040 targets: both solutions bring it forward to 2035–2036.
 
 ## Open points
 

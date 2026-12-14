@@ -9,14 +9,14 @@ them (decision K30).
 
 | Target | Model quantity | Target | BAU | Pathway | Status (pathway) |
 |---|---|---|---|---|---|
-| PAESC 2030: CO2 −43.7 % against 2005 | `emissions_total`, change against 2019 | −30.8 % | +2.1 % | −24.8 % | missed by 6.0 pp |
-| Climate neutrality 2050 (residual of the pathway) | `emissions_total` | 198 kt | 2,350 kt | 198 kt | met |
+| PAESC 2030: CO2 −43.7 % against 2005 | `emissions_total`, change against 2019 | −30.8 % | +1.6 % | −25.0 % | missed by 5.8 pp |
+| Climate neutrality 2050 (residual of the pathway) | `emissions_total` | 195 kt | 2,324 kt | 195 kt | met |
 
 **Baseline.** The PAESC inventory is 2,913 kt CO2 in 2005 and 2,369 kt in 2019. The 2030 target (−43.7 % against
 2005, PAESC Tabella 56) is therefore −30.8 % against 2019 (0.563 × 2,913 / 2,369 = 0.692). It applies to the model's
 total CO2 of 2,433 kt in 2019 (register NG1).
 
-**Climate neutrality 2050.** It is read as the residual of the model sectors under the KNOWING pathway in 2050: 198
+**Climate neutrality 2050.** It is read as the residual of the model sectors under the KNOWING pathway in 2050: 195
 kt, almost all of it transport fuels (register NG2).
 
 **EU Mission.** Naples is not one of the EU climate-neutral and smart cities; the PAESC is the only city target.
@@ -25,8 +25,8 @@ kt, almost all of it transport fuels (register NG2).
 
 | Solution | Levers away from 1 | 2030 | 2050 |
 |---|---|---|---|
-| Closest to the pathway | gas and oil plants retired earlier (tempo 1.33), fleet transformation tempo 1.19 and size 1.11, small moves of PV, wind, refurbishment and pricing (1.01-1.05) | −30.8 % | 173 kt |
-| Least effort | gas and oil plants tempo 2.0 (upper bound), fleet size 1.15 (upper bound) and tempo 1.09, industrial switch 0.96; heating and freight switch at 1; all other levers 0 | −30.8 % | 198.1 kt (0.09 kt above the target) |
+| Closest to the pathway | gas and oil plants retired earlier (tempo 1.31), fleet transformation tempo 1.17 and size 1.10, small moves of PV, wind, refurbishment and pricing (1.01-1.05) | −30.8 % | 174 kt |
+| Least effort | gas and oil plants tempo 1.98, fleet size 1.15 (upper bound) and tempo 1.06, industrial switch 0.98, heating switch tempo 1.02; heating and freight switch at 1; all other levers 0 | −30.8 % | 195.05 kt (0.05 kt above the target; solver at its iteration limit) |
 
 The gap to the PAESC 2030 target lies mainly in power supply: the gas CHP plants (628 MW) and the oil plants run until
 the IESopt path retires them, and an earlier retirement closes most of the 6 pp. The flood measures have no CO2
@@ -100,13 +100,13 @@ Tallinn only). The band-end factors are the central factors x (end effect / own 
 | Car occupancy incentives | −0.11 % | −2.20 % | −2.20 % |
 
 Naples' own effects are already the strongest for five measures, so the band reaches mostly towards weaker
-reactions. At the pathway (every m = 1) the car trip share in 2040 is 26.9 / 22.5 / 16.2 % (weak / central /
-strong), and CO2 in 2050 213.2 / 197.7 / 182.5 kt. The cycling factor is 3.96 at the central and the strong end
+reactions. At the pathway (every m = 1) the car trip share in 2040 is 26.9 / 22.4 / 16.1 % (weak / central /
+strong), and CO2 in 2050 209.4 / 194.9 / 180.5 kt. The cycling factor is 3.96 at the central and the strong end
 (joint refit with the adjustment rate 0.5; before at its bound of 100, NG4). The reference is unchanged.
 
 ## Other discrepancies
 
 | Item | Finding | Register |
 |---|---|---|
-| Pathway and PAESC 2030 | The KNOWING pathway reduces total CO2 by 24.8 % by 2030 against 2019, 6 pp short of the PAESC target. The PAESC inventory already fell by 9.2 % from 2019 to 2022 (2,151 kt). | NG1 |
+| Pathway and PAESC 2030 | The KNOWING pathway reduces total CO2 by 25.0 % by 2030 against 2019, 5.8 pp short of the PAESC target. The PAESC inventory already fell by 9.2 % from 2019 to 2022 (2,151 kt). | NG1 |
 | Cycling lever | Its calibration factor sits at the upper bound 100 of the joint fit on the ABM light export. | NG4 |

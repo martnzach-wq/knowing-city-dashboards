@@ -231,7 +231,7 @@ pathways:
   - quantity: emissions_total
     label: {en: "CO2 emissions, total"}
     unit: {en: kt CO2}
-    help: {en: "Fuel combustion, local power plants and the electricity balance with the grid (Naples exported electricity in 2019). Hard targets: PAESC -43.7 % by 2030 against 2005, scaled to 2019 (-30.8 %); climate neutrality 2050 as the residual of the KNOWING pathway (198 kt)."}
+    help: {en: "Fuel combustion, local power plants and the electricity balance with the grid (Naples exported electricity in 2019). Hard targets: PAESC -43.7 % by 2030 against 2005, scaled to 2019 (-30.8 %); climate neutrality 2050 as the residual of the KNOWING pathway (195 kt)."}
   - quantity: emissions_total_per_capita
     label: {en: "CO2 emissions per inhabitant"}
     unit: {en: t CO2 per inhabitant}
@@ -373,11 +373,11 @@ presets:
     help: {en: "Every lever at its pathway level (D3.4)."}
   deviation:
     label: {en: "Backcast: closest to the pathway"}
-    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the PAESC targets: mainly an earlier retirement of the gas and oil plants (tempo 1.33) and a faster and larger fleet transformation (tempo 1.19, size 1.11); python -m knowing_dash.backcast cities/naples/dashboard.yaml deviation."}
+    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the PAESC targets: mainly an earlier retirement of the gas and oil plants (tempo 1.31) and a faster and larger fleet transformation (tempo 1.17, size 1.10); python -m knowing_dash.backcast cities/naples/dashboard.yaml deviation."}
     file: results/backcast_deviation.json
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The gas and oil plants retire twice as fast, the fleet transformation goes to its upper bound, and the fuel switch of buildings and industry stays; every other lever drops to 0. Misses 198 kt in 2050 by 0.09 kt with the gas and oil plants and the fleet size at their bounds."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The gas and oil plants retire almost twice as fast (tempo 1.98), the fleet size goes to its upper bound, and the fuel switch of buildings and industry stays; every other lever drops to 0. Misses 195 kt in 2050 by 0.05 kt (shortfall 0.1 kt); the solver stops at its iteration limit."}
     file: results/backcast_effort.json
     shortfall: 0.1
 # flooding submodel of the SD model (optional there, on here; decision K30)
