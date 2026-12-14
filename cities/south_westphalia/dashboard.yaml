@@ -367,7 +367,7 @@ stacks:
     - {quantity: space_heating_households_solar, label: {en: "Solar thermal"}, unit: {en: GWh}}
 lines:
   land_sink:
-    - {quantity: lulucf_sink_baseline, label: {en: forests without measures}, unit: {en: kt CO2 per year}}
+    - {quantity: lulucf_sink_baseline, label: {en: forest sink without measures (CLUMondo baseline)}, unit: {en: kt CO2 per year}}
     - {quantity: lulucf_sink_afforestation, label: {en: afforestation}, unit: {en: kt CO2 per year}}
     - {quantity: lulucf_sink_backlanes, label: {en: reforested backlanes}, unit: {en: kt CO2 per year}}
     - {quantity: lulucf_sink_mixed_forest, label: {en: mixed forest}, unit: {en: kt CO2 per year}}
@@ -380,13 +380,13 @@ help:
   heat_deaths_by_age: {en: "Heat-related deaths by age group; most fall in the group 75+."}
   pathway: {en: "The KNOWING pathway of D3.5: every lever at its pathway level (m = 1)."}
   emissions: {en: "CO2 emissions by sector in the milestone years: the region's own sectors (local power and district heat among them) and imported electricity on top."}
-  land_sink: {en: "Land-use sink by measure (CLUMondo): forests without measures, the gain of each measure, and the land carbon lost to new wind turbines (negative)."}
+  land_sink: {en: "CO2 removal by the land (CLUMondo), kt CO2 per year; positive = removal. The forest sink without measures is the sink of the CLUMondo baseline run and the same in every scenario. Each measure is its difference to the baseline run, scaled by its implementation level; below zero the land removes less than without the measure. Afforestation stays below the baseline in the years in which land is converted (gradual run: every year until 2050): converting cropland and pasture costs carbon in all pools, the soil included, and the young stands sequester little in their build-up phase (D3.5, sections 5.2.3 and 5.2.4). Only cropland and pasture are converted; no existing forest is cleared. New wind turbines in forests cost land carbon: the cleared area in the construction year and forest-edge losses over the turbine life."}
   modal_split_all: {en: "All trips in the ABM light area: residents and commuters together."}
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
-  power_mix: {en: "Local electricity generation by source (bars) and the net import (line: demand minus local generation; below zero an export), GWh per year."}
-  district_heat_mix: {en: "District-heat generation by source, GWh per year."}
-  space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year."}
+  power_mix: {en: "Local electricity generation by source (bars) and the net import (line), GWh per year. The net import is an annual balance: the electricity demand of all uses (final energy, and the heat pumps and electric boilers of district heating and the electrolysers where present) minus the local generation; below zero it is a net export. Imports in hours of low and exports in hours of high local generation net out over the year and are not shown. The IESopt weather-year panel shows the imports and exports of the 2050 system hour by hour. IESopt gives for the Normal Year 2050 imports of 4,202 GWh and exports of 4,423 GWh, a net export of 221 GWh; in the KNOWING pathway this model imports 516 GWh net in 2050, mainly because its electricity demand of the final energy (MAED-City, 17,482 GWh) is higher than the IESopt core demand (16,888 GWh)."}
+  district_heat_mix: {en: "District-heat generation by source, GWh per year. It covers the district-heat demand of all sectors (households, services, industry); the part 'District heat' of the household space-heating chart is one share of it. Heat pumps and electric boilers here are plants of the district-heating network, not heating in the buildings."}
+  space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year. 'District heat' is the heat the households take from the network; its generation by source is in the district-heat chart, which also serves services and industry; 'Electricity' is heat pumps and direct electric heating in the buildings."}
   iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: the Normal Year 2050 (NY, the values of the supply tables and of this model) and the Heatwave Year 2050 (HW). Most of the difference falls outside June to August, so the difference describes the whole weather year of the 2050 system, mainly winter and spring, more than the summer heat wave itself. Values as IESopt reports them, not results of this model."}
 facets:
   - key: theme
