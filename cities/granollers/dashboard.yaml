@@ -18,6 +18,8 @@ sectors:
   modal_split_all: {en: "Modal split, all trips"}
   modal_split_km: {en: "Modal split, all passenger-km"}
   final_energy_sectors: {en: Final energy by sector}
+  power_mix: {en: "Electricity: local generation and net import"}
+  space_heating_mix: {en: "Space heating of households by carrier"}
 levers:
   # ---- mobility (pathway figure, SUMP Granollers) ----
   - key: capacity
@@ -193,7 +195,7 @@ pathways:
   - quantity: emissions_total
     label: {en: "CO2 emissions, total"}
     unit: {en: kt CO2}
-    help: {en: "Fuel combustion, the local gas CHP and the electricity imported from the grid. Hard targets: PAESC -40 % by 2030 against 2019; net zero 2050 as the residual of the KNOWING pathway (33.2 kt)."}
+    help: {en: "Fuel combustion, the local gas CHP and the electricity imported from the grid. Hard targets: PAESC -40 % by 2030 against 2019; net zero 2050 as the residual of the KNOWING pathway (33.0 kt)."}
   - quantity: emissions_direct
     label: {en: "Direct CO2"}
     unit: {en: kt CO2}
@@ -223,7 +225,7 @@ pathways:
     label: {en: "Hot-day minimum temperature: urban effect"}
     unit: {en: K against 2019}
     help: {en: "City-average change of the hot-day minimum temperature (night) from de-sealing against 2019, under the same weather (microclimate submodel fitted to the PALM-4U run of D3.4; climate warming not included). The day maximum shows no effect in the run beyond turbulent noise."}
-  # ---- climate hazards of the chosen climate member (ISIMIP3b, 21-year means; decision K42) ----
+  # ---- climate hazards of the chosen climate member (ISIMIP3b, 21-year means; decision K47) ----
   - quantity: summer_days
     label: {en: Summer days}
     unit: {en: days per year}
@@ -280,12 +282,24 @@ stacks:
     - {quantity: final_energy_services, label: {en: Services}, unit: {en: GWh}}
     - {quantity: final_energy_industry, label: {en: Industry}, unit: {en: GWh}}
     - {quantity: final_energy_transport, label: {en: Transport}, unit: {en: GWh}}
+  power_mix:
+    - {quantity: power_supply_pv, label: {en: "PV"}, unit: {en: GWh}}
+    - {quantity: power_supply_fossil, label: {en: "Fossil plants"}, unit: {en: GWh}}
+    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, overlay: true}
+  space_heating_mix:
+    - {quantity: space_heating_households_fossil, label: {en: "Fossil fuels"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_district_heat, label: {en: "District heat"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_electricity, label: {en: "Electricity"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_biomass, label: {en: "Biomass"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_solar, label: {en: "Solar thermal"}, unit: {en: GWh}}
 help:
   pathway: {en: "The KNOWING pathway of Granollers: every lever at the level of the pathway figure (m = 1)."}
   emissions: {en: "CO2 emissions by sector in the milestone years."}
   modal_split_all: {en: "All trips of residents and commuters."}
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
+  power_mix: {en: "Local electricity generation by source (bars) and the net import (line: demand minus local generation; below zero an export), GWh per year."}
+  space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year."}
 facets:
   - key: theme
     label: {en: Theme}
@@ -306,6 +320,8 @@ tags:
   modal_split_km: {theme: mobility, sector: transport}
   final_energy: {theme: energy, sector: all}
   final_energy_sectors: {theme: energy, sector: all}
+  power_mix: {theme: energy, sector: supply}
+  space_heating_mix: {theme: energy, sector: buildings}
   electricity_demand_twh: {theme: energy, sector: [supply, buildings]}
   hot_day_tmin_change: {theme: adaptation, sector: buildings}
   summer_days: {theme: adaptation, sector: all}
@@ -326,7 +342,7 @@ presets:
     file: results/backcast_deviation.json
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The fleet transformation goes to its upper bound and faster (tempo 1.31), the industrial fuel switch runs faster (tempo 1.37), heat pumps and the gas CHP retirement stay; the mobility, efficiency and PV levers drop to 0. Reaches 33.2 kt in 2050 to within 0.02 kt."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The fleet transformation goes to its upper bound and faster (tempo 1.32), the industrial fuel switch runs faster (tempo 1.36), freight 0.95, heat pumps stay and the gas CHP retirement runs slightly slower (0.95); the mobility, efficiency, PV, de-sealing and flood levers drop to 0. Reaches 33.0 kt in 2050 to within 0.01 kt."}
     file: results/backcast_effort.json
     shortfall: 0.05
 # response band: similarity-weighted transfer from Tallinn and Naples (South Westphalia weight 0), measure-specific
@@ -341,7 +357,7 @@ microclimate: GRANOLLERS_MICROCLIMATE
 # flooding submodel in risk-table mode from the Congost InfoWorks ICM runs of D3.4b (decision K41)
 flooding: GRANOLLERS_FLOODING
 # climate driver (ISIMIP3b at 41.61 N, 2.29 E; knowing_dash.climate, cities/granollers/climate.yaml); the member's
-# emission path sets the future storms of the Congost flood risk (decision K42). Degree days are not coupled:
+# emission path sets the future storms of the Congost flood risk (decision K47). Degree days are not coupled:
 # Granollers has no MAED-City degree-day reference.
 climate:
   driver: data/climate_driver.csv

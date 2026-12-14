@@ -13,13 +13,13 @@ they cannot separate the pathway from BAU. The dashboard therefore uses targets 
 
 | Target | Model quantity | Target | BAU | Pathway | Status (pathway) |
 |---|---|---|---|---|---|
-| KNOWING pathway KPI 2030 (D3.3 Table 6: 2.06 → 1.14 t per capita) | `emissions_territorial_per_capita`, change against 2019 | −44.7 % | −5.2 % | −40.9 % | missed by 3.8 pp |
-| … 2035 (0.80 t) | | −61.2 % | −7.0 % | −58.7 % | missed by 2.5 pp |
-| … 2040 (0.49 t) | | −76.2 % | −8.7 % | −75.1 % | missed by 1.1 pp |
-| … 2050 (0.09 t; residual under climate neutrality, K18) | | −95.6 % | −11.7 % | −94.8 % | missed by 0.8 pp |
-| transport 2025, SECAP 550 kt against an estimated 767 kt in 2019 | `emissions_transport`, change against 2019 | −28.3 % | −1.3 % | −13.0 % | missed |
-| transport 2030, SECAP 390 kt | | −49.2 % | −2.7 % | −31.5 % | missed |
-| 70 % of trips by PT, foot or bicycle in 2035 | `trip_share_sustainable` | 70 % | 57.5 % | 68.3 % | missed by 1.7 pp |
+| KNOWING pathway KPI 2030 (D3.3 Table 6: 2.06 → 1.14 t per capita) | `emissions_territorial_per_capita`, change against 2019 | −44.7 % | −3.6 % | −39.4 % | missed by 5.3 pp |
+| … 2035 (0.80 t) | | −61.2 % | −5.2 % | −57.4 % | missed by 3.8 pp |
+| … 2040 (0.49 t) | | −76.2 % | −6.5 % | −74.0 % | missed by 2.2 pp |
+| … 2050 (0.09 t; residual under climate neutrality, K18) | | −95.6 % | −8.6 % | −94.4 % | missed by 1.2 pp |
+| transport 2025, SECAP 550 kt against an estimated 767 kt in 2019 | `emissions_transport`, change against 2019 | −28.3 % | +0.2 % | −10.9 % | missed |
+| transport 2030, SECAP 390 kt | | −49.2 % | 0.0 % | −28.9 % | missed |
+| 70 % of trips by PT, foot or bicycle in 2035 | `trip_share_sustainable` | 70 % | 57.5 % | 67.8 % | missed by 2.2 pp |
 
 The SECAP transport value for 2019 is estimated [A]: BAU transport about 850 kt in 2030 (28 % of 3,029 kt), +25 %
 against 2007 (about 680 kt), linear between 2007 and 2030 gives 767 kt in 2019 (register TG3).
@@ -28,15 +28,15 @@ against 2007 (about 680 kt), linear between 2007 and 2030 gives 767 kt in 2019 (
 
 | Target (D3.3 Table 4) | Model quantity | BAU 2030 | Pathway 2030 | Status | Discrepancy |
 |---|---|---|---|---|---|
-| total below 2.36 Mt CO2eq in 2030 (SECAP) | `emissions_total` (CO2, with imported electricity) | 1,416 kt | 1,165 kt | context: met under BAU | the emissions of imported electricity fall from 1,707 kt (2019) to 513 kt (2030) with the Estonian grid (oil shale phase-out); the pathway imports more electricity (603 kt) because it electrifies. TG1 |
+| total below 2.36 Mt CO2eq in 2030 (SECAP) | `emissions_total` (CO2, with imported electricity) | 1,424 kt | 1,176 kt | context: met under BAU | the emissions of imported electricity fall from 1,686 kt (2019) to 506 kt (2030) with the Estonian grid (oil shale phase-out); the pathway imports more electricity (599 kt) because it electrifies. TG1 |
 | CO2 −40 % by 2030 against 2007 | – | – | – | not represented | 2007 emissions are not in D3.3. TG1 |
-| climate neutrality 2050 (~ −80 % GHG against 1990) | `emissions_territorial`, change against 2019 | +6 % (2050) | −94 % (2050) | residual = KPI 2050 (K18) | "neutral" and "−80 %" disagree; the residual of the model sectors is the CO2 per capita of the KNOWING pathway in 2050 (as Vienna R1). TG2 |
-| transport 550 kt (2025), 390 kt (2030) | `emissions_transport` | 350 kt | 246 kt | as change against 2019 (above) | the model transport is 360 kt in 2019, the SECAP accounting about 767 kt; 390 kt is not −40 % of the 2007 value implied by 550 kt. TG3 |
-| 50 % (2025) and 70 % (2035) by PT, foot or bicycle | `trip_share_sustainable` | 57 % (2025) | 61 % (2025), 68 % (2035) | 2025 context (met in 2019), 2035 target | target for residents of the Tallinn region, model for the city's residents. TG4 |
+| climate neutrality 2050 (~ −80 % GHG against 1990) | `emissions_territorial`, change against 2019 | +9 % (2050) | −93 % (2050) | residual = KPI 2050 (K18) | "neutral" and "−80 %" disagree; the residual of the model sectors is the CO2 per capita of the KNOWING pathway in 2050 (as Vienna R1). TG2 |
+| transport 550 kt (2025), 390 kt (2030) | `emissions_transport` | 360 kt | 256 kt | as change against 2019 (above) | the model transport is 360 kt in 2019, the SECAP accounting about 767 kt; 390 kt is not −40 % of the 2007 value implied by 550 kt. TG3 |
+| 50 % (2025) and 70 % (2035) by PT, foot or bicycle | `trip_share_sustainable` | 57 % (2025) | 60 % (2025), 68 % (2035) | 2025 context (met in 2019), 2035 target | target for residents of the Tallinn region, model for the city's residents. TG4 |
 | at least 90 % of district heat from biomass and waste by 2030 | – | – | – | not represented | the IESopt 2050 state replaces gas boilers by heat pumps and electric boilers, not by biomass; the pathway reaches that state by 2040 (decision K16), the 2030 target asks for a renewable share of 90 % ten years earlier. TG5 |
 | fossil-free public transport by 2035 | – | – | – | not represented | PT energy is not a separate model output |
 | hydrogen-powered city by 2050 | – | – | – | qualitative | |
-| efficiency ~29 %; final and fossil energy −87 % against BAU | `final_energy` | 8.36 TWh | 7.53 TWh | context | wording unclear (base, measure, year). TG6 |
+| efficiency ~29 %; final and fossil energy −87 % against BAU | `final_energy` | 8.40 TWh | 7.57 TWh | context | wording unclear (base, measure, year). TG6 |
 | national targets (Estonia −70 % by 2030, 42 % renewables, 32–33 TWh) | – | – | – | context | national scope |
 
 ## Internal inconsistencies of D3.3 Table 4
@@ -61,10 +61,10 @@ them for the MAED-City KPIs.
 |---|---|---|---|---|---|
 | CO2 per capita within the city, D3.3 (t) | 2.06 | 1.14 | 0.80 | 0.49 | 0.09 |
 | change against 2019, D3.3 | | −45 % | −61 % | −76 % | −96 % |
-| model pathway (t) | 2.11 | 1.25 | 0.87 | 0.52 | 0.11 |
-| change against 2019, model | | −41 % | −59 % | −75 % | −95 % |
+| model pathway (t) | 2.11 | 1.28 | 0.90 | 0.55 | 0.12 |
+| change against 2019, model | | −39 % | −57 % | −74 % | −94 % |
 | final energy per capita, D3.3 (MWh) | 18.17 | 16.55 | 15.84 | 15.10 | 13.49 |
-| model pathway (MWh) | 18.42 | 16.68 | 15.90 | 15.11 | 13.49 |
+| model pathway (MWh) | 18.42 | 16.77 | 16.00 | 15.22 | 13.58 |
 
 The final energy agrees within 1.5 %; transport, buildings and industry use the MAED-City rows and agree with them.
 The CO2 difference was in district heat (decision K16): the model counted the DH boilers by heat output and the
@@ -90,6 +90,14 @@ The per-capita level of 2019 differs by the population (model 427,000, MAED-City
 The register `cities/tallinn/data/data_gap_register.csv` lists each item with the question and possible informants.
 Most important: the SECAP 2030 baseline inventory of 2007 and its boundary (TG1), the accounting of transport
 emissions (TG3) and the residual emissions for 2050 (TG2).
+
+## Kinks of the imported-electricity emissions
+
+The emission factor of the Estonian grid is given at 2019 (0.78 kg/kWh), 2024 (0.42, reported), 2030 (0.20) and
+2050 (0.02) and interpolated linearly in between (SD model `grid_emission_factor`, desk-research anchors). The
+emissions of imported electricity in the reference therefore fall by 134 to 153 kt per year until 2024, by 73 to
+86 kt per year from 2024 to 2030 and by about 16 kt per year after 2030 (1,707 kt in 2019, 989 kt in 2024, 511 kt
+in 2030). The largest yearly change, 2023 to 2024, is the last year of the steepest segment, not a step.
 
 ## Microclimate against PALM-4U
 
@@ -147,10 +155,10 @@ people in Tallinn responded as in the other KNOWING cities"); the lever factors 
 
 | Pathway | weak | central | strong |
 |---|---|---|---|
-| walking, cycling and PT 2035 (target 70 %) | 61.7 % | 68.3 % | 72.9 % |
-| car share of trips 2035 | 38.3 % | 31.7 % | 27.1 % |
-| transport CO2 2030 | 274 kt | 246 kt | 223 kt |
-| CO2 per capita within the city 2030, against 2019 (target −44.7 %) | −38.0 % | −40.9 % | −43.4 % |
+| walking, cycling and PT 2035 (target 70 %) | 61.6 % | 67.8 % | 72.7 % |
+| car share of trips 2035 | 38.4 % | 32.2 % | 27.3 % |
+| transport CO2 2030 | 282 kt | 256 kt | 230 kt |
+| CO2 per capita within the city 2030, against 2019 (target −44.7 %) | −36.7 % | −39.4 % | −42.1 % |
 
 The weak end comes mostly from Naples and South Westphalia, which respond less to the area toll, traffic calming and
 PT; the strong end from Naples' response to road pricing (−15.8 % car trips against −6.1 %) and parking. The regsim

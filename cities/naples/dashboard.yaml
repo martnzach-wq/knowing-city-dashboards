@@ -16,6 +16,9 @@ sectors:
   modal_split_all: {en: "Modal split, all trips"}
   modal_split_km: {en: "Modal split, all passenger-km"}
   final_energy_sectors: {en: Final energy by sector}
+  power_mix: {en: "Electricity: local generation and net import"}
+  district_heat_mix: {en: "District heat by source"}
+  space_heating_mix: {en: "Space heating of households by carrier"}
   flood_areas: {en: Flooded area by depth}
   iesopt_weather: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
 levers:
@@ -231,7 +234,7 @@ pathways:
   - quantity: emissions_total
     label: {en: "CO2 emissions, total"}
     unit: {en: kt CO2}
-    help: {en: "Fuel combustion, local power plants and the electricity balance with the grid (Naples exported electricity in 2019). Hard targets: PAESC -43.7 % by 2030 against 2005, scaled to 2019 (-30.8 %); climate neutrality 2050 as the residual of the KNOWING pathway (198 kt)."}
+    help: {en: "Fuel combustion, local power plants and the electricity balance with the grid (Naples exported electricity in 2019). Hard targets: PAESC -43.7 % by 2030 against 2005, scaled to 2019 (-30.8 %); climate neutrality 2050 as the residual of the KNOWING pathway (195 kt)."}
   - quantity: emissions_total_per_capita
     label: {en: "CO2 emissions per inhabitant"}
     unit: {en: t CO2 per inhabitant}
@@ -319,6 +322,21 @@ stacks:
     - {quantity: final_energy_services, label: {en: Services}, unit: {en: TWh}, scale: 0.001}
     - {quantity: final_energy_industry, label: {en: Industry}, unit: {en: TWh}, scale: 0.001}
     - {quantity: final_energy_transport, label: {en: Transport}, unit: {en: TWh}, scale: 0.001}
+  power_mix:
+    - {quantity: power_supply_pv, label: {en: "PV"}, unit: {en: GWh}}
+    - {quantity: power_supply_wind, label: {en: "Wind"}, unit: {en: GWh}}
+    - {quantity: power_supply_fossil, label: {en: "Fossil plants"}, unit: {en: GWh}}
+    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, overlay: true}
+  district_heat_mix:
+    - {quantity: district_heat_supply_heat_pump, label: {en: "Heat pumps"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_electric_boiler, label: {en: "Electric boilers"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_other, label: {en: "Other (geothermal, biomethane CHP)"}, unit: {en: GWh}}
+  space_heating_mix:
+    - {quantity: space_heating_households_fossil, label: {en: "Fossil fuels"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_district_heat, label: {en: "District heat"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_electricity, label: {en: "Electricity"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_biomass, label: {en: "Biomass"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_solar, label: {en: "Solar thermal"}, unit: {en: GWh}}
 lines:
   flood_areas:
     - {quantity: flood_area_km2, label: {en: "deeper than 5 cm"}, unit: {en: km²}}
@@ -329,6 +347,9 @@ help:
   modal_split_all: {en: "All trips in the ABM light area: residents and commuters together."}
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
+  power_mix: {en: "Local electricity generation by source (bars) and the net import (line: demand minus local generation; below zero an export), GWh per year."}
+  district_heat_mix: {en: "District-heat generation by source, GWh per year."}
+  space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year."}
   flood_areas: {en: "Flooded area of the municipality in the design event by water depth (SFINCS scale of D3.4)."}
   iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: the Normal Year 2050 (NY, the values of the supply tables and of this model) and the Heatwave Year 2050 (HW). Values as IESopt reports them, not results of this model."}
 facets:
@@ -356,6 +377,9 @@ tags:
   modal_split_km: {theme: mobility, goal: mitigation, sector: transport}
   final_energy: {theme: energy, goal: mitigation, sector: all}
   final_energy_sectors: {theme: energy, goal: mitigation, sector: all}
+  power_mix: {theme: energy, goal: mitigation, sector: supply}
+  district_heat_mix: {theme: energy, goal: mitigation, sector: supply}
+  space_heating_mix: {theme: energy, goal: mitigation, sector: buildings}
   electricity_demand_twh: {theme: energy, goal: mitigation, sector: [supply, buildings]}
   iesopt_weather: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: supply}
   cooling_electricity_gwh: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}
@@ -373,13 +397,13 @@ presets:
     help: {en: "Every lever at its pathway level (D3.4)."}
   deviation:
     label: {en: "Backcast: closest to the pathway"}
-    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the PAESC targets: mainly an earlier retirement of the gas and oil plants (tempo 1.32) and a faster and larger fleet transformation (tempo 1.18, size 1.11); python -m knowing_dash.backcast cities/naples/dashboard.yaml deviation."}
+    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the PAESC targets: mainly an earlier retirement of the gas and oil plants (tempo 1.31) and a faster and larger fleet transformation (tempo 1.17, size 1.10); python -m knowing_dash.backcast cities/naples/dashboard.yaml deviation."}
     file: results/backcast_deviation.json
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The gas and oil plants retire twice as fast, the fleet transformation goes to its upper bound, and the fuel switch of buildings and industry stays; every other lever drops to 0. Reaches 198 kt in 2050 to within 0.01 kt."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The gas and oil plants retire almost twice as fast (tempo 1.98), the fleet size goes to its upper bound, and the fuel switch of buildings and industry stays; every other lever drops to 0. Misses 195 kt in 2050 by 0.05 kt (shortfall 0.1 kt); the solver stops at its iteration limit."}
     file: results/backcast_effort.json
-    shortfall: 0.05
+    shortfall: 0.1
 # flooding submodel of the SD model (optional there, on here; decision K30)
 flooding: NAPLES_FLOODING
 # microclimate submodel from the PALM-4U greening run, unsealing follows the PAESC infiltration areas (decision K31)
