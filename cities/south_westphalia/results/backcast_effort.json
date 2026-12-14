@@ -41,8 +41,8 @@
    "quantity": "emissions_territorial",
    "year": 2040,
    "target": -0.812,
-   "model": -0.93251,
-   "margin": 0.12051
+   "model": -0.93252,
+   "margin": 0.12052
   },
   {
    "quantity": "emissions_territorial",

@@ -28,7 +28,7 @@ against 2007 (about 680 kt), linear between 2007 and 2030 gives 767 kt in 2019 (
 
 | Target (D3.3 Table 4) | Model quantity | BAU 2030 | Pathway 2030 | Status | Discrepancy |
 |---|---|---|---|---|---|
-| total below 2.36 Mt CO2eq in 2030 (SECAP) | `emissions_total` (CO2, with imported electricity) | 1,429 kt | 1,179 kt | context: met under BAU | the emissions of imported electricity fall from 1,707 kt (2019) to 511 kt (2030) with the Estonian grid (oil shale phase-out); the pathway imports more electricity (602 kt) because it electrifies. TG1 |
+| total below 2.36 Mt CO2eq in 2030 (SECAP) | `emissions_total` (CO2, with imported electricity) | 1,424 kt | 1,176 kt | context: met under BAU | the emissions of imported electricity fall from 1,686 kt (2019) to 506 kt (2030) with the Estonian grid (oil shale phase-out); the pathway imports more electricity (599 kt) because it electrifies. TG1 |
 | CO2 −40 % by 2030 against 2007 | – | – | – | not represented | 2007 emissions are not in D3.3. TG1 |
 | climate neutrality 2050 (~ −80 % GHG against 1990) | `emissions_territorial`, change against 2019 | +9 % (2050) | −93 % (2050) | residual = KPI 2050 (K18) | "neutral" and "−80 %" disagree; the residual of the model sectors is the CO2 per capita of the KNOWING pathway in 2050 (as Vienna R1). TG2 |
 | transport 550 kt (2025), 390 kt (2030) | `emissions_transport` | 360 kt | 256 kt | as change against 2019 (above) | the model transport is 360 kt in 2019, the SECAP accounting about 767 kt; 390 kt is not −40 % of the 2007 value implied by 550 kt. TG3 |
