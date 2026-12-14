@@ -317,7 +317,7 @@ stacks:
   district_heat_mix:
     - {quantity: district_heat_supply_biomass_chp, label: {en: "Biomass CHP"}, unit: {en: GWh}}
     - {quantity: district_heat_supply_waste_chp, label: {en: "Waste CHP"}, unit: {en: GWh}}
-    - {quantity: district_heat_supply_gas, label: {en: "Gas boilers and CHP"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_gas, label: {en: "Gas boilers"}, unit: {en: GWh}}
     - {quantity: district_heat_supply_oil, label: {en: "Oil"}, unit: {en: GWh}}
     - {quantity: district_heat_supply_heat_pump, label: {en: "Heat pumps"}, unit: {en: GWh}}
     - {quantity: district_heat_supply_electric_boiler, label: {en: "Electric boilers"}, unit: {en: GWh}}
