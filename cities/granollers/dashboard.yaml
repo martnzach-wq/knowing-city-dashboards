@@ -18,6 +18,8 @@ sectors:
   modal_split_all: {en: "Modal split, all trips"}
   modal_split_km: {en: "Modal split, all passenger-km"}
   final_energy_sectors: {en: Final energy by sector}
+  power_mix: {en: "Electricity: local generation and net import"}
+  space_heating_mix: {en: "Space heating of households by carrier"}
 levers:
   # ---- mobility (pathway figure, SUMP Granollers) ----
   - key: capacity
@@ -263,12 +265,24 @@ stacks:
     - {quantity: final_energy_services, label: {en: Services}, unit: {en: GWh}}
     - {quantity: final_energy_industry, label: {en: Industry}, unit: {en: GWh}}
     - {quantity: final_energy_transport, label: {en: Transport}, unit: {en: GWh}}
+  power_mix:
+    - {quantity: power_supply_pv, label: {en: "PV"}, unit: {en: GWh}}
+    - {quantity: power_supply_fossil, label: {en: "Fossil plants"}, unit: {en: GWh}}
+    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, overlay: true}
+  space_heating_mix:
+    - {quantity: space_heating_households_fossil, label: {en: "Fossil fuels"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_district_heat, label: {en: "District heat"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_electricity, label: {en: "Electricity"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_biomass, label: {en: "Biomass"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_solar, label: {en: "Solar thermal"}, unit: {en: GWh}}
 help:
   pathway: {en: "The KNOWING pathway of Granollers: every lever at the level of the pathway figure (m = 1)."}
   emissions: {en: "CO2 emissions by sector in the milestone years."}
   modal_split_all: {en: "All trips of residents and commuters."}
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
+  power_mix: {en: "Local electricity generation by source (bars) and the net import (line: demand minus local generation; below zero an export), GWh per year."}
+  space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year."}
 facets:
   - key: theme
     label: {en: Theme}
@@ -289,6 +303,8 @@ tags:
   modal_split_km: {theme: mobility, sector: transport}
   final_energy: {theme: energy, sector: all}
   final_energy_sectors: {theme: energy, sector: all}
+  power_mix: {theme: energy, sector: supply}
+  space_heating_mix: {theme: energy, sector: buildings}
   electricity_demand_twh: {theme: energy, sector: [supply, buildings]}
   hot_day_tmin_change: {theme: adaptation, sector: buildings}
   flood_ead_million_eur: {theme: adaptation, sector: water}

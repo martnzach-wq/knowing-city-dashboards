@@ -17,6 +17,9 @@ sectors:
   modal_split_all: {en: "Modal split, all trips"}
   modal_split_km: {en: "Modal split, all passenger-km"}
   final_energy_sectors: {en: Final energy by sector}
+  power_mix: {en: "Electricity: local generation and net import"}
+  district_heat_mix: {en: "District heat by source"}
+  space_heating_mix: {en: "Space heating of households by carrier"}
   iesopt_weather: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
   heat_deaths_by_age: {en: "Heat-related deaths by age group"}
 levers:
@@ -340,6 +343,27 @@ stacks:
     - {quantity: final_energy_services, label: {en: Services}, unit: {en: TWh}, scale: 0.001}
     - {quantity: final_energy_industry, label: {en: Industry}, unit: {en: TWh}, scale: 0.001}
     - {quantity: final_energy_transport, label: {en: Transport}, unit: {en: TWh}, scale: 0.001}
+  power_mix:
+    - {quantity: power_supply_pv, label: {en: "PV"}, unit: {en: GWh}}
+    - {quantity: power_supply_wind, label: {en: "Wind"}, unit: {en: GWh}}
+    - {quantity: power_supply_biomass_chp, label: {en: "Biomass CHP"}, unit: {en: GWh}}
+    - {quantity: power_supply_waste_chp, label: {en: "Waste CHP"}, unit: {en: GWh}}
+    - {quantity: power_supply_fossil, label: {en: "Fossil plants"}, unit: {en: GWh}}
+    - {quantity: power_supply_other, label: {en: "Other (hydro, biomethane CHP)"}, unit: {en: GWh}}
+    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, overlay: true}
+  district_heat_mix:
+    - {quantity: district_heat_supply_biomass_chp, label: {en: "Biomass CHP"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_waste_chp, label: {en: "Waste CHP"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_oil, label: {en: "Oil"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_heat_pump, label: {en: "Heat pumps"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_electric_boiler, label: {en: "Electric boilers"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_other, label: {en: "Other (geothermal, biomethane CHP)"}, unit: {en: GWh}}
+  space_heating_mix:
+    - {quantity: space_heating_households_fossil, label: {en: "Fossil fuels"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_district_heat, label: {en: "District heat"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_electricity, label: {en: "Electricity"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_biomass, label: {en: "Biomass"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_solar, label: {en: "Solar thermal"}, unit: {en: GWh}}
 lines:
   land_sink:
     - {quantity: lulucf_sink_baseline, label: {en: forests without measures}, unit: {en: kt CO2 per year}}
@@ -359,6 +383,9 @@ help:
   modal_split_all: {en: "All trips in the ABM light area: residents and commuters together."}
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
+  power_mix: {en: "Local electricity generation by source (bars) and the net import (line: demand minus local generation; below zero an export), GWh per year."}
+  district_heat_mix: {en: "District-heat generation by source, GWh per year."}
+  space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year."}
   iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: the Normal Year 2050 (NY, the values of the supply tables and of this model) and the Heatwave Year 2050 (HW). Most of the difference falls outside June to August, so the difference describes the whole weather year of the 2050 system, mainly winter and spring, more than the summer heat wave itself. Values as IESopt reports them, not results of this model."}
 facets:
   - key: theme
@@ -388,6 +415,9 @@ tags:
   modal_split_km: {theme: mobility, goal: mitigation, sector: transport}
   final_energy: {theme: energy, goal: mitigation, sector: all}
   final_energy_sectors: {theme: energy, goal: mitigation, sector: all}
+  power_mix: {theme: energy, goal: mitigation, sector: supply}
+  district_heat_mix: {theme: energy, goal: mitigation, sector: supply}
+  space_heating_mix: {theme: energy, goal: mitigation, sector: buildings}
   electricity_demand_twh: {theme: energy, goal: mitigation, sector: [supply, buildings]}
   iesopt_weather: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: supply}
   cooling_electricity_gwh: {theme: [energy, adaptation], goal: [mitigation, adaptation], sector: buildings}

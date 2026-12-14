@@ -18,6 +18,9 @@ sectors:
   modal_split: {en: "Modal split within Tallinn (residents' trips)"}
   modal_split_od: {en: "Modal split of commuters' trips"}
   final_energy_sectors: {en: Final energy by sector}
+  power_mix: {en: "Electricity: local generation and net import"}
+  district_heat_mix: {en: "District heat by source"}
+  space_heating_mix: {en: "Space heating of households by carrier"}
   iesopt_weather: {en: "Weather-year variability of the 2050 energy system (IESopt)"}
 levers:
   # ---- mobility (D3.3 Table 31, Fig. 77; ABM light measures, D24) ----
@@ -305,6 +308,24 @@ stacks:
     - {quantity: final_energy_services, label: {en: Services}, unit: {en: TWh}, scale: 0.001}
     - {quantity: final_energy_industry, label: {en: Industry}, unit: {en: TWh}, scale: 0.001}
     - {quantity: final_energy_transport, label: {en: Transport}, unit: {en: TWh}, scale: 0.001}
+  power_mix:
+    - {quantity: power_supply_pv, label: {en: "PV"}, unit: {en: GWh}}
+    - {quantity: power_supply_biomass_chp, label: {en: "Biomass CHP"}, unit: {en: GWh}}
+    - {quantity: power_supply_waste_chp, label: {en: "Waste CHP"}, unit: {en: GWh}}
+    - {quantity: power_supply_fossil, label: {en: "Fossil plants"}, unit: {en: GWh}}
+    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, overlay: true}
+  district_heat_mix:
+    - {quantity: district_heat_supply_biomass_chp, label: {en: "Biomass CHP"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_waste_chp, label: {en: "Waste CHP"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_gas, label: {en: "Gas boilers and CHP"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_oil, label: {en: "Oil"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_heat_pump, label: {en: "Heat pumps"}, unit: {en: GWh}}
+    - {quantity: district_heat_supply_electric_boiler, label: {en: "Electric boilers"}, unit: {en: GWh}}
+  space_heating_mix:
+    - {quantity: space_heating_households_fossil, label: {en: "Fossil fuels"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_district_heat, label: {en: "District heat"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_electricity, label: {en: "Electricity"}, unit: {en: GWh}}
+    - {quantity: space_heating_households_biomass, label: {en: "Biomass"}, unit: {en: GWh}}
 help:
   pathway: {en: "The KNOWING core pathway of D3.3 (Fig. 77, Tables 31-34): every lever at its pathway level (m = 1)."}
   emissions: {en: "CO2 emissions by sector in the milestone years: the city's own sectors (local power and district heat among them) and imported electricity on top; the sum is the total of the first chart."}
@@ -313,6 +334,9 @@ help:
   modal_split: {en: "Trips of the residents within Tallinn."}
   modal_split_od: {en: "Commuters' trips across the city boundary (car or PT; walking and cycling are not modelled for them)."}
   final_energy_sectors: {en: "Final energy demand by sector."}
+  power_mix: {en: "Local electricity generation by source (bars) and the net import (line: demand minus local generation; below zero an export), GWh per year."}
+  district_heat_mix: {en: "District-heat generation by source, GWh per year."}
+  space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year."}
   iesopt_weather: {en: "IESopt optimised the 2050 energy system of each demonstrator with two weather years: the Normal Year 2050 (NY, the values of the supply tables and of this model) and the Heatwave Year 2050 (HW). Values as IESopt reports them, not results of this model."}
 facets:
   - key: theme
@@ -342,6 +366,9 @@ tags:
   modal_split_od: {theme: mobility, goal: mitigation, sector: transport}
   final_energy: {theme: energy, goal: mitigation, sector: all}
   final_energy_sectors: {theme: energy, goal: mitigation, sector: all}
+  power_mix: {theme: energy, goal: mitigation, sector: supply}
+  district_heat_mix: {theme: energy, goal: mitigation, sector: supply}
+  space_heating_mix: {theme: energy, goal: mitigation, sector: buildings}
   electricity_demand_twh: {theme: energy, goal: mitigation, sector: [supply, buildings]}
   hot_day_tmax_change: {theme: adaptation, goal: adaptation, sector: all}
   hot_day_tmin_change: {theme: adaptation, goal: adaptation, sector: all}

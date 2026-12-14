@@ -63,7 +63,13 @@ def _load_hook(path: Path | None) -> ModuleType | None:
 
 def _series(s: SeriesDef) -> SeriesSpec:
     return SeriesSpec(
-        s.quantity, dict(s.label), dict(s.unit), scale=s.scale, relative_to=s.relative_to, help=dict(s.help)
+        s.quantity,
+        dict(s.label),
+        dict(s.unit),
+        scale=s.scale,
+        relative_to=s.relative_to,
+        help=dict(s.help),
+        overlay=s.overlay,
     )
 
 
