@@ -80,3 +80,13 @@ def test_response_band_moves_the_pathway_only(adapter):
         ref = adapter.run(adapter.reference_multipliers(), {"band": b})
         base = adapter.run(adapter.reference_multipliers(), {})
         assert np.allclose(ref["trip_share_car"], base["trip_share_car"], rtol=1e-9), b
+
+
+def test_context_figures_pass_the_stable_y_axis(adapter):
+    """The overview fixes the y axis of every chart (regsim D75); the context figures of a city (e.g. the IESopt
+    weather-year dumbbell chart, categories on the y axis) keep their own axes."""
+    from regsim.app.strategy_dash import hold_y
+
+    for k, f in adapter.context_figures.items():
+        for lang in adapter.cfg.languages:
+            assert hold_y(f.make(lang), None) is None, k
