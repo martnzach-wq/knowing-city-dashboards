@@ -14,21 +14,23 @@ estimated 2019 value) and the 70 % share of walking, cycling and PT in 2035 are 
 
 ## Results
 
+Recomputed with the SD model 1.0.0-rc1 (adjustment rate 0.5, K42).
+
 | | Pathway (all m = 1) | Closest to the pathway | Least effort |
 |---|---|---|---|
-| CO2 per capita 2030 / 2035 / 2040 / 2050 against 2019 | −40.9 / −58.7 / −75.1 / −94.8 % | −44.7 / −63.9 / −76.2 / −96.0 % | −44.7 / −63.3 / −76.2 / −96.1 % |
+| CO2 per capita 2030 / 2035 / 2040 / 2050 against 2019 | −40.7 / −58.5 / −75.0 / −94.7 % | −44.7 / −64.1 / −76.2 / −96.1 % | −44.7 / −63.7 / −76.2 / −96.2 % |
 | hard targets met | 0 of 4 | 4 of 4 | 4 of 4 |
-| transport CO2 2030 | 246 kt | 240 kt | 221 kt |
-| walking, cycling and PT 2035 (target 70 %) | 68.3 % | 68.7 % | 72.1 % |
+| transport CO2 2030 | 249 kt | 242 kt | 224 kt |
+| walking, cycling and PT 2035 (target 70 %) | 67.9 % | 68.4 % | 71.7 % |
 | final energy 2050 | 6.89 TWh | 6.82 TWh | 8.61 TWh |
 
 **Closest to the pathway** (min sum (m − 1)²) moves few levers: district heat reaches its IESopt 2050 state in 2036
-instead of 2040 (m = 1.24), the zero-emission car share rises to about 88 % in 2050 (m = 1.10), the area toll is 7 %
+instead of 2040 (m = 1.25), the zero-emission car share rises to about 88 % in 2050 (m = 1.10), the area toll is 7 %
 higher, freight, refurbishment and the other local supply 1–2 % higher; everything else stays within 1 % of the
-pathway. The binding years are 2030 and 2040; 2035 and 2050 keep a margin of 2.7 and 0.4 pp.
+pathway. The binding years are 2030 and 2040; 2035 and 2050 keep a margin of 2.9 and 0.5 pp.
 
 **Least effort** (min sum m / hi) counts every lever alike, whatever its cost, because unit costs are not available
-for Tallinn yet. It reaches the CO2 targets with district heat by 2037, a fully electric car fleet by 2050, the
+for Tallinn yet. It reaches the CO2 targets with district heat by 2037 (m = 1.20), a fully electric car fleet by 2050, the
 area toll doubled, the other local supply faster (m = 1.47), the heating switch and industry electrification at
 their pathway level, and drops refurbishment, efficiency, PV, the pull measures for PT and cycling, and the
 adaptation levers. Final energy then stays 25 % higher in 2050; the solution shows which levers carry the CO2

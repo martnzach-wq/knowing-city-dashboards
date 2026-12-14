@@ -8,35 +8,37 @@
   "cycling": 0.0,
   "pt_traveltime": 0.0,
   "ev": 1.15,
-  "ev_tempo": 1.3053,
-  "freight": 0.9239,
+  "ev_tempo": 1.3185,
+  "freight": 0.9512,
   "buildings_efficiency": 0.0,
   "heating_switch": 1.0,
   "heating_switch_tempo": 1.0,
   "industry_efficiency": 0.0,
   "industry_switch": 1.0,
-  "industry_switch_tempo": 1.3738,
+  "industry_switch_tempo": 1.3597,
   "pv_size": 0.0,
   "pv_tempo": 0.0,
-  "other_supply_tempo": 0.9872
+  "other_supply_tempo": 0.9508,
+  "unsealing": 0.0,
+  "conecta_congost": 0.0
  },
  "margins": [
   {
    "quantity": "emissions_total",
    "year": 2030,
    "target": -0.4,
-   "model": -0.39992,
-   "margin": -8e-05
+   "model": -0.4,
+   "margin": -0.0
   },
   {
    "quantity": "emissions_total",
    "year": 2050,
-   "target": 33.2,
-   "model": 33.21615,
-   "margin": -0.01615
+   "target": 33.0,
+   "model": 33.00106,
+   "margin": -0.00106
   }
  ],
  "success": false,
  "message": "Iteration limit reached",
- "evaluations": 1585
+ "evaluations": 1453
 }

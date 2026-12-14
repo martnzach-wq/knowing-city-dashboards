@@ -54,23 +54,23 @@
   }
  },
  "cal_weak": {
-  "capacity": 0.3897104006786197,
-  "parking": 6.595280946634959,
-  "area_toll": 0.257,
-  "road_pricing": 0.7608228480304922,
-  "cycling": 24.634570831813395,
-  "pt_traveltime": 0.2053317923021204,
-  "distance": 0.319,
-  "car_passenger": 0.2567655135700914
+  "capacity": 0.24301332970073622,
+  "parking": 3.9890664337656823,
+  "area_toll": 0.155,
+  "road_pricing": 0.4650407677921894,
+  "cycling": 0.9750363135231744,
+  "pt_traveltime": 0.1271921161033252,
+  "distance": 0.296,
+  "car_passenger": 0.15471640484215668
  },
  "cal_strong": {
-  "capacity": 1.4329768363557267,
-  "parking": 11.540580980048059,
-  "area_toll": 0.9468850726711134,
-  "road_pricing": 4.522,
-  "cycling": 100.0,
-  "pt_traveltime": 1.193,
-  "distance": 1.494148180260361,
-  "car_passenger": 5.158
+  "capacity": 0.8935673047997688,
+  "parking": 6.980164239576922,
+  "area_toll": 0.571078545774407,
+  "road_pricing": 2.7640000000000002,
+  "cycling": 3.958,
+  "pt_traveltime": 0.739,
+  "distance": 1.3864196280785794,
+  "car_passenger": 3.108
  }
 }

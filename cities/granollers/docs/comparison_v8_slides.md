@@ -41,7 +41,7 @@ both models.
    model's mode choice to the v8 trajectories needs a logit scale at the upper bound of the search (2.0, against 0.18
    transferred) and still leaves errors above 25 % (calibration report of the SD model, "fits to the v8
    checkpoints"). The strong end of the response band moves the 2050 car trip share from 21 % to 16 % and emissions
-   to 28.5 kt; it does not reach the v8 mode split.
+   to 28.0 kt; it does not reach the v8 mode split.
 2. **PV and grid import.** The pathway figure plans 79.9 MWp, the slides 250 MWp. The 255 GWh of missing PV
    generation plus the higher electricity use of the SD model (heat pumps and e-cars, 0.99 TWh in 2050) explain the
    import of 865 GWh against 560 GWh. Emissions differ little, because the grid factor is 0.005 t/MWh in 2050.
@@ -54,7 +54,7 @@ both models.
 ## Consequences for the dashboard
 
 - The pathway misses the PAESC 2030 target (-40 % against 2019, 187.1 kt) by 3.5 kt and meets net zero 2050 by
-  construction (residual 33.2 kt). The backcast presets show which levers close the gap.
+  construction (residual 33.0 kt). The backcast presets show which levers close the gap.
 - The v8 mode shift is not part of the pathway. Its two extra measures, street greening and car occupancy, have no
   lever in the dashboard because the transfer has no donor effect for them (lever factor 0).
 - Open questions are in `data/data_gap_register.csv` (GG1-GG5): PAESC base year and scope, residual emissions 2050,

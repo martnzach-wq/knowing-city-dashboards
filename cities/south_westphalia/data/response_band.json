@@ -52,7 +52,7 @@
   "capacity": 0.253,
   "parking": 57.14860419971242,
   "road_pricing": 10.5,
-  "cycling": 0.01,
+  "cycling": 0.273,
   "pt_traveltime": 6.464,
   "distance": 0.2798932512536778,
   "car_passenger": 0.01
@@ -61,7 +61,7 @@
   "capacity": 0.9302885911350753,
   "parking": 100.0,
   "road_pricing": 62.40743179954693,
-  "cycling": 0.040593359909829936,
+  "cycling": 1.1081987255383574,
   "pt_traveltime": 37.55654160293601,
   "distance": 1.3109780314352308,
   "car_passenger": 0.20088367508092078

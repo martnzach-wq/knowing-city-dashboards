@@ -15,7 +15,7 @@
   "traffic calming": -0.8497412610875998,
   "parking management": -3.047143658796214,
   "area toll": -5.630584107666959,
-  "road pricing": -2.6625805022016236,
+  "road pricing": -2.6619940960244994,
   "cycling optimisation": -0.5533084836045865,
   "public transport optimisation": -0.7338950686348934,
   "15-minute city": -0.4465269306690556,
@@ -46,7 +46,7 @@
    "traffic calming": -0.8497412610875998,
    "parking management": -5.331965148523342,
    "area toll": NaN,
-   "road pricing": -2.6625805022016236,
+   "road pricing": -2.6619940960244994,
    "cycling optimisation": -0.5533084836045865,
    "public transport optimisation": -0.7338950686348934,
    "15-minute city": -1.6719239254434193,
@@ -54,23 +54,23 @@
   }
  },
  "cal_weak": {
-  "capacity": 0.0966808192068133,
-  "parking": 1.1363048566962004,
-  "area_toll": 0.040899665348149775,
-  "road_pricing": 0.1257940857847824,
-  "cycling": 1.4044016012013691,
-  "pt_traveltime": 0.055723228623774226,
-  "distance": 0.11693463826207408,
-  "car_passenger": 0.06230287416285009
+  "capacity": 0.10069589147124271,
+  "parking": 1.1703337196654846,
+  "area_toll": 0.04167009197292491,
+  "road_pricing": 0.13103230994598192,
+  "cycling": 1.4549485156321238,
+  "pt_traveltime": 0.05805406864802638,
+  "distance": 0.11713322623155038,
+  "car_passenger": 0.06483293370476903
  },
  "cal_strong": {
-  "capacity": 0.34269040095654546,
-  "parking": 1.9861839119722813,
-  "area_toll": 0.15164316354403268,
-  "road_pricing": 0.7419073841189132,
-  "cycling": 88.89839212702927,
-  "pt_traveltime": 0.3219099936145956,
-  "distance": 0.5502369750579398,
-  "car_passenger": 1.150136235627279
+  "capacity": 0.3568503805692352,
+  "parking": 2.045727751643666,
+  "area_toll": 0.15453773630481235,
+  "road_pricing": 0.7732719244541079,
+  "cycling": 38.359233282343766,
+  "pt_traveltime": 0.3353876596927662,
+  "distance": 0.5512150958289779,
+  "car_passenger": 1.2002914300787424
  }
 }

@@ -25,8 +25,8 @@ kt, almost all of it transport fuels (register NG2).
 
 | Solution | Levers away from 1 | 2030 | 2050 |
 |---|---|---|---|
-| Closest to the pathway | gas and oil plants retired earlier (tempo 1.32), fleet transformation tempo 1.18 and size 1.11, small moves of PV, wind, refurbishment and pricing (1.01-1.05) | −30.8 % | 174 kt |
-| Least effort | gas and oil plants tempo 2.0, fleet size 1.15 (upper bound) and tempo 1.09, industrial switch 0.95; heating and freight switch at 1; all other levers 0 | −30.8 % | 198.0 kt |
+| Closest to the pathway | gas and oil plants retired earlier (tempo 1.33), fleet transformation tempo 1.19 and size 1.11, small moves of PV, wind, refurbishment and pricing (1.01-1.05) | −30.8 % | 173 kt |
+| Least effort | gas and oil plants tempo 2.0 (upper bound), fleet size 1.15 (upper bound) and tempo 1.09, industrial switch 0.96; heating and freight switch at 1; all other levers 0 | −30.8 % | 198.1 kt (0.09 kt above the target) |
 
 The gap to the PAESC 2030 target lies mainly in power supply: the gas CHP plants (628 MW) and the oil plants run until
 the IESopt path retires them, and an earlier retirement closes most of the 6 pp. The flood measures have no CO2
@@ -100,9 +100,9 @@ Tallinn only). The band-end factors are the central factors x (end effect / own 
 | Car occupancy incentives | −0.11 % | −2.20 % | −2.20 % |
 
 Naples' own effects are already the strongest for five measures, so the band reaches mostly towards weaker
-reactions. At the pathway (every m = 1) the car trip share in 2040 is 26.6 / 22.5 / 16.2 % (weak / central /
-strong), and CO2 in 2050 212.6 / 198.1 / 182.5 kt. The cycling factor stays at its bound of 100 at the strong end
-(NG4). The reference is unchanged.
+reactions. At the pathway (every m = 1) the car trip share in 2040 is 26.9 / 22.5 / 16.2 % (weak / central /
+strong), and CO2 in 2050 213.2 / 197.7 / 182.5 kt. The cycling factor is 3.96 at the central and the strong end
+(joint refit with the adjustment rate 0.5; before at its bound of 100, NG4). The reference is unchanged.
 
 ## Other discrepancies
 

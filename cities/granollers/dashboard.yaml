@@ -193,7 +193,7 @@ pathways:
   - quantity: emissions_total
     label: {en: "CO2 emissions, total"}
     unit: {en: kt CO2}
-    help: {en: "Fuel combustion, the local gas CHP and the electricity imported from the grid. Hard targets: PAESC -40 % by 2030 against 2019; net zero 2050 as the residual of the KNOWING pathway (33.2 kt)."}
+    help: {en: "Fuel combustion, the local gas CHP and the electricity imported from the grid. Hard targets: PAESC -40 % by 2030 against 2019; net zero 2050 as the residual of the KNOWING pathway (33.0 kt)."}
   - quantity: emissions_direct
     label: {en: "Direct CO2"}
     unit: {en: kt CO2}
@@ -305,7 +305,7 @@ presets:
     file: results/backcast_deviation.json
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The fleet transformation goes to its upper bound and faster (tempo 1.31), the industrial fuel switch runs faster (tempo 1.37), heat pumps and the gas CHP retirement stay; the mobility, efficiency and PV levers drop to 0. Reaches 33.2 kt in 2050 to within 0.02 kt."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The fleet transformation goes to its upper bound and faster (tempo 1.32), the industrial fuel switch runs faster (tempo 1.36), freight 0.95, heat pumps stay and the gas CHP retirement runs slightly slower (0.95); the mobility, efficiency, PV, de-sealing and flood levers drop to 0. Reaches 33.0 kt in 2050 to within 0.01 kt."}
     file: results/backcast_effort.json
     shortfall: 0.05
 # response band: similarity-weighted transfer from Tallinn and Naples (South Westphalia weight 0), measure-specific
