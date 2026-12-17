@@ -41,3 +41,4 @@ Server (Docker, reverse proxy): `docs/deployment.md`.
 
 Tests: `python -m pytest tests` (the city tests need the SD model next to this repository or `KNOWING_SD_MODEL`).
 Targets and open questions: `cities/<city>/docs/targets_and_discrepancies.md`.
+Climate information, accuracy without local downscaling and the role of regsim: `docs/climate.md`.
