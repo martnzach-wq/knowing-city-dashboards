@@ -101,18 +101,22 @@ in 2030). The largest yearly change, 2023 to 2024, is the last year of the steep
 
 ## Microclimate against PALM-4U
 
-Domain means of the PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130, the version with the corrected Tmax 2040; same 30 h forcing in every scenario) against the
-reference, and the SD microclimate submodel at the pathway after the fit of decisions K11 and K37:
+Means of the PALM-4U scenario rasters within the city boundary (GISCO LAU 2021; Zenodo 10.5281/zenodo.25017130, the
+version with the corrected Tmax 2040; same 30 h forcing in every scenario) against the reference, and the SD
+microclimate submodel at the pathway (SD model pin 1fb1b1a, decision K54):
 
 | Hot day | 2030 | 2040 | 2050 |
 |---|---|---|---|
-| Tmax PALM-4U | −0.072 K | −0.044 K | −0.066 K |
-| Tmax SD (scale 0.481) | −0.019 K | −0.048 K | −0.076 K |
-| Tmin PALM-4U | −0.087 K | −0.114 K | −0.147 K |
-| Tmin SD (scale 1.203) | −0.041 K | −0.104 K | −0.165 K |
+| Tmax PALM-4U | −0.087 K | −0.097 K | −0.176 K |
+| Tmax SD (scale 1.12) | −0.043 K | −0.112 K | −0.177 K |
+| Tmin PALM-4U | −0.057 K | −0.114 K | −0.177 K |
+| Tmin SD (scale 1.316) | −0.044 K | −0.113 K | −0.180 K |
 
-PALM's daytime cooling is complete in 2030, the SD path grows with the trees (young trees counted as mature ten years
-on); one scale per output leaves up to 0.05 K. PALM's Tmax effect is smaller in 2040 than in 2030 and 2050, which a path growing with the trees cannot follow. The cooling degree days are unchanged by the fit. Register TMC1.
+Within the city boundary the raster levels match the class table of the submodel (2019 Tmax 29.65 against 29.66 °C);
+the whole PALM domain, used before (scale 0.481 / 1.203), is three times the city and includes sea and surroundings.
+The SD path grows with the trees; PALM's 2030 cooling is in part run-to-run variability of single runs, so one scale
+per output leaves up to 0.044 K in 2030 and at most 0.016 K otherwise. The cooling degree days are unchanged by the
+fit. Register TMC1.
 
 ## Climate members (ISIMIP3b) against MAED-City
 
