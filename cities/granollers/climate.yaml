@@ -1,6 +1,6 @@
 # Indicators of the Granollers climate driver (knowing_dash.climate build), from ISIMIP3b (bias-adjusted to W5E5) at
 # 41.61 N, 2.29 E; 21-year windows. Heating degree days with base 15.5 degC and cooling degree days with base 22 degC
-# (shown, not coupled: Granollers has no MAED-City degree-day reference); summer days, hot days, tropical nights;
+# (their change is coupled to the observed Eurostat degree days of ES511, decision K52); summer days, hot days, tropical nights;
 # heavy precipitation (annual maximum 1-day sum) as context of the Congost flood risk.
 variables: [tas, tasmax, tasmin, pr]
 indicators:
