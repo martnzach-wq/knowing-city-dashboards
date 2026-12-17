@@ -86,6 +86,7 @@ def _series(s: SeriesDef) -> SeriesSpec:
         relative_to=s.relative_to,
         help=dict(s.help),
         overlay=s.overlay,
+        negative=dict(s.negative),
     )
 
 

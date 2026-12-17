@@ -330,7 +330,7 @@ stacks:
     - {quantity: power_supply_pv, label: {en: "PV"}, unit: {en: GWh}}
     - {quantity: power_supply_wind, label: {en: "Wind"}, unit: {en: GWh}}
     - {quantity: power_supply_fossil, label: {en: "Fossil plants"}, unit: {en: GWh}}
-    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, overlay: true}
+    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, negative: {en: "Net export"}}
   district_heat_mix:
     - {quantity: district_heat_supply_heat_pump, label: {en: "Heat pumps"}, unit: {en: GWh}}
     - {quantity: district_heat_supply_electric_boiler, label: {en: "Electric boilers"}, unit: {en: GWh}}
@@ -351,7 +351,7 @@ help:
   modal_split_all: {en: "All trips in the ABM light area: residents and commuters together."}
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
-  power_mix: {en: "Local electricity generation by source (bars) and the net import (line), GWh per year. The net import is an annual balance: the electricity demand of all uses (final energy, and the heat pumps and electric boilers of district heating and the electrolysers where present) minus the local generation; below zero it is a net export. Imports in hours of low and exports in hours of high local generation net out over the year and are not shown. The IESopt weather-year panel shows the imports and exports of the 2050 system hour by hour."}
+  power_mix: {en: "Local electricity generation by source (coloured bars) and the net import (grey, on top: the top of the bar is the electricity demand), GWh per year. The net import is an annual balance: the electricity demand of all uses (final energy, and the heat pumps and electric boilers of district heating and the electrolysers where present) minus the local generation; where the local generation exceeds the demand, the difference is a net export (hatched, below zero), and the demand is the generation minus the export. Imports in hours of low and exports in hours of high local generation net out over the year and are not shown. The IESopt weather-year panel shows the imports and exports of the 2050 system hour by hour."}
   district_heat_mix: {en: "District-heat generation by source, GWh per year. It covers the district-heat demand of all sectors (households, services, industry); the part 'District heat' of the household space-heating chart is one share of it. Heat pumps and electric boilers here are plants of the district-heating network, not heating in the buildings."}
   space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year. 'District heat' is the heat the households take from the network; its generation by source is in the district-heat chart, which also serves services and industry; 'Electricity' is heat pumps and direct electric heating in the buildings."}
   flood_areas: {en: "Flooded area of the municipality in the design event by water depth (SFINCS scale of D3.4)."}

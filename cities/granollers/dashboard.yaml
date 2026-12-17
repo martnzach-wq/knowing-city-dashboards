@@ -289,7 +289,7 @@ stacks:
   power_mix:
     - {quantity: power_supply_pv, label: {en: "PV"}, unit: {en: GWh}}
     - {quantity: power_supply_fossil, label: {en: "Fossil plants"}, unit: {en: GWh}}
-    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, overlay: true}
+    - {quantity: power_net_import, label: {en: "Net import"}, unit: {en: GWh}, negative: {en: "Net export"}}
   space_heating_mix:
     - {quantity: space_heating_households_fossil, label: {en: "Fossil fuels"}, unit: {en: GWh}}
     - {quantity: space_heating_households_district_heat, label: {en: "District heat"}, unit: {en: GWh}}
@@ -302,7 +302,7 @@ help:
   modal_split_all: {en: "All trips of residents and commuters."}
   modal_split_km: {en: "As 'all trips', weighted by passenger-km."}
   final_energy_sectors: {en: "Final energy demand by sector."}
-  power_mix: {en: "Local electricity generation by source (bars) and the net import (line), GWh per year. The net import is an annual balance: the electricity demand of all uses (final energy, and the heat pumps and electric boilers of district heating and the electrolysers where present) minus the local generation; below zero it is a net export. Imports in hours of low and exports in hours of high local generation net out over the year and are not shown."}
+  power_mix: {en: "Local electricity generation by source (coloured bars) and the net import (grey, on top: the top of the bar is the electricity demand), GWh per year. The net import is an annual balance: the electricity demand of all uses (final energy, and the heat pumps and electric boilers of district heating and the electrolysers where present) minus the local generation; where the local generation exceeds the demand, the difference is a net export (hatched, below zero), and the demand is the generation minus the export. Imports in hours of low and exports in hours of high local generation net out over the year and are not shown."}
   space_heating_mix: {en: "Final energy for space heating of the households by carrier (MAED-City), GWh per year. 'District heat' is the heat the households take from the network; 'Electricity' is heat pumps and direct electric heating in the buildings."}
 facets:
   - key: theme

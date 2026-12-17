@@ -94,3 +94,10 @@ def test_context_figures_pass_the_stable_y_axis(adapter):
 
 def test_every_city_shows_the_logo(adapter):
     assert adapter.logo is not None and adapter.logo.src.startswith("data:image/svg+xml")
+
+
+def test_net_import_split_into_import_and_export(adapter):
+    """The net import of the electricity chart is stacked on the local generation, a net export drawn below zero."""
+    parts = adapter.stacks.get("power_mix", [])
+    net = [p for p in parts if p.quantity == "power_net_import"]
+    assert len(net) == 1 and net[0].negative.get("en") == "Net export" and not net[0].overlay
