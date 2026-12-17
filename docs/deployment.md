@@ -60,6 +60,18 @@ git pull && docker compose up -d --build
 A new version of the SD model or regsim enters through the pins in `requirements.txt` (rule K2), which the tests have
 run against. The container restarts by itself after a reboot (`restart: unless-stopped`).
 
+## Update on cities.ait.ac.at
+
+To update the dashboard on the cities.ait.ac.at server, push it on our server after building:
+
+```sh
+REGISTRY_IMAGE=gitlab.ait.ac.at:5010/energy/servers/cities/knowing-city-dashboard
+docker tag knowing-dash:latest $REGISTRY_IMAGE:latest
+docker push $REGISTRY_IMAGE:latest
+```
+
+You might need to `docker login gitlab.ait.ac.at:5010` first.
+
 ## Repository access
 
 The repository is private for now; the server needs read access (a deploy key) or the repository is made public. The
