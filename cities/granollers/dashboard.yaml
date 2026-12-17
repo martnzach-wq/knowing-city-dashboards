@@ -8,6 +8,10 @@ title: {en: "Granollers: KNOWING pathway dashboard"}
 description: {en: "How far do the measures of Granollers' KNOWING pathway take CO2 emissions, energy use, mobility, urban heat and Congost flood damage up to 2050? Each lever on the left scales one measure (1 = as in the pathway figure, lowest setting = not implemented); the charts on the right show the result against the PAESC targets, the reference without measures and the scenario as loaded (dotted grey line). Granollers has no own ABM light run: the reaction of travellers is transferred from Tallinn and Naples."}
 languages: [en]
 pi: 1.0
+logo:
+  file: ait_logo.svg
+  alt: {en: AIT Austrian Institute of Technology}
+  height: 40
 sectors:
   mobility: {en: Mobility}
   buildings: {en: Buildings and industry}

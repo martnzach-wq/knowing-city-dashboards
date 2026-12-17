@@ -14,6 +14,7 @@ that may define:
 
 from __future__ import annotations
 
+import base64
 import importlib.util
 import json
 import multiprocessing as mp
@@ -27,6 +28,7 @@ from regsim.app.strategy_adapter import (
     ExternalSeries,
     Facet,
     LeverSpec,
+    Logo,
     Marker,
     OptionSpec,
     SeriesSpec,
@@ -50,6 +52,20 @@ def _pool_init(config_path: str, sd_model: str):
     global _ADAPTER
     if _ADAPTER is None:
         _ADAPTER = SDAdapter(config_path, sd_model, workers=1)
+
+
+ASSETS = Path(__file__).resolve().parent / "assets"
+MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+
+
+def _logo(d, root: Path) -> Logo | None:
+    """The logo of the title row as a data URI (served with the page, also behind a proxy sub-path); None if the
+    configuration has none or the environment variable DASH_LOGO is "off"."""
+    if d is None or os.environ.get("DASH_LOGO", "").lower() in ("off", "0", "false", "no"):
+        return None
+    path = root / d.file if (root / d.file).is_file() else ASSETS / d.file
+    data = base64.b64encode(path.read_bytes()).decode("ascii")
+    return Logo(f"data:{MIME[path.suffix.lower()]};base64,{data}", dict(d.alt), d.height, d.href)
 
 
 def _load_hook(path: Path | None) -> ModuleType | None:
@@ -98,6 +114,7 @@ class SDAdapter(StrategyAdapter):
                 self.base = dataclasses.replace(self.base, **{sub: getattr(self.model.city_config, getattr(c, sub))})
         self.title = dict(c.title)
         self.description = dict(c.description)
+        self.logo = _logo(c.logo, self.root)
         self.languages = tuple(c.languages)
         self.sectors = {k: dict(v) for k, v in c.sectors.items()}
         self.levers = [

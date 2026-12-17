@@ -216,6 +216,15 @@ class RangeFigureDef(_Model):
     source: Text = Field(default_factory=dict)  # shown under the chart
 
 
+class LogoDef(_Model):
+    """Image at the right of the title row (regsim D77)."""
+
+    file: str  # relative to the configuration file, else to knowing_dash/assets (e.g. ait_logo.svg)
+    alt: Text = Field(default_factory=dict)
+    height: int = 40  # pixels
+    href: str | None = None  # link opened on a click
+
+
 class CityDashboard(_Model):
     schema_version: Literal[1] = SCHEMA_VERSION
     city: str  # name of the city in the SD model
@@ -251,6 +260,7 @@ class CityDashboard(_Model):
     markers: list[MarkerDef] = Field(default_factory=list)  # years marked on charts
     external_series: list[ExternalSeriesDef] = Field(default_factory=list)  # other sources on charts
     context_figures: dict[str, RangeFigureDef] = Field(default_factory=dict)  # charts of other models' results
+    logo: LogoDef | None = None  # image at the right of the title row, off by default; DASH_LOGO=off hides it
 
     @classmethod
     def load(cls, path: str | Path) -> CityDashboard:
