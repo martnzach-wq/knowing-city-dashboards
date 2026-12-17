@@ -374,11 +374,12 @@ climate:
     ssp126: b
     ssp370: {b: 0.31, a: 0.69}
     ssp585: a
-  # heating: Granollers has no MAED-City degree days; the energy rows (2019 intensity per inhabitant, pathway measures)
-  # carry no climate trend, so the reference stays at the 2019 value, taken as the mean of the 15 members' 21-year
-  # window of 2019 (ISIMIP3b, base 15.5 degC: 1,133) [A]; half of the service rows is space heating [T]
-  hdd: {column: hdd155, anchor: {2019: 1133}, reference: {2019: 1133, 2050: 1133}, services_share: 0.5}
-  # cooling: the model's 380 CDD (city_config.GRANOLLERS) plus the member's change of the base-22 degC CDD, against a
-  # constant reference, as the other cities add the change to their own value [A]
-  cdd: {column: cdd22, anchor: {2019: 380}, reference: {2019: 380, 2050: 380}}
+  # heating: observed heating degree days of NUTS-3 ES511 (Barcelona), mean 2014-2024 (Eurostat nrg_chddr2_a, JRC
+  # method, base 18 degC below 15 degC: 1,759; scripts/eurostat_degree_days.py) [D], plus the member's change of the
+  # base-15.5 degC HDD (ISIMIP3b) [A]; the energy rows carry no climate trend, so the reference stays at that value;
+  # half of the service rows is space heating [T]
+  hdd: {column: hdd155, anchor: {2019: 1759}, reference: {2019: 1759, 2050: 1759}, services_share: 0.5}
+  # cooling: observed cooling degree days of ES511, mean 2014-2024 (Eurostat, base 21 degC above 24 degC: 192) [D],
+  # plus the member's change of the base-22 degC CDD, against a constant reference [A]
+  cdd: {column: cdd22, anchor: {2019: 192}, reference: {2019: 192, 2050: 192}}
   indicators: {summer_days: summer_days, hot_days: hot_days, tropical_nights: tropical_nights, heavy_rain_1day: rx1day}
