@@ -23,6 +23,7 @@ DASH_URL_PREFIX=/knowing/tallinn/ knowing-dash`.
 | `DASH_CITY_CONFIG` | city configuration | `cities/tallinn/dashboard.yaml` |
 | `DASH_URL_PREFIX` | sub-path under which the proxy publishes the app, with leading and trailing `/` | none (root) |
 | `DASH_WORKERS` | processes for lever contributions and bands | 2 |
+| `DASH_LOGO` | `off` hides the logo of the title row (configuration key `logo`) | shown where configured |
 | `DASH_LANG` | page language | first language of the city |
 
 Resources: about 300 MB memory and one core while idle, up to two cores while lever contributions or bands are

@@ -5,7 +5,7 @@
 KNOWING_SD_MODEL: path of the SD model (default: ../knowing-integrated-sd-model next to this repository).
 DASH_HOST, DASH_PORT, DASH_LANG (default: the first language of the city), DASH_URL_PREFIX (sub-path behind a
 proxy), DASH_WORKERS (processes for the lever contributions and the climate band; 1 = none), DASH_MP_START (fork |
-spawn). Production server: knowing_dash.wsgi (gunicorn), Dockerfile, docs/deployment.md.
+spawn), DASH_LOGO (off: hide the logo of the title row). Production server: knowing_dash.wsgi (gunicorn), Dockerfile, docs/deployment.md.
 """
 
 from __future__ import annotations

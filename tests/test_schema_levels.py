@@ -101,3 +101,15 @@ def test_external_series_definition():
         }
     )
     assert cfg.external_series[0].dash == "dot" and cfg.external_series[0].column == "reference"
+
+
+def test_logo_from_the_package_assets_and_switched_off(tmp_path, monkeypatch):
+    from knowing_dash.adapter import _logo
+    from knowing_dash.schema import LogoDef
+
+    d = LogoDef(file="ait_logo.svg", alt={"en": "AIT"}, height=32)
+    logo = _logo(d, tmp_path)  # not next to the configuration: taken from knowing_dash/assets
+    assert logo.src.startswith("data:image/svg+xml;base64,") and logo.height == 32
+    assert _logo(None, tmp_path) is None
+    monkeypatch.setenv("DASH_LOGO", "off")
+    assert _logo(d, tmp_path) is None

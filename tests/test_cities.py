@@ -90,3 +90,7 @@ def test_context_figures_pass_the_stable_y_axis(adapter):
     for k, f in adapter.context_figures.items():
         for lang in adapter.cfg.languages:
             assert hold_y(f.make(lang), None) is None, k
+
+
+def test_every_city_shows_the_logo(adapter):
+    assert adapter.logo is not None and adapter.logo.src.startswith("data:image/svg+xml")
