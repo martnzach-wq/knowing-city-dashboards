@@ -74,5 +74,5 @@ You might need to `docker login gitlab.ait.ac.at:5010` first.
 
 ## Repository access
 
-The repository is private for now; the server needs read access (a deploy key) or the repository is made public. The
-SD model and regsim are public and are fetched as archives during the build.
+The repository is public; the server clones it without a deploy key. The SD model and regsim are public as well and
+are fetched as archives during the build.
