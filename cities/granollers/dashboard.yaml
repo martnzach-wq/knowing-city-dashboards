@@ -361,12 +361,12 @@ microclimate: GRANOLLERS_MICROCLIMATE
 # flooding submodel in risk-table mode from the Congost InfoWorks ICM runs of D3.4b (decision K41)
 flooding: GRANOLLERS_FLOODING
 # climate driver (ISIMIP3b at 41.61 N, 2.29 E; knowing_dash.climate, cities/granollers/climate.yaml); the member's
-# emission path sets the future storms of the Congost flood risk (decision K47). Degree days are not coupled:
-# Granollers has no MAED-City degree-day reference.
+# emission path sets the future storms of the Congost flood risk (decision K47). Degree days are coupled as in the
+# other cities, with a constant reference (decision K51).
 climate:
   driver: data/climate_driver.csv
   label: {en: "Climate scenario (climate model, emission path)"}
-  help: {en: "The climate in which the strategy is tested. 'as D3.4b' keeps the SSP5-8.5 storms of the Congost flood runs. The other choices take hot days, tropical nights and heavy rain from one of five global climate models (ISIMIP3b, bias-adjusted, at the city) under one of three emission paths: SSP1-2.6 low, SSP3-7.0 high, SSP5-8.5 very high emissions; the emission path also sets the future storms of the flood risk (SSP3-7.0 as a mix of the SSP1-2.6 and SSP5-8.5 runs by warming, 0.31 / 0.69 [A]). The levers do not change the climate. Tick 'Climate band' to see the range over all 15 combinations."}
+  help: {en: "The climate in which the strategy is tested. 'as D3.4b' keeps the SSP5-8.5 storms of the Congost flood runs and the heating and cooling degree days of 2019. The other choices take heating and cooling degree days, hot days, tropical nights and heavy rain from one of five global climate models (ISIMIP3b, bias-adjusted, at the city) under one of three emission paths: SSP1-2.6 low, SSP3-7.0 high, SSP5-8.5 very high emissions; the emission path also sets the future storms of the flood risk (SSP3-7.0 as a mix of the SSP1-2.6 and SSP5-8.5 runs by warming, 0.31 / 0.69 [A]). The levers do not change the climate; the choice changes heating and cooling demand, heat exposure and the flood risk. Tick 'Climate band' to see the range over all 15 combinations."}
   reference_label: {en: "as D3.4b (SSP5-8.5 storms)"}
   indicator_member: mpi-esm1-2-hr/ssp585
   # AR6 warming 2081-2100: SSP1-2.6 1.8 K, SSP3-7.0 3.6 K, SSP5-8.5 4.4 K -> SSP3-7.0 share of SSP5-8.5 0.69 [L]/[A]
@@ -374,4 +374,11 @@ climate:
     ssp126: b
     ssp370: {b: 0.31, a: 0.69}
     ssp585: a
+  # heating: Granollers has no MAED-City degree days; the energy rows (2019 intensity per inhabitant, pathway measures)
+  # carry no climate trend, so the reference stays at the 2019 value, taken as the mean of the 15 members' 21-year
+  # window of 2019 (ISIMIP3b, base 15.5 degC: 1,133) [A]; half of the service rows is space heating [T]
+  hdd: {column: hdd155, anchor: {2019: 1133}, reference: {2019: 1133, 2050: 1133}, services_share: 0.5}
+  # cooling: the model's 380 CDD (city_config.GRANOLLERS) plus the member's change of the base-22 degC CDD, against a
+  # constant reference, as the other cities add the change to their own value [A]
+  cdd: {column: cdd22, anchor: {2019: 380}, reference: {2019: 380, 2050: 380}}
   indicators: {summer_days: summer_days, hot_days: hot_days, tropical_nights: tropical_nights, heavy_rain_1day: rx1day}
