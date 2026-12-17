@@ -67,7 +67,9 @@ class SeriesDef(_Model):
     scale: float = 1.0
     relative_to: int | None = None
     help: Text = Field(default_factory=dict)
-    overlay: bool = False  # in a stacked chart: a line over the bars, not stacked (e.g. net import)
+    overlay: bool = False  # in a stacked chart: a line over the bars, not stacked
+    # in a stacked chart: label of the negative part; the series is split by sign (e.g. net import and net export)
+    negative: Text = Field(default_factory=dict)
 
 
 class OptionDef(_Model):
