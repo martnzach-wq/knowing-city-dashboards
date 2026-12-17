@@ -103,20 +103,23 @@ in 2030). The largest yearly change, 2023 to 2024, is the last year of the steep
 
 Means of the PALM-4U scenario rasters within the city boundary (GISCO LAU 2021; Zenodo 10.5281/zenodo.25017130, the
 version with the corrected Tmax 2040; same 30 h forcing in every scenario) against the reference, and the SD
-microclimate submodel at the pathway (SD model pin 1fb1b1a, decision K54):
+microclimate submodel at the pathway (SD model pin b03e3a5, decision K55):
 
 | Hot day | 2030 | 2040 | 2050 |
 |---|---|---|---|
 | Tmax PALM-4U | −0.087 K | −0.097 K | −0.176 K |
-| Tmax SD (scale 1.12) | −0.043 K | −0.112 K | −0.177 K |
+| Tmax SD (scale 1.982) | −0.078 K | −0.102 K | −0.178 K |
 | Tmin PALM-4U | −0.057 K | −0.114 K | −0.177 K |
-| Tmin SD (scale 1.316) | −0.044 K | −0.113 K | −0.180 K |
+| Tmin SD (scale 0.882) | −0.111 K | −0.105 K | −0.141 K |
 
 Within the city boundary the raster levels match the class table of the submodel (2019 Tmax 29.65 against 29.66 °C);
 the whole PALM domain, used before (scale 0.481 / 1.203), is three times the city and includes sea and surroundings.
-The SD path grows with the trees; PALM's 2030 cooling is in part run-to-run variability of single runs, so one scale
-per output leaves up to 0.044 K in 2030 and at most 0.016 K otherwise. The cooling degree days are unchanged by the
-fit. Register TMC1.
+The feature effects are those of the published Vensim calibration (`mc1.cin`, Zenodo 10.5281/zenodo.18420255):
+sealed area and buildings warm, trees cool, as in D2.4 Figure 28; building development therefore offsets part of the
+cooling (2050: +0.041 K of −0.178 K Tmax) and warms the reference (2050 BAU Tmax +0.041 K, Tmin +0.018 K). One scale
+per output leaves up to 0.054 K (Tmin 2030; PALM's 2030 cooling is in part run-to-run variability of single runs) and
+at most 0.036 K otherwise. The cooling degree days of the pathway are unchanged by the fit (beta 0.082 per K).
+Register TMC1.
 
 ## Climate members (ISIMIP3b) against MAED-City
 
