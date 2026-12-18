@@ -53,6 +53,12 @@ levers:
     level: {en: "SUMP cycling measures 66 % by 2030, complete by 2040 [L]"}
     help: {en: "Cycling infrastructure of the SUMP as lower perceived effort of cycling (pathway measure 5)."}
     apply: {mobility: cycling}
+  - key: street_green
+    sector: mobility
+    label: {en: Street greening}
+    level: {en: "green streets and corridors: half by 2030, three quarters by 2040, complete by 2050 [A]"}
+    help: {en: "Trees and green corridors in the streets (adaptation measure 1 of the pathway figure: at least 2,000 trees and 7,300 m² of shrubs by 2030, continued; D3.4b: Avinguda Sant Esteve from four to two lanes with trees). Greener streets make walking and cycling more attractive and the car less so; the size of this shift is taken from the first Granollers model (v8) and has no measured source [A]. It acts on mode choice only, not on the microclimate."}
+    apply: {mobility: street_green}
   - key: pt_traveltime
     sector: mobility
     label: {en: Public transport}
@@ -199,7 +205,7 @@ pathways:
   - quantity: emissions_total
     label: {en: "CO2 emissions, total"}
     unit: {en: kt CO2}
-    help: {en: "Fuel combustion, the local gas CHP and the electricity imported from the grid. Hard targets: PAESC -40 % by 2030 against 2019; net zero 2050 as the residual of the KNOWING pathway (33.0 kt)."}
+    help: {en: "Fuel combustion, the local gas CHP and the electricity imported from the grid. Hard targets: PAESC -40 % by 2030 against 2019; net zero 2050 as the residual of the KNOWING pathway (30.6 kt)."}
   - quantity: emissions_direct
     label: {en: "Direct CO2"}
     unit: {en: kt CO2}
@@ -342,11 +348,11 @@ presets:
     help: {en: "Every lever at the level of the pathway figure."}
   deviation:
     label: {en: "Backcast: closest to the pathway"}
-    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the PAESC targets: a slightly faster fleet transformation (tempo 1.06, size 1.03) and industrial fuel switch (tempo 1.06), small moves of heat pumps, efficiency and PV (1.01-1.03); python -m knowing_dash.backcast cities/granollers/dashboard.yaml deviation."}
+    help: {en: "Lever multiples closest to the pathway (min sum (m - 1)^2) that meet the PAESC targets. The pathway misses the 2030 target by 0.2 kt, so every lever stays within 0.5 % of its pathway level (industrial fuel switch tempo 1.004, fleet transformation tempo 1.003); python -m knowing_dash.backcast cities/granollers/dashboard.yaml deviation."}
     file: results/backcast_deviation.json
   effort:
     label: {en: "Backcast: least effort"}
-    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The fleet transformation goes to its upper bound and faster (tempo 1.32), the industrial fuel switch runs faster (tempo 1.36), freight 0.95, heat pumps stay and the gas CHP retirement runs slightly slower (0.95); the mobility, efficiency, PV, de-sealing and flood levers drop to 0. Reaches 33.0 kt in 2050 to within 0.01 kt."}
+    help: {en: "Lever multiples with the least total effort (min sum m / hi) that meet the PAESC targets; every lever counts alike, whatever its cost (no cost data yet). The fleet transformation goes to its upper bound and faster (tempo 1.19), the industrial fuel switch runs faster (tempo 1.43) with a quarter of the industrial efficiency (0.24), freight and heat pumps stay at 1 and the gas CHP retirement runs slightly slower (0.99); the mobility levers (street greening included), building efficiency, PV, de-sealing and flood levers drop to 0. Reaches 30.6 kt in 2050 to within 0.01 kt."}
     file: results/backcast_effort.json
     shortfall: 0.05
 # response band: similarity-weighted transfer from Tallinn and Naples (South Westphalia weight 0), measure-specific
