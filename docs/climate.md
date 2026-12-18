@@ -30,8 +30,8 @@ exposure.
 
 **Energy and emissions.** Climate enters the SD model through the degree days only: heating rows scale with the heating
 degree days, household cooling with the cooling degree days. Energy demand responds clearly; emissions along a pathway
-respond little, because the supply that covers the energy emits less and less. For Granollers in 2050 (decision K52)
-the climate band spans 1,313–1,351 GWh of final energy (2.8 %) and 32.92–33.05 kt of total emissions (0.4 %). Missing
+respond little, because the supply that covers the energy emits less and less. For Granollers in 2050 (decisions K52, K56)
+the climate band spans 1,296–1,333 GWh of final energy (2.8 %) and 30.47–30.60 kt of total emissions (0.4 %). Missing
 local climate modelling therefore matters more for heat and health indicators than for the emission balance.
 
 ## Contribution of regsim

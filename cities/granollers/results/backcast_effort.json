@@ -6,19 +6,20 @@
   "parking": 0.0,
   "road_pricing": 0.0,
   "cycling": 0.0,
+  "street_green": 0.0,
   "pt_traveltime": 0.0,
   "ev": 1.15,
-  "ev_tempo": 1.3185,
-  "freight": 0.9512,
+  "ev_tempo": 1.1867,
+  "freight": 1.0,
   "buildings_efficiency": 0.0,
   "heating_switch": 1.0,
   "heating_switch_tempo": 1.0,
-  "industry_efficiency": 0.0,
+  "industry_efficiency": 0.239,
   "industry_switch": 1.0,
-  "industry_switch_tempo": 1.3597,
+  "industry_switch_tempo": 1.4297,
   "pv_size": 0.0,
   "pv_tempo": 0.0,
-  "other_supply_tempo": 0.9508,
+  "other_supply_tempo": 0.9938,
   "unsealing": 0.0,
   "conecta_congost": 0.0
  },
@@ -27,18 +28,18 @@
    "quantity": "emissions_total",
    "year": 2030,
    "target": -0.4,
-   "model": -0.4,
-   "margin": -0.0
+   "model": -0.39995,
+   "margin": -5e-05
   },
   {
    "quantity": "emissions_total",
    "year": 2050,
-   "target": 33.0,
-   "model": 33.00106,
-   "margin": -0.00106
+   "target": 30.6,
+   "model": 30.60748,
+   "margin": -0.00748
   }
  ],
  "success": false,
- "message": "Iteration limit reached",
- "evaluations": 1453
+ "message": "Positive directional derivative for linesearch",
+ "evaluations": 1392
 }
